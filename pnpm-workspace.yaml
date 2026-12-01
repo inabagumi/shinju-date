@@ -19,7 +19,7 @@ catalog:
   "@sentry/nextjs": 11.20.0
   "@sentry/profiling-node": 11.20.0
   "@supabase/sentry-js-integration": 0.3.0
-  "@supabase/supabase-js": 2.119.2
+  "@supabase/supabase-js": 2.120.0
   "@tailwindcss/turbopack": 4.3.5
   "@tailwindcss/typography": 0.5.20
   "@testing-library/jest-dom": 8.0.0
