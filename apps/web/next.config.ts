@@ -67,16 +67,6 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   reactCompiler: true,
   reactStrictMode: true,
-  redirects() {
-    return Promise.resolve([
-      // Calendars already subscribed to still read the old path.
-      {
-        destination: "/talents/:id.ics",
-        permanent: true,
-        source: "/channels/:id/videos.ics",
-      },
-    ]);
-  },
   rewrites() {
     // Returned as an array, these are applied before dynamic routes, so
     // `/talents/<id>.ics` never reaches the talent's page (`/talents/[id]`).

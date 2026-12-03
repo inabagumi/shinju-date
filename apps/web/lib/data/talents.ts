@@ -140,6 +140,40 @@ export const fetchTalent = async (id: string): Promise<TalentDetail | null> => {
   };
 };
 
+/** The form of the ID of a YouTube channel: `UC` and 22 characters */
+const YOUTUBE_CHANNEL_ID_PATTERN = /^UC[\w-]{22}$/u;
+
+/**
+ * Fetch the ID of the talent that has a YouTube channel, whatever the status
+ * of the talent is.
+ *
+ * Returns `null` for IDs that are not in the form of the ID of a YouTube
+ * channel and for YouTube channels that do not exist.
+ */
+export const fetchTalentIdByYouTubeChannelId = async (
+  youtubeChannelId: string
+): Promise<string | null> => {
+  "use cache: remote";
+
+  cacheLife("days");
+  cacheTag(CACHE_TAGS.TALENTS);
+
+  if (!YOUTUBE_CHANNEL_ID_PATTERN.test(youtubeChannelId)) {
+    return null;
+  }
+
+  const channel = unwrap(
+    await supabaseClient
+      .from("youtube_channels")
+      .select("talent_id")
+      .eq("youtube_channel_id", youtubeChannelId)
+      .maybeSingle(),
+    "fetchTalentIdByYouTubeChannelId"
+  );
+
+  return channel?.talent_id ?? null;
+};
+
 /** The icon of a YouTube channel or Twitch user of a talent */
 export interface TalentAccountIcon {
   profile_image: ProfileImage | null;
