@@ -14,7 +14,12 @@ import {
   supabaseRequests,
 } from "@/test/supabase";
 
-import { fetchActiveTalents, fetchTalent, fetchTalentList } from "./talents";
+import {
+  fetchActiveTalents,
+  fetchTalent,
+  fetchTalentIdByYouTubeChannelId,
+  fetchTalentList,
+} from "./talents";
 
 // Vitest does not run `'use cache'`, so only what the fetchers pass to the
 // cache is checked
@@ -185,6 +190,61 @@ describe("lib/data/talents", () => {
       await expect(fetchTalent(talent.id)).rejects.toThrow(
         "connection refused"
       );
+    });
+  });
+
+  describe(fetchTalentIdByYouTubeChannelId, () => {
+    const retiredTalent = createTalent({ status: "retired" });
+    const retiredChannel = createYouTubeChannel({
+      talent_id: retiredTalent.id,
+    });
+
+    beforeEach(async () => {
+      await seedSupabase({
+        talents: [otherTalent, retiredTalent],
+        youtubeChannels: [otherChannel, retiredChannel],
+      });
+    });
+
+    it("returns the ID of the talent that has the YouTube channel", async () => {
+      await expect(
+        fetchTalentIdByYouTubeChannelId(otherChannel.youtube_channel_id)
+      ).resolves.toBe(otherTalent.id);
+    });
+
+    it("returns the ID of a talent that is not shown", async () => {
+      await expect(
+        fetchTalentIdByYouTubeChannelId(retiredChannel.youtube_channel_id)
+      ).resolves.toBe(retiredTalent.id);
+    });
+
+    it("is cached for days with the talents tag", async () => {
+      await fetchTalentIdByYouTubeChannelId(otherChannel.youtube_channel_id);
+
+      expect(cacheLife).toHaveBeenCalledWith("days");
+      expect(cacheTag).toHaveBeenCalledWith("talents");
+    });
+
+    it("returns null for a YouTube channel that does not exist", async () => {
+      await expect(
+        fetchTalentIdByYouTubeChannelId(`UC${"x".repeat(22)}`)
+      ).resolves.toBeNull();
+    });
+
+    it.each([otherTalent.id, "UCabc", `${otherChannel.youtube_channel_id}x`])(
+      "returns null for an ID that is not of a YouTube channel without querying (%s)",
+      async (id) => {
+        await expect(fetchTalentIdByYouTubeChannelId(id)).resolves.toBeNull();
+        expect(supabaseRequests()).toStrictEqual([]);
+      }
+    );
+
+    it("throws when the YouTube channel cannot be fetched", async () => {
+      failSupabase("youtube_channels", "connection refused");
+
+      await expect(
+        fetchTalentIdByYouTubeChannelId(otherChannel.youtube_channel_id)
+      ).rejects.toThrow("connection refused");
     });
   });
 
