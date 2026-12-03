@@ -60,7 +60,7 @@
   },
   "devDependencies": {
     "@mdx-js/loader": "3.1.1",
-    "@next/mdx": "16.4.6",
+    "@next/mdx": "16.5.0",
     "@playwright/test": "catalog:",
     "@shinju-date/config": "workspace:*",
     "@shinju-date/database": "workspace:*",
