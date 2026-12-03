@@ -316,17 +316,17 @@ importers:
         specifier: 'catalog:'
         version: 1.95.0
       stylelint:
-        specifier: 18.1.0
-        version: 18.1.0
+        specifier: 18.2.0
+        version: 18.2.0
       stylelint-config-idiomatic-order:
         specifier: 10.0.0
-        version: 10.0.0(stylelint@18.1.0)
+        version: 10.0.0(stylelint@18.2.0)
       stylelint-config-standard:
         specifier: 41.1.0
-        version: 41.1.0(stylelint@18.1.0)
+        version: 41.1.0(stylelint@18.2.0)
       stylelint-order:
         specifier: 9.0.0
-        version: 9.0.0(stylelint@18.1.0)
+        version: 9.0.0(stylelint@18.2.0)
       supabase:
         specifier: 3.5.0
         version: 3.5.0
@@ -338,7 +338,7 @@ importers:
         version: 6.0.3
       ultracite:
         specifier: 8.3.2
-        version: 8.3.2(oxfmt@0.81.0)(oxlint@1.95.0)(stylelint@18.1.0)
+        version: 8.3.2(oxfmt@0.81.0)(oxlint@1.95.0)(stylelint@18.2.0)
       vitest:
         specifier: 'catalog:'
         version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1(@noble/hashes@1.8.0))(msw@3.0.8(@types/node@26.6.11)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -6214,8 +6214,8 @@ packages:
     peerDependencies:
       stylelint: ^16.18.0 || ^17.0.0 || ^18.0.0
 
-  stylelint@18.1.0:
-    resolution: {integrity: sha512-QbF/IY7KY6lZRhYU/vmPU1KYxc71wgkXdgeptqzTh3lbnZps6WHaskfPjpL6Fh4JaCzwkKKitVcMrpfQTSwwPA==}
+  stylelint@18.2.0:
+    resolution: {integrity: sha512-QTXlfi4m+jnei3ZgWOk4NqtLdCXEGNaM8MYAu9mCx+f+WrXJXL6qZiM9mA/GU8ZFZLZry/8vxFwPJTBVcy5MfQ==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     hasBin: true
 
@@ -11273,33 +11273,33 @@ snapshots:
     optionalDependencies:
       '@babel/core': 7.29.16
 
-  stylelint-config-idiomatic-order@10.0.0(stylelint@18.1.0):
+  stylelint-config-idiomatic-order@10.0.0(stylelint@18.2.0):
     dependencies:
-      stylelint: 18.1.0
-      stylelint-order: 6.0.4(stylelint@18.1.0)
+      stylelint: 18.2.0
+      stylelint-order: 6.0.4(stylelint@18.2.0)
 
-  stylelint-config-recommended@19.1.0(stylelint@18.1.0):
+  stylelint-config-recommended@19.1.0(stylelint@18.2.0):
     dependencies:
-      stylelint: 18.1.0
+      stylelint: 18.2.0
 
-  stylelint-config-standard@41.1.0(stylelint@18.1.0):
+  stylelint-config-standard@41.1.0(stylelint@18.2.0):
     dependencies:
-      stylelint: 18.1.0
-      stylelint-config-recommended: 19.1.0(stylelint@18.1.0)
+      stylelint: 18.2.0
+      stylelint-config-recommended: 19.1.0(stylelint@18.2.0)
 
-  stylelint-order@6.0.4(stylelint@18.1.0):
+  stylelint-order@6.0.4(stylelint@18.2.0):
     dependencies:
       postcss: 8.5.34
       postcss-sorting: 8.0.2(postcss@8.5.34)
-      stylelint: 18.1.0
+      stylelint: 18.2.0
 
-  stylelint-order@9.0.0(stylelint@18.1.0):
+  stylelint-order@9.0.0(stylelint@18.2.0):
     dependencies:
       postcss: 8.5.34
       postcss-sorting: 11.0.0(postcss@8.5.34)
-      stylelint: 18.1.0
+      stylelint: 18.2.0
 
-  stylelint@18.1.0:
+  stylelint@18.2.0:
     dependencies:
       '@csstools/css-calc': 3.4.4(@csstools/css-parser-algorithms@4.0.3(@csstools/css-tokenizer@4.0.3))(@csstools/css-tokenizer@4.0.3)
       '@csstools/css-parser-algorithms': 4.0.3(@csstools/css-tokenizer@4.0.3)
@@ -11473,7 +11473,7 @@ snapshots:
 
   ufo@1.6.4: {}
 
-  ultracite@8.3.2(oxfmt@0.81.0)(oxlint@1.95.0)(stylelint@18.1.0):
+  ultracite@8.3.2(oxfmt@0.81.0)(oxlint@1.95.0)(stylelint@18.2.0):
     dependencies:
       '@clack/prompts': 1.9.0
       cli-truncate: 6.2.0
@@ -11497,7 +11497,7 @@ snapshots:
     optionalDependencies:
       oxfmt: 0.81.0
       oxlint: 1.95.0
-      stylelint: 18.1.0
+      stylelint: 18.2.0
 
   unconfig-core@7.5.0:
     dependencies:
