@@ -52,7 +52,7 @@ catalog:
 
 overrides:
   # GHSA-3g3m-2fjr-6pw4、GHSA-g3hv-75wg-m249: @storybook/react-vite が依存する 0.7 系は glob 13 を使う
-  "@joshwooding/vite-plugin-react-docgen-typescript>glob": 14.0.7
+  "@joshwooding/vite-plugin-react-docgen-typescript>glob": 15.0.0
   # GHSA-rj75-hqrm-r3gf: @tailwindcss/typography は postcss-selector-parser 6.0.10 に固定している
   "@tailwindcss/typography>postcss-selector-parser": 6.1.6
 
