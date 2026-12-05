@@ -45,7 +45,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           type="application/opensearchdescription+xml"
         />
       </head>
-      <body className="grid min-h-svh grid-rows-[auto_1fr_auto] bg-background text-foreground antialiased">
+      <body className="grid min-h-svh grid-cols-1 grid-rows-[auto_1fr_auto] bg-background text-foreground antialiased">
         <SkipLink />
         <PageVisitTracker />
         {/* `usePathname()` は動的なルートで Suspense の中に置く */}
