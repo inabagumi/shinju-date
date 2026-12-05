@@ -113,12 +113,36 @@ test.describe("Videos - Talent filter", () => {
       getSelectedTalentList(page).getByText("朝霧ミオ")
     ).toBeVisible();
 
-    const hasHorizontalScroll = await page.evaluate(
-      () =>
-        document.documentElement.scrollWidth >
-        document.documentElement.clientWidth
-    );
+    // 失敗したときに原因がわかるよう、はみ出している要素を並べて比べる
+    const overflowingElements = await page.evaluate(() => {
+      const { clientWidth, scrollWidth } = document.documentElement;
 
-    expect(hasHorizontalScroll).toBe(false);
+      if (scrollWidth <= clientWidth) {
+        return [];
+      }
+
+      const elements = [...document.body.querySelectorAll("*")].filter(
+        // 1px 未満の端数は、スクロールにならないので除く
+        (element) =>
+          Math.round(element.getBoundingClientRect().right) > clientWidth
+      );
+
+      // 子孫にはみ出す要素がないもの（原因に近いもの）だけを残す
+      return elements
+        .filter(
+          (element) =>
+            !elements.some(
+              (other) => other !== element && element.contains(other)
+            )
+        )
+        .map((element) => {
+          const { left, right } = element.getBoundingClientRect();
+          const text = element.textContent?.trim().slice(0, 30) ?? "";
+
+          return `<${element.tagName.toLowerCase()} class="${element.getAttribute("class") ?? ""}"> ${Math.round(left)}-${Math.round(right)}px of ${clientWidth}px (scrollWidth: ${scrollWidth}px) "${text}"`;
+        });
+    });
+
+    expect(overflowingElements).toStrictEqual([]);
   });
 });
