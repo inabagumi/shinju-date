@@ -20,8 +20,8 @@ vi.mock(import("@/lib/youtube-channel-icon"), () => ({
     .mockResolvedValue("unchanged"),
 }));
 
-const test = setupActionTest();
-const { supabase } = test;
+const harness = setupActionTest();
+const { supabase } = harness;
 
 vi.spyOn(Temporal.Now, "instant").mockReturnValue(
   Temporal.Instant.from("2024-11-24T17:00:00Z")
@@ -49,7 +49,7 @@ describe(touchTalent, () => {
     expect(talentTouches()[0]?.body).toStrictEqual({ p_talent_id: talentId });
     // `updated_at` is left to the trigger, so the talent is not updated directly
     expect(supabase.calls("update", "talents")).toHaveLength(0);
-    expect(test.logger.error).not.toHaveBeenCalled();
+    expect(harness.logger.error).not.toHaveBeenCalled();
   });
 
   it("logs and returns the error instead of throwing when the update fails", async () => {
@@ -65,7 +65,7 @@ describe(touchTalent, () => {
       code: "42501",
       message: "permission denied",
     });
-    expect(test.logger.error).toHaveBeenCalledWith(
+    expect(harness.logger.error).toHaveBeenCalledWith(
       "タレントの更新日時の更新に失敗しました",
       { error, talentId }
     );
@@ -165,7 +165,7 @@ describe(linkAccount, () => {
         youtube_handle: "@example",
       }
     );
-    test.expectAuditLog("YOUTUBE_CHANNEL_CREATE", talentId, {
+    harness.expectAuditLog("YOUTUBE_CHANNEL_CREATE", talentId, {
       account: {
         id: "channel-row-1",
         name: "Example Channel",
@@ -190,7 +190,7 @@ describe(linkAccount, () => {
     });
 
     await expect(promise).rejects.toMatchObject({ code: "XX000" });
-    test.expectNoAuditLog();
-    test.expectNotRevalidated();
+    harness.expectNoAuditLog();
+    harness.expectNotRevalidated();
   });
 });

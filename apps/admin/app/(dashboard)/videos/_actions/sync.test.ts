@@ -17,7 +17,7 @@ vi.mock(import("@/lib/scraper"), () => ({
   createScraper: scraper.createScraper,
 }));
 
-const test = setupActionTest();
+const harness = setupActionTest();
 
 /**
  * 予期しない例外のときに画面に出る文（`@/lib/action` の `ACTION_FAILED_ERROR_MESSAGE`）。
@@ -26,7 +26,7 @@ const test = setupActionTest();
  */
 const ACTION_FAILED_ERROR =
   "処理に失敗しました。時間をおいて、もう一度お試しください。";
-const { supabase } = test;
+const { supabase } = harness;
 
 const now = Temporal.Instant.from("2024-11-24T17:00:00Z");
 
@@ -82,14 +82,14 @@ describe("syncVideoAction()", () => {
       data: { message: "動画情報を同期しました。" },
       success: true,
     });
-    test.expectAuditLog("VIDEO_SYNC", videoId, {
+    harness.expectAuditLog("VIDEO_SYNC", videoId, {
       changes: {
         after: { title: "New Title", video_kind: "short" },
         before: { title: "Saved Title", video_kind: "standard" },
       },
       entityName: "New Title",
     });
-    test.expectRevalidated(revalidated);
+    harness.expectRevalidated(revalidated);
   });
 
   it("reports an up-to-date video without recording or revalidating", async () => {
@@ -102,8 +102,8 @@ describe("syncVideoAction()", () => {
       data: { message: "動画情報は既に最新です。", unchanged: true },
       success: true,
     });
-    test.expectNoAuditLog();
-    test.expectNotRevalidated();
+    harness.expectNoAuditLog();
+    harness.expectNotRevalidated();
   });
 
   it.each([
@@ -123,7 +123,7 @@ describe("syncVideoAction()", () => {
         },
         success: true,
       });
-      test.expectAuditLog("VIDEO_SYNC", videoId, {
+      harness.expectAuditLog("VIDEO_SYNC", videoId, {
         changes: {
           after: {
             deleted_at: toDBString(now),
@@ -133,7 +133,7 @@ describe("syncVideoAction()", () => {
         },
         entityName: "Saved Title",
       });
-      test.expectRevalidated(revalidated);
+      harness.expectRevalidated(revalidated);
     }
   );
 
@@ -147,8 +147,8 @@ describe("syncVideoAction()", () => {
       error: "動画が見つかりませんでした。",
       success: false,
     });
-    test.expectNoAuditLog();
-    test.expectNotRevalidated();
+    harness.expectNoAuditLog();
+    harness.expectNotRevalidated();
   });
 
   it("reports a video that is not saved without calling the scraper", async () => {
@@ -161,8 +161,8 @@ describe("syncVideoAction()", () => {
       success: false,
     });
     expect(scraper.createScraper).not.toHaveBeenCalled();
-    test.expectNoAuditLog();
-    test.expectNotRevalidated();
+    harness.expectNoAuditLog();
+    harness.expectNotRevalidated();
   });
 
   it("reports a failure of the scraper", async () => {
@@ -175,15 +175,15 @@ describe("syncVideoAction()", () => {
       error: ACTION_FAILED_ERROR,
       success: false,
     });
-    expect(test.logger.error).toHaveBeenCalledWith(
+    expect(harness.logger.error).toHaveBeenCalledWith(
       "Server Action が失敗しました",
       expect.objectContaining({
         action: "syncVideoAction",
         args: [videoId],
       })
     );
-    test.expectNoAuditLog();
-    test.expectNotRevalidated();
+    harness.expectNoAuditLog();
+    harness.expectNotRevalidated();
   });
 
   it.each([
@@ -199,7 +199,7 @@ describe("syncVideoAction()", () => {
     });
     expect(supabase.requests).toHaveLength(0);
     expect(scraper.refreshVideo).not.toHaveBeenCalled();
-    test.expectNoAuditLog();
-    test.expectNotRevalidated();
+    harness.expectNoAuditLog();
+    harness.expectNotRevalidated();
   });
 });

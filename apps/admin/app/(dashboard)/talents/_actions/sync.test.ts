@@ -22,7 +22,7 @@ vi.mock(import("@/lib/scraper"), () => ({
   createScraper: scraper.createScraper,
 }));
 
-const test = setupActionTest();
+const harness = setupActionTest();
 
 /**
  * 予期しない例外のときに画面に出る文（`@/lib/action` の `ACTION_FAILED_ERROR_MESSAGE`）。
@@ -31,7 +31,7 @@ const test = setupActionTest();
  */
 const ACTION_FAILED_ERROR =
   "処理に失敗しました。時間をおいて、もう一度お試しください。";
-const { supabase } = test;
+const { supabase } = harness;
 
 const now = Temporal.Instant.from("2024-11-24T17:00:00Z");
 
@@ -139,7 +139,7 @@ describe("talent sync actions", () => {
         success: true,
       });
       expect(talentTouches()[0]?.body).toStrictEqual({ p_talent_id: talentId });
-      test.expectAuditLog("CHANNEL_SYNC", talentId, {
+      harness.expectAuditLog("CHANNEL_SYNC", talentId, {
         accounts: [
           {
             changes: updatedChannel.changes,
@@ -150,7 +150,7 @@ describe("talent sync actions", () => {
         entityName: "Talent Name",
         platform: "youtube",
       });
-      test.expectRevalidated(revalidated);
+      harness.expectRevalidated(revalidated);
     });
 
     it("records a changed icon even when the name did not change", async () => {
@@ -164,7 +164,7 @@ describe("talent sync actions", () => {
         data: { unchanged: false },
         success: true,
       });
-      test.expectAuditLog("CHANNEL_SYNC", talentId, {
+      harness.expectAuditLog("CHANNEL_SYNC", talentId, {
         accounts: [{ iconUpdated: true, id: "row", name: "Name" }],
         entityName: "Talent Name",
         platform: "youtube",
@@ -181,8 +181,8 @@ describe("talent sync actions", () => {
         success: true,
       });
       expect(talentTouches()).toHaveLength(0);
-      test.expectNoAuditLog();
-      test.expectNotRevalidated();
+      harness.expectNoAuditLog();
+      harness.expectNotRevalidated();
     });
 
     it("still reports the updated channels when another one is missing on YouTube", async () => {
@@ -208,7 +208,7 @@ describe("talent sync actions", () => {
         error: YOUTUBE_CHANNEL_NOT_FOUND_ERROR,
         success: false,
       });
-      test.expectNoAuditLog();
+      harness.expectNoAuditLog();
     });
 
     it("fails without the message of the error when YouTube cannot be read", async () => {
@@ -221,11 +221,11 @@ describe("talent sync actions", () => {
         error: ACTION_FAILED_ERROR,
         success: false,
       });
-      expect(test.logger.error).toHaveBeenCalledWith(
+      expect(harness.logger.error).toHaveBeenCalledWith(
         "タレントの同期に失敗しました",
         { error, platform: "youtube", talentId }
       );
-      test.expectNoAuditLog();
+      harness.expectNoAuditLog();
     });
 
     it("fails when the talent cannot be touched", async () => {
@@ -242,7 +242,7 @@ describe("talent sync actions", () => {
         error: ACTION_FAILED_ERROR,
         success: false,
       });
-      test.expectNoAuditLog();
+      harness.expectNoAuditLog();
     });
 
     it("returns an error when the talent has no YouTube channels", async () => {
@@ -281,14 +281,14 @@ describe("talent sync actions", () => {
       });
       expect(scraper.createScraper).toHaveBeenCalledWith("twitch");
       expect(scraper.twitch).toHaveBeenCalledWith(talentId, now);
-      test.expectAuditLog("CHANNEL_SYNC", talentId, {
+      harness.expectAuditLog("CHANNEL_SYNC", talentId, {
         accounts: [
           { changes: updatedUser.changes, id: "user-row-1", name: "User" },
         ],
         entityName: "Talent Name",
         platform: "twitch",
       });
-      test.expectRevalidated(revalidated);
+      harness.expectRevalidated(revalidated);
     });
 
     it("reports up to date when no user changed", async () => {
@@ -303,7 +303,7 @@ describe("talent sync actions", () => {
           success: true,
         }
       );
-      test.expectNoAuditLog();
+      harness.expectNoAuditLog();
     });
 
     it("records the icon of a user whose name could not be written", async () => {
@@ -317,7 +317,7 @@ describe("talent sync actions", () => {
         data: { unchanged: false },
         success: true,
       });
-      test.expectAuditLog("CHANNEL_SYNC", talentId, {
+      harness.expectAuditLog("CHANNEL_SYNC", talentId, {
         accounts: [{ iconUpdated: true, id: "row", name: "Name" }],
         entityName: "Talent Name",
         platform: "twitch",
@@ -333,7 +333,7 @@ describe("talent sync actions", () => {
           success: false,
         }
       );
-      test.expectNoAuditLog();
+      harness.expectNoAuditLog();
     });
 
     it("returns an error when the talent has no Twitch users", async () => {
@@ -362,13 +362,13 @@ describe("talent sync actions", () => {
         },
         success: true,
       });
-      expect(test.createAuditLog).toHaveBeenCalledTimes(2);
-      test.expectAuditLog(
+      expect(harness.createAuditLog).toHaveBeenCalledTimes(2);
+      harness.expectAuditLog(
         "CHANNEL_SYNC",
         talentId,
         expect.objectContaining({ platform: "youtube" })
       );
-      test.expectAuditLog(
+      harness.expectAuditLog(
         "CHANNEL_SYNC",
         talentId,
         expect.objectContaining({ platform: "twitch" })
@@ -400,8 +400,8 @@ describe("talent sync actions", () => {
         success: true,
         warnings: ["YouTube: 同期に失敗しました。"],
       });
-      expect(test.createAuditLog).toHaveBeenCalledOnce();
-      test.expectAuditLog(
+      expect(harness.createAuditLog).toHaveBeenCalledOnce();
+      harness.expectAuditLog(
         "CHANNEL_SYNC",
         talentId,
         expect.objectContaining({ platform: "twitch" })
@@ -436,7 +436,7 @@ describe("talent sync actions", () => {
         error: `YouTube: 同期に失敗しました。\nTwitch: 同期に失敗しました。${TWITCH_USER_NOT_FOUND_ERROR}`,
         success: false,
       });
-      test.expectNoAuditLog();
+      harness.expectNoAuditLog();
     });
 
     it("reports each platform when everything is up to date", async () => {
@@ -455,8 +455,8 @@ describe("talent sync actions", () => {
         },
         success: true,
       });
-      test.expectNoAuditLog();
-      test.expectNotRevalidated();
+      harness.expectNoAuditLog();
+      harness.expectNotRevalidated();
     });
 
     it("returns an error when the talent has no accounts", async () => {
@@ -503,8 +503,8 @@ describe("talent sync actions", () => {
       });
       expect(supabase.requests).toStrictEqual([]);
       expect(scraper.createScraper).not.toHaveBeenCalled();
-      test.expectNoAuditLog();
-      test.expectNotRevalidated();
+      harness.expectNoAuditLog();
+      harness.expectNotRevalidated();
     });
   });
 });

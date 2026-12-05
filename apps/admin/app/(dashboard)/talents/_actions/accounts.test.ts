@@ -39,7 +39,7 @@ vi.mock(import("@/lib/twitch-user-icon"), () => ({
     .mockResolvedValue("unchanged"),
 }));
 
-const test = setupActionTest();
+const harness = setupActionTest();
 
 /**
  * 予期しない例外のときに画面に出る文（`@/lib/action` の `ACTION_FAILED_ERROR_MESSAGE`）。
@@ -48,7 +48,7 @@ const test = setupActionTest();
  */
 const ACTION_FAILED_ERROR =
   "処理に失敗しました。時間をおいて、もう一度お試しください。";
-const { supabase } = test;
+const { supabase } = harness;
 
 vi.spyOn(Temporal.Now, "instant").mockReturnValue(
   Temporal.Instant.from("2024-11-24T17:00:00Z")
@@ -253,8 +253,8 @@ const expectTalentTouched = (): void => {
 /** Asserts that nothing that follows a change was done. */
 const expectNothingCompleted = (): void => {
   expect(talentTouches()).toHaveLength(0);
-  test.expectNoAuditLog();
-  test.expectNotRevalidated();
+  harness.expectNoAuditLog();
+  harness.expectNotRevalidated();
 };
 
 describe.each(platformCases)("$platform accounts", (platformCase) => {
@@ -317,8 +317,12 @@ describe.each(platformCases)("$platform accounts", (platformCase) => {
           .toSorted()
       ).toStrictEqual(accountSelect.toSorted());
       expectTalentTouched();
-      test.expectAuditLog(platformCase.linkAuditAction, talentId, auditDetails);
-      test.expectRevalidated({
+      harness.expectAuditLog(
+        platformCase.linkAuditAction,
+        talentId,
+        auditDetails
+      );
+      harness.expectRevalidated({
         paths: [`/talents/${talentId}`, "/talents"],
         tags: [["talents", "videos"]],
       });
@@ -378,11 +382,15 @@ describe.each(platformCases)("$platform accounts", (platformCase) => {
       const result = await addValidAccount();
 
       expect(result).toStrictEqual({ success: true });
-      expect(test.logger.error).toHaveBeenCalledWith(
+      expect(harness.logger.error).toHaveBeenCalledWith(
         "タレントの更新日時の更新に失敗しました",
         expect.objectContaining({ talentId })
       );
-      test.expectAuditLog(platformCase.linkAuditAction, talentId, auditDetails);
+      harness.expectAuditLog(
+        platformCase.linkAuditAction,
+        talentId,
+        auditDetails
+      );
     });
 
     it("should return an error when the talent ID is missing", async () => {
@@ -434,7 +442,7 @@ describe.each(platformCases)("$platform accounts", (platformCase) => {
       expect(result).toStrictEqual({
         errors: { generic: [messages.credentialsMissing] },
       });
-      expect(test.logger.error).not.toHaveBeenCalled();
+      expect(harness.logger.error).not.toHaveBeenCalled();
     });
 
     it("should return an error and log when the API cannot be reached", async () => {
@@ -447,7 +455,7 @@ describe.each(platformCases)("$platform accounts", (platformCase) => {
       expect(result).toStrictEqual({
         errors: { generic: [messages.apiFailed] },
       });
-      expect(test.logger.error).toHaveBeenCalledWith(
+      expect(harness.logger.error).toHaveBeenCalledWith(
         "アカウントを解決する API の呼び出しに失敗しました",
         { error: apiError, platform: platformCase.platform }
       );
@@ -506,7 +514,7 @@ describe.each(platformCases)("$platform accounts", (platformCase) => {
       expect(result).toStrictEqual({
         error: ACTION_FAILED_ERROR,
       });
-      expect(test.logger.error).toHaveBeenCalledWith(
+      expect(harness.logger.error).toHaveBeenCalledWith(
         "Server Action が失敗しました",
         expect.any(Object)
       );
@@ -533,12 +541,12 @@ describe.each(platformCases)("$platform accounts", (platformCase) => {
       expect(removal?.query["id"]).toBe(`eq.${accountId}`);
       expect(removal?.query["talent_id"]).toBe(`eq.${talentId}`);
       expectTalentTouched();
-      test.expectAuditLog(
+      harness.expectAuditLog(
         platformCase.unlinkAuditAction,
         talentId,
         auditDetails
       );
-      test.expectRevalidated({
+      harness.expectRevalidated({
         paths: [`/talents/${talentId}`, "/talents"],
         tags: [["talents", "videos"]],
       });
@@ -568,7 +576,7 @@ describe.each(platformCases)("$platform accounts", (platformCase) => {
         error: messages.unlinkNotFound,
         success: false,
       });
-      expect(test.logger.warn).toHaveBeenCalledWith(
+      expect(harness.logger.warn).toHaveBeenCalledWith(
         "削除対象のアカウントが見つかりませんでした",
         { accountId, platform: platformCase.platform, talentId }
       );
@@ -612,7 +620,7 @@ describe.each(platformCases)("$platform accounts", (platformCase) => {
         error: ACTION_FAILED_ERROR,
         success: false,
       });
-      expect(test.logger.error).toHaveBeenCalledWith(
+      expect(harness.logger.error).toHaveBeenCalledWith(
         "Server Action が失敗しました",
         expect.any(Object)
       );

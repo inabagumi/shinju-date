@@ -269,8 +269,8 @@ import { postgresError } from "@/test/supabase";
 
 import { restoreAction } from "../index";
 
-const test = setupActionTest();
-const { supabase } = test;
+const harness = setupActionTest();
+const { supabase } = harness;
 
 describe("restoreAction", () => {
   it("restores the videos", async () => {
@@ -282,10 +282,10 @@ describe("restoreAction", () => {
       success: true,
     });
     expect(supabase.calls("update", "videos")).toHaveLength(1);
-    test.expectAuditLog("VIDEO_RESTORE", "videos", "video-1", {
+    harness.expectAuditLog("VIDEO_RESTORE", "videos", "video-1", {
       entityName: "Video",
     });
-    test.expectRevalidated({ paths: ["/videos"], tags: [["videos"]] });
+    harness.expectRevalidated({ paths: ["/videos"], tags: [["videos"]] });
   });
 
   it("reports a database error", async () => {
@@ -297,7 +297,7 @@ describe("restoreAction", () => {
   });
 
   it("requires an administrator", async () => {
-    test.signOut();
+    harness.signOut();
 
     await expect(restoreAction(["video-1"])).resolves.toMatchObject({
       success: false,

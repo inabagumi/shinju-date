@@ -14,8 +14,8 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { unauthenticatedFormState, unauthenticatedResult } from "@/lib/auth";
 import { setupActionTest } from "@/test/action-harness";
 
-const test = setupActionTest();
-const { supabase } = test;
+const harness = setupActionTest();
+const { supabase } = harness;
 
 /** `apps/admin` */
 const APP_ROOT = fileURLToPath(new URL("../../../", import.meta.url));
@@ -68,17 +68,17 @@ const cases = actions.flatMap(([name, action]) =>
 );
 
 const expectNoSideEffects = () => {
-  expect(test.createSupabaseServerClient).not.toHaveBeenCalled();
+  expect(harness.createSupabaseServerClient).not.toHaveBeenCalled();
   // No PostgREST request at all, through either client
   expect(supabase.requests).toStrictEqual([]);
-  expect(test.getRedisClient).not.toHaveBeenCalled();
-  test.expectNoAuditLog();
-  test.expectNotRevalidated();
+  expect(harness.getRedisClient).not.toHaveBeenCalled();
+  harness.expectNoAuditLog();
+  harness.expectNotRevalidated();
 };
 
 describe("mutation Server Actions without an authenticated user", () => {
   beforeEach(() => {
-    test.signOut();
+    harness.signOut();
   });
 
   it("collects the actions", () => {
@@ -94,7 +94,7 @@ describe("mutation Server Actions without an authenticated user", () => {
         unauthenticatedResult(),
         unauthenticatedFormState(),
       ]).toContainEqual(result);
-      expect(test.requireAuthenticatedUser).toHaveBeenCalledOnce();
+      expect(harness.requireAuthenticatedUser).toHaveBeenCalledOnce();
       expectNoSideEffects();
     }
   );

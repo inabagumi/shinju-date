@@ -34,8 +34,8 @@ vi.mock(import("@shinju-date/video-backfill"), async (importOriginal) => {
   };
 });
 
-const test = setupActionTest();
-const { supabase } = test;
+const harness = setupActionTest();
+const { supabase } = harness;
 
 /** `auth.admin.getUserById()` of the service role client. */
 const getUserById = vi.spyOn(supabase.client.auth.admin, "getUserById");
@@ -45,7 +45,7 @@ const job = (id: string) =>
 
 describe("video backfill history actions", () => {
   beforeEach(() => {
-    test.signIn({ id: "user-1" });
+    harness.signIn({ id: "user-1" });
   });
 
   const talents = [
@@ -277,7 +277,7 @@ describe("video backfill history actions", () => {
           },
         ],
       ]);
-      expect(test.createAuditLog).toHaveBeenCalledExactlyOnceWith(
+      expect(harness.createAuditLog).toHaveBeenCalledExactlyOnceWith(
         supabase.client,
         "VIDEO_BACKFILL",
         null,
@@ -318,7 +318,7 @@ describe("video backfill history actions", () => {
           success: false,
         }
       );
-      expect(test.createAuditLog).not.toHaveBeenCalled();
+      expect(harness.createAuditLog).not.toHaveBeenCalled();
     });
 
     it("records the accounts that were queued when others cannot be", async () => {
@@ -335,7 +335,7 @@ describe("video backfill history actions", () => {
           ],
         }
       );
-      expect(test.createAuditLog).toHaveBeenCalledOnce();
+      expect(harness.createAuditLog).toHaveBeenCalledOnce();
     });
 
     it("reports a failure without an audit log when nothing was queued", async () => {
@@ -347,7 +347,7 @@ describe("video backfill history actions", () => {
           success: false,
         }
       );
-      expect(test.createAuditLog).not.toHaveBeenCalled();
+      expect(harness.createAuditLog).not.toHaveBeenCalled();
     });
 
     it("does nothing when no job failed", async () => {
