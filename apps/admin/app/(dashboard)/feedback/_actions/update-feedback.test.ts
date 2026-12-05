@@ -9,8 +9,8 @@ import {
   updateFeatureRequestStatusAction,
 } from "./update-feedback";
 
-const test = setupActionTest();
-const { supabase } = test;
+const harness = setupActionTest();
+const { supabase } = harness;
 
 const ID = "70000000-0000-0000-0000-000000000001";
 const MEMO = "検索の絞り込みと合わせて、次の四半期に対応する。";
@@ -49,7 +49,7 @@ const errorState = (message: string) => ({ errors: { generic: [message] } });
 /** What the audit log entries record, without the client passed first. */
 const recordedAuditLogs = (): string =>
   JSON.stringify(
-    test.createAuditLog.mock.calls.map(
+    harness.createAuditLog.mock.calls.map(
       ([, ...args]: unknown[]): unknown[] => args
     )
   );
@@ -69,14 +69,14 @@ describe("updateFeatureRequestStatusAction()", () => {
     expect(supabase.calls("update", "feature_requests")).toMatchObject([
       { body: { status: "in_progress" }, query: { id: `eq.${ID}` } },
     ]);
-    test.expectAuditLog("FEATURE_REQUEST_UPDATE", ID, {
+    harness.expectAuditLog("FEATURE_REQUEST_UPDATE", ID, {
       changes: {
         after: { status: "in_progress" },
         before: { status: "pending" },
       },
       entityName: "検索結果を配信日で絞り込みたいです",
     });
-    test.expectRevalidated({ paths: ["/feedback", `/feedback/${ID}`] });
+    harness.expectRevalidated({ paths: ["/feedback", `/feedback/${ID}`] });
   });
 
   it("names the feedback by the first 40 characters of its message", async () => {
@@ -86,7 +86,7 @@ describe("updateFeatureRequestStatusAction()", () => {
 
     await updateFeatureRequestStatusAction({}, statusForm("resolved"));
 
-    test.expectAuditLog(
+    harness.expectAuditLog(
       "FEATURE_REQUEST_UPDATE",
       ID,
       expect.objectContaining({ entityName: "あ".repeat(40) })
@@ -105,7 +105,7 @@ describe("updateFeatureRequestStatusAction()", () => {
 
     expect(result).toStrictEqual({ success: true });
     expect(supabase.calls("update", "feature_requests")).toStrictEqual([]);
-    test.expectNoAuditLog();
+    harness.expectNoAuditLog();
   });
 
   it("returns an error for a feedback that does not exist", async () => {
@@ -118,7 +118,7 @@ describe("updateFeatureRequestStatusAction()", () => {
       errorState("フィードバックが見つかりませんでした。")
     );
     expect(supabase.calls("update", "feature_requests")).toStrictEqual([]);
-    test.expectNoAuditLog();
+    harness.expectNoAuditLog();
   });
 
   it("records nothing when the update fails", async () => {
@@ -137,8 +137,8 @@ describe("updateFeatureRequestStatusAction()", () => {
     );
 
     expect(result).toStrictEqual({ error: ACTION_FAILED_ERROR });
-    test.expectNoAuditLog();
-    test.expectNotRevalidated();
+    harness.expectNoAuditLog();
+    harness.expectNotRevalidated();
   });
 });
 
@@ -154,7 +154,7 @@ describe("updateFeatureRequestMemoAction()", () => {
     expect(supabase.calls("update", "feature_requests")).toMatchObject([
       { body: { admin_memo: MEMO }, query: { id: `eq.${ID}` } },
     ]);
-    test.expectAuditLog("FEATURE_REQUEST_UPDATE", ID, {
+    harness.expectAuditLog("FEATURE_REQUEST_UPDATE", ID, {
       changes: {
         after: { hasMemo: true },
         before: { hasMemo: false },
@@ -162,7 +162,7 @@ describe("updateFeatureRequestMemoAction()", () => {
       entityName: "Message",
     });
     expect(recordedAuditLogs()).not.toContain(MEMO);
-    test.expectRevalidated({ paths: ["/feedback", `/feedback/${ID}`] });
+    harness.expectRevalidated({ paths: ["/feedback", `/feedback/${ID}`] });
   });
 
   it("records a change to an existing memo, without either memo", async () => {
@@ -174,7 +174,7 @@ describe("updateFeatureRequestMemoAction()", () => {
 
     await updateFeatureRequestMemoAction({}, memoForm(MEMO));
 
-    test.expectAuditLog("FEATURE_REQUEST_UPDATE", ID, {
+    harness.expectAuditLog("FEATURE_REQUEST_UPDATE", ID, {
       changes: {
         after: { hasMemo: true },
         before: { hasMemo: true },
@@ -196,7 +196,7 @@ describe("updateFeatureRequestMemoAction()", () => {
 
     await updateFeatureRequestMemoAction({}, memoForm(""));
 
-    test.expectAuditLog("FEATURE_REQUEST_UPDATE", ID, {
+    harness.expectAuditLog("FEATURE_REQUEST_UPDATE", ID, {
       changes: {
         after: { hasMemo: false },
         before: { hasMemo: true },
@@ -222,7 +222,7 @@ describe("updateFeatureRequestMemoAction()", () => {
 
       expect(result).toStrictEqual({ success: true });
       expect(supabase.calls("update", "feature_requests")).toStrictEqual([]);
-      test.expectNoAuditLog();
+      harness.expectNoAuditLog();
     }
   );
 
@@ -233,7 +233,7 @@ describe("updateFeatureRequestMemoAction()", () => {
       errorState("フィードバックが見つかりませんでした。")
     );
     expect(supabase.calls("update", "feature_requests")).toStrictEqual([]);
-    test.expectNoAuditLog();
+    harness.expectNoAuditLog();
   });
 
   it("records nothing when the update fails", async () => {
@@ -249,8 +249,8 @@ describe("updateFeatureRequestMemoAction()", () => {
     const result = await updateFeatureRequestMemoAction({}, memoForm(MEMO));
 
     expect(result).toStrictEqual({ error: ACTION_FAILED_ERROR });
-    test.expectNoAuditLog();
-    test.expectNotRevalidated();
+    harness.expectNoAuditLog();
+    harness.expectNotRevalidated();
   });
 });
 
@@ -267,8 +267,8 @@ describe("markFeatureRequestAsReadAction()", () => {
       expect(supabase.calls("update", "feature_requests")).toMatchObject([
         { body: { is_read: isRead }, query: { id: `eq.${ID}` } },
       ]);
-      test.expectNoAuditLog();
-      test.expectRevalidated({ paths: ["/feedback", `/feedback/${ID}`] });
+      harness.expectNoAuditLog();
+      harness.expectRevalidated({ paths: ["/feedback", `/feedback/${ID}`] });
     }
   );
 
@@ -282,7 +282,7 @@ describe("markFeatureRequestAsReadAction()", () => {
     const result = await markFeatureRequestAsReadAction({}, readForm("true"));
 
     expect(result).toStrictEqual({ error: ACTION_FAILED_ERROR });
-    test.expectNotRevalidated();
+    harness.expectNotRevalidated();
   });
 });
 
@@ -297,7 +297,7 @@ const signInWithRecordedClient = () => {
     from,
   });
 
-  test.requireAuthenticatedUser.mockResolvedValue({
+  harness.requireAuthenticatedUser.mockResolvedValue({
     supabaseClient,
     user: TEST_USER,
   });
@@ -380,8 +380,8 @@ describe("with an invalid input", () => {
   ])("updates nothing for %s", async (_label, action) => {
     await expect(action()).resolves.toStrictEqual(INVALID_INPUT);
     expect(supabase.requests).toStrictEqual([]);
-    test.expectNoAuditLog();
-    test.expectNotRevalidated();
+    harness.expectNoAuditLog();
+    harness.expectNotRevalidated();
   });
 
   it("updates nothing for a memo longer than 10,000 characters", async () => {
@@ -391,8 +391,8 @@ describe("with an invalid input", () => {
       errorState("メモは10,000文字以内で入力してください。")
     );
     expect(supabase.requests).toStrictEqual([]);
-    test.expectNoAuditLog();
-    test.expectNotRevalidated();
+    harness.expectNoAuditLog();
+    harness.expectNotRevalidated();
   });
 
   it("accepts a memo of 10,000 characters", async () => {

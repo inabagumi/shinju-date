@@ -33,7 +33,7 @@ vi.mock(import("@/lib/youtube-channel-icon"), async (importOriginal) => {
   };
 });
 
-const test = setupActionTest();
+const harness = setupActionTest();
 
 /**
  * 予期しない例外のときに画面に出る文（`@/lib/action` の `ACTION_FAILED_ERROR_MESSAGE`）。
@@ -42,7 +42,7 @@ const test = setupActionTest();
  */
 const ACTION_FAILED_ERROR =
   "処理に失敗しました。時間をおいて、もう一度お試しください。";
-const { supabase } = test;
+const { supabase } = harness;
 
 vi.spyOn(Temporal.Now, "instant").mockReturnValue(
   Temporal.Instant.from("2024-11-24T17:00:00Z")
@@ -86,10 +86,10 @@ describe("updateTalentAction()", () => {
       reading: null,
       theme_color: "#FF5733",
     });
-    test.expectAuditLog("CHANNEL_UPDATE", TALENT_ID, {
+    harness.expectAuditLog("CHANNEL_UPDATE", TALENT_ID, {
       entityName: "Updated Talent",
     });
-    test.expectRevalidated({
+    harness.expectRevalidated({
       paths: ["/talents"],
       tags: [["talents", "videos"]],
     });
@@ -112,7 +112,7 @@ describe("updateTalentAction()", () => {
         ],
       },
     });
-    expect(test.logger.warn).toHaveBeenCalledWith(
+    expect(harness.logger.warn).toHaveBeenCalledWith(
       "更新対象のタレントが見つかりませんでした",
       { id: TALENT_ID }
     );
@@ -132,7 +132,7 @@ describe("updateTalentAction()", () => {
 
     expect(result).toStrictEqual({ success: true });
     expect(talentUpdates()).toHaveLength(1);
-    test.expectAuditLog("CHANNEL_UPDATE", seedTalentId, {
+    harness.expectAuditLog("CHANNEL_UPDATE", seedTalentId, {
       entityName: "Updated Talent",
     });
   });
@@ -278,7 +278,7 @@ describe("updateTalentAction()", () => {
 
     // 予期しないエラーの文は画面に出さない
     expect(result).toStrictEqual({ error: ACTION_FAILED_ERROR });
-    expect(test.logger.error).toHaveBeenCalledWith(
+    expect(harness.logger.error).toHaveBeenCalledWith(
       "Server Action が失敗しました",
       { action: "updateTalentAction", error: DATABASE_ERROR }
     );
@@ -355,10 +355,10 @@ describe.each(lifecycleActionCases)("$name", (testCase) => {
     expect(talentUpdates()).toHaveLength(1);
     expect(talentUpdates()[0]?.body).toStrictEqual(testCase.expectedUpdate);
     expect(talentUpdates()[0]?.query["select"]).toBe("name");
-    test.expectAuditLog(testCase.auditAction, TALENT_ID, {
+    harness.expectAuditLog(testCase.auditAction, TALENT_ID, {
       entityName: "Test Talent",
     });
-    test.expectRevalidated({
+    harness.expectRevalidated({
       paths: ["/talents", `/talents/${TALENT_ID}`],
       tags: [["talents", "videos"]],
     });
@@ -399,12 +399,12 @@ describe.each(lifecycleActionCases)("$name", (testCase) => {
       error: testCase.notFoundError,
       success: false,
     });
-    expect(test.logger.warn).toHaveBeenCalledWith(testCase.notFoundWarning, {
+    expect(harness.logger.warn).toHaveBeenCalledWith(testCase.notFoundWarning, {
       id: TALENT_ID,
     });
-    expect(test.logger.error).not.toHaveBeenCalled();
-    test.expectNoAuditLog();
-    expect(test.revalidateTags).not.toHaveBeenCalled();
+    expect(harness.logger.error).not.toHaveBeenCalled();
+    harness.expectNoAuditLog();
+    expect(harness.revalidateTags).not.toHaveBeenCalled();
   });
 
   it.each([
@@ -421,8 +421,8 @@ describe.each(lifecycleActionCases)("$name", (testCase) => {
       success: false,
     });
     expect(supabase.requests).toHaveLength(0);
-    test.expectNoAuditLog();
-    test.expectNotRevalidated();
+    harness.expectNoAuditLog();
+    harness.expectNotRevalidated();
   });
 
   it("should handle database errors other than a missing row", async () => {
@@ -435,18 +435,18 @@ describe.each(lifecycleActionCases)("$name", (testCase) => {
       error: ACTION_FAILED_ERROR,
       success: false,
     });
-    expect(test.logger.error).toHaveBeenCalledWith(
+    expect(harness.logger.error).toHaveBeenCalledWith(
       "Server Action が失敗しました",
       { action: testCase.name, args: [TALENT_ID], error: DATABASE_ERROR }
     );
-    test.expectNoAuditLog();
-    expect(test.revalidateTags).not.toHaveBeenCalled();
+    harness.expectNoAuditLog();
+    expect(harness.revalidateTags).not.toHaveBeenCalled();
   });
 });
 
 const expectNothingCompleted = (): void => {
-  test.expectNoAuditLog();
-  test.expectNotRevalidated();
+  harness.expectNoAuditLog();
+  harness.expectNotRevalidated();
   expect(syncYouTubeChannelIconSafely).not.toHaveBeenCalled();
 };
 
@@ -468,10 +468,10 @@ describe("createTalentAction()", () => {
       name: "New Talent",
       reading: null,
     });
-    test.expectAuditLog("CHANNEL_CREATE", TALENT_ID, {
+    harness.expectAuditLog("CHANNEL_CREATE", TALENT_ID, {
       entityName: "New Talent",
     });
-    test.expectRevalidated({
+    harness.expectRevalidated({
       paths: ["/talents"],
       tags: [["talents", "videos"]],
     });
@@ -521,7 +521,7 @@ describe("createTalentAction()", () => {
       profile_images: null,
       youtube_channel_id: youtubeChannel.id,
     });
-    test.expectAuditLog("YOUTUBE_CHANNEL_CREATE", TALENT_ID, {
+    harness.expectAuditLog("YOUTUBE_CHANNEL_CREATE", TALENT_ID, {
       account: {
         id: "channel-row-1",
         name: "Example Channel",
@@ -530,7 +530,7 @@ describe("createTalentAction()", () => {
       },
       entityName: "New Talent",
     });
-    test.expectAuditLog("CHANNEL_CREATE", TALENT_ID, {
+    harness.expectAuditLog("CHANNEL_CREATE", TALENT_ID, {
       entityName: "New Talent",
     });
   });
@@ -696,7 +696,7 @@ describe("createTalentAction()", () => {
       expect(supabase.calls("delete", "talents")[0]?.query["id"]).toBe(
         `eq.${TALENT_ID}`
       );
-      expect(test.logger.error).toHaveBeenCalledWith(
+      expect(harness.logger.error).toHaveBeenCalledWith(
         "youtube_channelsテーブルへの書き込みに失敗しました",
         { error: DATABASE_ERROR, youtube_channel_id: youtubeChannel.id }
       );
@@ -715,7 +715,7 @@ describe("createTalentAction()", () => {
       const result = await createTalentAction({}, channelFormData());
 
       expect(result.errors?.["youtube_channel_id"]).toBeDefined();
-      expect(test.logger.error).toHaveBeenCalledWith(
+      expect(harness.logger.error).toHaveBeenCalledWith(
         "作成したタレントの削除に失敗しました",
         { error: DATABASE_ERROR, id: TALENT_ID }
       );
@@ -783,7 +783,7 @@ describe("createTalentAction()", () => {
 
     // 予期しないエラーの文は画面に出さない
     expect(result).toStrictEqual({ error: ACTION_FAILED_ERROR });
-    expect(test.logger.error).toHaveBeenCalledWith(
+    expect(harness.logger.error).toHaveBeenCalledWith(
       "Server Action が失敗しました",
       { action: "createTalentAction", error: DATABASE_ERROR }
     );

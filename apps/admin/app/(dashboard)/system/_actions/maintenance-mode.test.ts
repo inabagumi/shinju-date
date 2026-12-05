@@ -9,7 +9,7 @@ import {
   enableMaintenanceModeAction,
 } from "./maintenance-mode";
 
-const test = setupActionTest();
+const harness = setupActionTest();
 
 /**
  * 予期しない例外のときに画面に出る文（`@/lib/action` の `ACTION_FAILED_ERROR_MESSAGE`）。
@@ -28,7 +28,7 @@ describe("maintenance mode actions", () => {
   beforeEach(() => {
     redisClient.del.mockResolvedValue(1);
     redisClient.set.mockResolvedValue("OK");
-    test.getRedisClient.mockReturnValue(redisClient);
+    harness.getRedisClient.mockReturnValue(redisClient);
   });
 
   describe("enableMaintenanceModeAction()", () => {
@@ -41,7 +41,7 @@ describe("maintenance mode actions", () => {
         REDIS_KEYS.MAINTENANCE_MODE,
         "true"
       );
-      test.expectAuditLog("MAINTENANCE_MODE_ENABLE", null);
+      harness.expectAuditLog("MAINTENANCE_MODE_ENABLE", null);
     });
 
     it("hides the message of an unexpected error and records nothing", async () => {
@@ -51,7 +51,7 @@ describe("maintenance mode actions", () => {
         error: ACTION_FAILED_ERROR,
         success: false,
       });
-      test.expectNoAuditLog();
+      harness.expectNoAuditLog();
     });
   });
 
@@ -64,7 +64,7 @@ describe("maintenance mode actions", () => {
       expect(redisClient.del).toHaveBeenCalledExactlyOnceWith(
         REDIS_KEYS.MAINTENANCE_MODE
       );
-      test.expectAuditLog("MAINTENANCE_MODE_DISABLE", null);
+      harness.expectAuditLog("MAINTENANCE_MODE_DISABLE", null);
     });
 
     it("hides the message of an unexpected error and records nothing", async () => {
@@ -74,7 +74,7 @@ describe("maintenance mode actions", () => {
         error: ACTION_FAILED_ERROR,
         success: false,
       });
-      test.expectNoAuditLog();
+      harness.expectNoAuditLog();
     });
   });
 });

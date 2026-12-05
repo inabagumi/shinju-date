@@ -39,8 +39,8 @@ vi.mock(import("@shinju-date/video-backfill"), async (importOriginal) => {
   };
 });
 
-const test = setupActionTest();
-const { supabase } = test;
+const harness = setupActionTest();
+const { supabase } = harness;
 
 /** Makes `start()` report that the request at `index` failed. */
 const failRequest = (
@@ -59,7 +59,7 @@ const failRequest = (
 
 describe("video backfill run actions", () => {
   beforeEach(() => {
-    test.signIn({ id: "user-1" });
+    harness.signIn({ id: "user-1" });
   });
 
   const runId = "123e4567-e89b-12d3-a456-426614174000";
@@ -147,7 +147,7 @@ describe("video backfill run actions", () => {
         ],
         expect.objectContaining({ requestedBy: "user-1" })
       );
-      expect(test.createAuditLog).toHaveBeenCalledExactlyOnceWith(
+      expect(harness.createAuditLog).toHaveBeenCalledExactlyOnceWith(
         supabase.client,
         "VIDEO_BACKFILL",
         runId,
@@ -184,7 +184,7 @@ describe("video backfill run actions", () => {
         error: "全タレントの取得漏れチェックは既に実行中です。",
         success: false,
       });
-      expect(test.createAuditLog).not.toHaveBeenCalled();
+      expect(harness.createAuditLog).not.toHaveBeenCalled();
     });
 
     it("refuses while another request is being handled", async () => {
@@ -196,7 +196,7 @@ describe("video backfill run actions", () => {
         ),
         success: false,
       });
-      expect(test.createAuditLog).not.toHaveBeenCalled();
+      expect(harness.createAuditLog).not.toHaveBeenCalled();
     });
 
     it("reports when every account is being backfilled already", async () => {
@@ -206,7 +206,7 @@ describe("video backfill run actions", () => {
         error: "すべてのアカウントで過去動画の取り込みが実行中です。",
         success: false,
       });
-      expect(test.createAuditLog).not.toHaveBeenCalled();
+      expect(harness.createAuditLog).not.toHaveBeenCalled();
     });
 
     it("reports the accounts that were skipped or could not be queued", async () => {
@@ -231,7 +231,7 @@ describe("video backfill run actions", () => {
           "取得漏れチェックのうち、1件はキューに追加できませんでした。",
         ],
       });
-      expect(test.createAuditLog).toHaveBeenCalledWith(
+      expect(harness.createAuditLog).toHaveBeenCalledWith(
         supabase.client,
         "VIDEO_BACKFILL",
         runId,
@@ -250,7 +250,7 @@ describe("video backfill run actions", () => {
         error: "取得漏れチェックをキューに追加できませんでした。",
         success: false,
       });
-      expect(test.createAuditLog).not.toHaveBeenCalled();
+      expect(harness.createAuditLog).not.toHaveBeenCalled();
     });
 
     it("rejects when no active talent has an account", async () => {

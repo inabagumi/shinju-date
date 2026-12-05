@@ -11,7 +11,7 @@ import {
   toggleVisibilityAction,
 } from "./index";
 
-const test = setupActionTest();
+const harness = setupActionTest();
 
 /**
  * 予期しない例外のときに画面に出る文（`@/lib/action` の `ACTION_FAILED_ERROR_MESSAGE`）。
@@ -20,7 +20,7 @@ const test = setupActionTest();
  */
 const ACTION_FAILED_ERROR =
   "処理に失敗しました。時間をおいて、もう一度お試しください。";
-const { supabase } = test;
+const { supabase } = harness;
 
 /** 引数の検証に失敗したときの文（`@/lib/schemas` の `INVALID_INPUT_ERROR_MESSAGE`） */
 const INVALID_INPUT_ERROR = "入力が正しくありません。";
@@ -84,7 +84,7 @@ describe("restoreAction()", () => {
     expect(supabase.calls("update", "videos")).toHaveLength(0);
     expect(supabase.calls("update", "thumbnails")).toHaveLength(0);
     // Both videos are recorded with one call
-    test.expectAuditLogs([
+    harness.expectAuditLogs([
       {
         action: "VIDEO_RESTORE",
         details: { entityName: "Test Video 1" },
@@ -96,7 +96,7 @@ describe("restoreAction()", () => {
         targetRecordId: "30000000-0000-0000-0000-000000000002",
       },
     ]);
-    test.expectRevalidated({
+    harness.expectRevalidated({
       paths: [
         "/videos",
         "/videos/30000000-0000-0000-0000-000000000001",
@@ -130,14 +130,14 @@ describe("restoreAction()", () => {
       data: { skippedCount: 1, updatedCount: 1 },
       success: true,
     });
-    test.expectAuditLogs([
+    harness.expectAuditLogs([
       {
         action: "VIDEO_RESTORE",
         details: { entityName: "Deleted Video" },
         targetRecordId: "30000000-0000-0000-0000-000000000001",
       },
     ]);
-    test.expectRevalidated({
+    harness.expectRevalidated({
       paths: ["/videos", "/videos/30000000-0000-0000-0000-000000000001"],
       tags: [["videos"]],
     });
@@ -161,11 +161,11 @@ describe("restoreAction()", () => {
       error: ACTION_FAILED_ERROR,
       success: false,
     });
-    expect(test.logger.error).toHaveBeenCalledWith(
+    expect(harness.logger.error).toHaveBeenCalledWith(
       "Server Action が失敗しました",
       expect.any(Object)
     );
-    test.expectNoAuditLog();
+    harness.expectNoAuditLog();
   });
 
   it("should handle fetch error", async () => {
@@ -221,7 +221,7 @@ describe("softDeleteAction()", () => {
     ]);
     expect(supabase.calls("update", "videos")).toHaveLength(0);
     expect(supabase.calls("update", "thumbnails")).toHaveLength(0);
-    test.expectAuditLogs([
+    harness.expectAuditLogs([
       {
         action: "VIDEO_DELETE",
         details: { entityName: "Video 1" },
@@ -233,7 +233,7 @@ describe("softDeleteAction()", () => {
         targetRecordId: "30000000-0000-0000-0000-000000000002",
       },
     ]);
-    test.expectRevalidated({
+    harness.expectRevalidated({
       paths: [
         "/videos",
         "/videos/30000000-0000-0000-0000-000000000001",
@@ -270,14 +270,14 @@ describe("softDeleteAction()", () => {
       data: { skippedCount: 1, updatedCount: 1 },
       success: true,
     });
-    test.expectAuditLogs([
+    harness.expectAuditLogs([
       {
         action: "VIDEO_DELETE",
         details: { entityName: "Active Video" },
         targetRecordId: "30000000-0000-0000-0000-000000000001",
       },
     ]);
-    test.expectRevalidated({
+    harness.expectRevalidated({
       paths: ["/videos", "/videos/30000000-0000-0000-0000-000000000001"],
       tags: [["videos"]],
     });
@@ -297,8 +297,8 @@ describe("softDeleteAction()", () => {
       data: { skippedCount: 1, updatedCount: 0 },
       success: true,
     });
-    test.expectNoAuditLog();
-    test.expectNotRevalidated();
+    harness.expectNoAuditLog();
+    harness.expectNotRevalidated();
   });
 
   it("should not record audit logs when the function fails", async () => {
@@ -319,7 +319,7 @@ describe("softDeleteAction()", () => {
       error: ACTION_FAILED_ERROR,
       success: false,
     });
-    test.expectNoAuditLog();
+    harness.expectNoAuditLog();
   });
 });
 
@@ -401,14 +401,14 @@ describe("toggleVisibilityAction()", () => {
         visible: "eq.true",
       },
     ]);
-    test.expectAuditLogs(
+    harness.expectAuditLogs(
       videos.map((video) => ({
         action: "VIDEO_VISIBILITY_TOGGLE",
         details: { entityName: video.title },
         targetRecordId: video.id,
       }))
     );
-    test.expectRevalidated({
+    harness.expectRevalidated({
       paths: ["/videos", ...ids.map((id) => `/videos/${id}`)],
       tags: [["videos"]],
     });
@@ -428,7 +428,7 @@ describe("toggleVisibilityAction()", () => {
       error: "2 件を更新し、1 件は失敗しました。",
       success: false,
     });
-    test.expectAuditLogs([
+    harness.expectAuditLogs([
       {
         action: "VIDEO_VISIBILITY_TOGGLE",
         details: { entityName: "Visible Video 1" },
@@ -440,7 +440,7 @@ describe("toggleVisibilityAction()", () => {
         targetRecordId: "30000000-0000-0000-0000-000000000003",
       },
     ]);
-    test.expectRevalidated({
+    harness.expectRevalidated({
       paths: [
         "/videos",
         "/videos/30000000-0000-0000-0000-000000000002",
@@ -448,10 +448,10 @@ describe("toggleVisibilityAction()", () => {
       ],
       tags: [["videos"]],
     });
-    expect(test.revalidatePath).not.toHaveBeenCalledWith(
+    expect(harness.revalidatePath).not.toHaveBeenCalledWith(
       "/videos/30000000-0000-0000-0000-000000000001"
     );
-    expect(test.logger.error).toHaveBeenCalledWith(
+    expect(harness.logger.error).toHaveBeenCalledWith(
       "動画の表示切替に失敗しました",
       expect.objectContaining({ ids: "30000000-0000-0000-0000-000000000001" })
     );
@@ -473,8 +473,8 @@ describe("toggleVisibilityAction()", () => {
       error: "動画の表示状態を更新できませんでした。",
       success: false,
     });
-    test.expectNoAuditLog();
-    test.expectNotRevalidated();
+    harness.expectNoAuditLog();
+    harness.expectNotRevalidated();
   });
 
   it("should skip videos changed by another operation after reading", async () => {
@@ -491,7 +491,7 @@ describe("toggleVisibilityAction()", () => {
       error: "2 件を更新し、1 件は失敗しました。",
       success: false,
     });
-    test.expectAuditLogs([
+    harness.expectAuditLogs([
       {
         action: "VIDEO_VISIBILITY_TOGGLE",
         details: { entityName: "Hidden Video" },
@@ -538,7 +538,7 @@ describe.each([
       success: false,
     });
     expect(supabase.requests).toHaveLength(0);
-    test.expectNoAuditLog();
-    test.expectNotRevalidated();
+    harness.expectNoAuditLog();
+    harness.expectNotRevalidated();
   });
 });

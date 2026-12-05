@@ -34,12 +34,12 @@ vi.mock(import("@shinju-date/video-backfill"), async (importOriginal) => {
   };
 });
 
-const test = setupActionTest();
-const { supabase } = test;
+const harness = setupActionTest();
+const { supabase } = harness;
 
 describe("talent backfill actions", () => {
   beforeEach(() => {
-    test.signIn({ id: "user-1" });
+    harness.signIn({ id: "user-1" });
   });
 
   const talentId = "123e4567-e89b-12d3-a456-426614174000";
@@ -91,7 +91,7 @@ describe("talent backfill actions", () => {
           },
         ],
       ]);
-      expect(test.createAuditLog).toHaveBeenCalledWith(
+      expect(harness.createAuditLog).toHaveBeenCalledWith(
         supabase.client,
         "VIDEO_BACKFILL",
         talentId,
@@ -118,7 +118,7 @@ describe("talent backfill actions", () => {
         error: "Twitchの過去動画の取り込みは既に実行中です。",
         success: false,
       });
-      expect(test.createAuditLog).not.toHaveBeenCalled();
+      expect(harness.createAuditLog).not.toHaveBeenCalled();
     });
 
     it("reports the accounts that were skipped", async () => {
@@ -135,7 +135,7 @@ describe("talent backfill actions", () => {
         },
         success: true,
       });
-      expect(test.createAuditLog).toHaveBeenCalledWith(
+      expect(harness.createAuditLog).toHaveBeenCalledWith(
         supabase.client,
         "VIDEO_BACKFILL",
         talentId,
@@ -161,7 +161,7 @@ describe("talent backfill actions", () => {
           "YouTubeの過去動画の取り込みのうち、1件はキューに追加できませんでした。",
         ],
       });
-      expect(test.createAuditLog).toHaveBeenCalledWith(
+      expect(harness.createAuditLog).toHaveBeenCalledWith(
         supabase.client,
         "VIDEO_BACKFILL",
         talentId,
@@ -180,7 +180,7 @@ describe("talent backfill actions", () => {
         error: "Twitchの過去動画の取り込みをキューに追加できませんでした。",
         success: false,
       });
-      expect(test.createAuditLog).not.toHaveBeenCalled();
+      expect(harness.createAuditLog).not.toHaveBeenCalled();
     });
 
     it("rejects a talent without accounts of the platform", async () => {
@@ -219,7 +219,7 @@ describe("talent backfill actions", () => {
       });
       expect(supabase.requests).toStrictEqual([]);
       expect(mocks.enqueue).not.toHaveBeenCalled();
-      test.expectNoAuditLog();
+      harness.expectNoAuditLog();
     });
   });
 

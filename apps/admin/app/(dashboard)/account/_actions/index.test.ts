@@ -7,7 +7,7 @@ import { setupActionTest, TEST_USER } from "@/test/action-harness";
 
 import { updateUserEmailAction, updateUserPasswordAction } from "./index";
 
-const test = setupActionTest();
+const harness = setupActionTest();
 
 /**
  * 予期しない例外のときに画面に出る文（`@/lib/action` の `ACTION_FAILED_ERROR_MESSAGE`）。
@@ -40,7 +40,7 @@ const session: Session = {
 };
 
 const signIn = (user: Partial<typeof TEST_USER> = {}): void => {
-  test.requireAuthenticatedUser.mockResolvedValue({
+  harness.requireAuthenticatedUser.mockResolvedValue({
     supabaseClient,
     user: { ...TEST_USER, ...user },
   });
@@ -89,7 +89,7 @@ describe("account actions", () => {
         { email: "new@example.com" },
         { emailRedirectTo: expect.stringMatching(/\/api\/auth\/callback$/u) }
       );
-      test.expectRevalidated({ paths: ["/account"] });
+      harness.expectRevalidated({ paths: ["/account"] });
     });
 
     it("returns an error for the address that is not valid", async () => {
@@ -115,7 +115,7 @@ describe("account actions", () => {
       expect(result).toStrictEqual({
         errors: { generic: ["メールアドレスの更新に失敗しました。"] },
       });
-      test.expectNotRevalidated();
+      harness.expectNotRevalidated();
     });
   });
 
@@ -129,12 +129,12 @@ describe("account actions", () => {
         password: PASSWORD,
       });
       expect(auth.updateUser).toHaveBeenCalledWith({ password: NEW_PASSWORD });
-      expect(test.createAuditLog).toHaveBeenCalledWith(
+      expect(harness.createAuditLog).toHaveBeenCalledWith(
         supabaseClient,
         "ACCOUNT_PASSWORD_UPDATE",
         TEST_USER.id
       );
-      test.expectRevalidated({ paths: ["/account"] });
+      harness.expectRevalidated({ paths: ["/account"] });
     });
 
     it("returns an error for the confirmation that does not match", async () => {
@@ -165,7 +165,7 @@ describe("account actions", () => {
         errors: { currentPassword: ["現在のパスワードが正しくありません。"] },
       });
       expect(auth.updateUser).not.toHaveBeenCalled();
-      test.expectNoAuditLog();
+      harness.expectNoAuditLog();
     });
 
     it("returns an error for the user without an email address", async () => {
@@ -187,12 +187,12 @@ describe("account actions", () => {
       const result = await updateUserPasswordAction({}, passwordForm());
 
       expect(result).toStrictEqual({ error: ACTION_FAILED_ERROR });
-      expect(test.logger.error).toHaveBeenCalledWith(
+      expect(harness.logger.error).toHaveBeenCalledWith(
         "Server Action が失敗しました",
         { action: "updateUserPasswordAction", error }
       );
-      test.expectNoAuditLog();
-      test.expectNotRevalidated();
+      harness.expectNoAuditLog();
+      harness.expectNotRevalidated();
     });
   });
 });

@@ -6,8 +6,8 @@ import { postgresError } from "@/test/supabase";
 
 import { createAnnouncementAction, updateAnnouncementAction } from "./index";
 
-const test = setupActionTest();
-const { supabase } = test;
+const harness = setupActionTest();
+const { supabase } = harness;
 
 /**
  * 予期しない例外のときに画面に出る文（`@/lib/action` の `ACTION_FAILED_ERROR_MESSAGE`）。
@@ -100,8 +100,10 @@ describe("announcement actions", () => {
           },
         },
       ]);
-      test.expectAuditLog("ANNOUNCEMENT_CREATE", ID, { entityName: MESSAGE });
-      test.expectRevalidated(REVALIDATION);
+      harness.expectAuditLog("ANNOUNCEMENT_CREATE", ID, {
+        entityName: MESSAGE,
+      });
+      harness.expectRevalidated(REVALIDATION);
     });
 
     it("defaults the level to info and enabled to false", async () => {
@@ -124,8 +126,8 @@ describe("announcement actions", () => {
         errors: { level: ["レベルを選択してください。"] },
       });
       expect(supabase.requests).toStrictEqual([]);
-      test.expectNoAuditLog();
-      test.expectNotRevalidated();
+      harness.expectNoAuditLog();
+      harness.expectNotRevalidated();
     });
 
     it.each([
@@ -161,7 +163,7 @@ describe("announcement actions", () => {
 
         expect(result).toStrictEqual({ errors: { generic: [message] } });
         expect(supabase.requests).toStrictEqual([]);
-        test.expectNotRevalidated();
+        harness.expectNotRevalidated();
       }
     );
 
@@ -175,8 +177,8 @@ describe("announcement actions", () => {
       const result = await createAnnouncementAction({}, announcementForm({}));
 
       expect(result).toStrictEqual({ error: ACTION_FAILED_ERROR });
-      test.expectNoAuditLog();
-      test.expectNotRevalidated();
+      harness.expectNoAuditLog();
+      harness.expectNotRevalidated();
     });
   });
 
@@ -206,8 +208,10 @@ describe("announcement actions", () => {
       expect(
         supabase.calls("update", "announcements")[0]?.body
       ).not.toHaveProperty("updated_at");
-      test.expectAuditLog("ANNOUNCEMENT_UPDATE", ID, { entityName: MESSAGE });
-      test.expectRevalidated(REVALIDATION);
+      harness.expectAuditLog("ANNOUNCEMENT_UPDATE", ID, {
+        entityName: MESSAGE,
+      });
+      harness.expectRevalidated(REVALIDATION);
     });
 
     it("returns an error for an unknown level without saving it", async () => {
@@ -257,8 +261,8 @@ describe("announcement actions", () => {
       );
 
       expect(result).toStrictEqual({ error: ACTION_FAILED_ERROR });
-      test.expectNoAuditLog();
-      test.expectNotRevalidated();
+      harness.expectNoAuditLog();
+      harness.expectNotRevalidated();
     });
   });
 });

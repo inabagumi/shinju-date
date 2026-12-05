@@ -6,8 +6,8 @@ import { postgresError } from "@/test/supabase";
 
 import { createTermAction, deleteTermAction, updateTermAction } from "./index";
 
-const test = setupActionTest();
-const { supabase } = test;
+const harness = setupActionTest();
+const { supabase } = harness;
 
 /**
  * 予期しない例外のときに画面に出る文（`@/lib/action` の `ACTION_FAILED_ERROR_MESSAGE`）。
@@ -64,8 +64,8 @@ describe("createTermAction()", () => {
         },
       },
     ]);
-    test.expectAuditLog("TERM_CREATE", ID, { entityName: "配信" });
-    test.expectRevalidated({
+    harness.expectAuditLog("TERM_CREATE", ID, { entityName: "配信" });
+    harness.expectRevalidated({
       paths: ["/terms"],
       tags: [[CACHE_TAGS.VIDEOS]],
     });
@@ -99,7 +99,7 @@ describe("createTermAction()", () => {
       errors: { term: ["用語を入力してください。"] },
     });
     expect(supabase.requests).toStrictEqual([]);
-    test.expectNotRevalidated();
+    harness.expectNotRevalidated();
   });
 
   it("returns the fixed message when the insert fails", async () => {
@@ -108,8 +108,8 @@ describe("createTermAction()", () => {
     const result = await createTermAction({}, termForm({ term: "Term" }, {}));
 
     expect(result).toStrictEqual({ error: ACTION_FAILED_ERROR });
-    test.expectNoAuditLog();
-    test.expectNotRevalidated();
+    harness.expectNoAuditLog();
+    harness.expectNotRevalidated();
   });
 });
 
@@ -140,8 +140,8 @@ describe("updateTermAction()", () => {
     expect(supabase.calls("update", "terms")[0]?.body).not.toHaveProperty(
       "updated_at"
     );
-    test.expectAuditLog("TERM_UPDATE", ID, { entityName: "配信" });
-    test.expectRevalidated({
+    harness.expectAuditLog("TERM_UPDATE", ID, { entityName: "配信" });
+    harness.expectRevalidated({
       paths: ["/terms"],
       tags: [[CACHE_TAGS.VIDEOS]],
     });
@@ -171,8 +171,8 @@ describe("updateTermAction()", () => {
     );
 
     expect(result).toStrictEqual({ error: ACTION_FAILED_ERROR });
-    test.expectNoAuditLog();
-    test.expectNotRevalidated();
+    harness.expectNoAuditLog();
+    harness.expectNotRevalidated();
   });
 });
 
@@ -186,8 +186,8 @@ describe("deleteTermAction()", () => {
     expect(supabase.calls("delete", "terms")).toMatchObject([
       { query: { id: `eq.${ID}` } },
     ]);
-    test.expectAuditLog("TERM_DELETE", ID, { entityName: "配信" });
-    test.expectRevalidated({
+    harness.expectAuditLog("TERM_DELETE", ID, { entityName: "配信" });
+    harness.expectRevalidated({
       paths: ["/terms"],
       tags: [[CACHE_TAGS.VIDEOS]],
     });
@@ -212,7 +212,7 @@ describe("deleteTermAction()", () => {
       error: ACTION_FAILED_ERROR,
       success: false,
     });
-    test.expectNoAuditLog();
-    test.expectNotRevalidated();
+    harness.expectNoAuditLog();
+    harness.expectNotRevalidated();
   });
 });

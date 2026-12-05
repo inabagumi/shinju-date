@@ -6,7 +6,7 @@ import { setupActionTest } from "@/test/action-harness";
 
 import { addQueryAction, deleteQueryAction } from "./index";
 
-const test = setupActionTest();
+const harness = setupActionTest();
 
 /**
  * 予期しない例外のときに画面に出る文（`@/lib/action` の `ACTION_FAILED_ERROR_MESSAGE`）。
@@ -28,7 +28,7 @@ describe("recommended query actions", () => {
   beforeEach(() => {
     redisClient.sadd.mockResolvedValue(1);
     redisClient.srem.mockResolvedValue(1);
-    test.getRedisClient.mockReturnValue(redisClient);
+    harness.getRedisClient.mockReturnValue(redisClient);
   });
 
   describe("addQueryAction()", () => {
@@ -47,8 +47,8 @@ describe("recommended query actions", () => {
           success: false,
         });
         expect(redisClient.sadd).not.toHaveBeenCalled();
-        test.expectNoAuditLog();
-        test.expectNotRevalidated();
+        harness.expectNoAuditLog();
+        harness.expectNotRevalidated();
       }
     );
 
@@ -72,10 +72,10 @@ describe("recommended query actions", () => {
         REDIS_KEYS.QUERIES_MANUAL_RECOMMENDED,
         "Hoge"
       );
-      test.expectAuditLog("RECOMMENDED_QUERY_CREATE", null, {
+      harness.expectAuditLog("RECOMMENDED_QUERY_CREATE", null, {
         entityName: "Hoge",
       });
-      expect(test.revalidateTags).toHaveBeenCalledExactlyOnceWith([
+      expect(harness.revalidateTags).toHaveBeenCalledExactlyOnceWith([
         CACHE_TAGS.RECOMMENDATION_QUERIES,
       ]);
     });
@@ -89,8 +89,8 @@ describe("recommended query actions", () => {
         error: ACTION_FAILED_ERROR,
         success: false,
       });
-      test.expectNoAuditLog();
-      test.expectNotRevalidated();
+      harness.expectNoAuditLog();
+      harness.expectNotRevalidated();
     });
   });
 
@@ -110,8 +110,8 @@ describe("recommended query actions", () => {
           success: false,
         });
         expect(redisClient.srem).not.toHaveBeenCalled();
-        test.expectNoAuditLog();
-        test.expectNotRevalidated();
+        harness.expectNoAuditLog();
+        harness.expectNotRevalidated();
       }
     );
 
@@ -123,10 +123,10 @@ describe("recommended query actions", () => {
         REDIS_KEYS.QUERIES_MANUAL_RECOMMENDED,
         "Hoge"
       );
-      test.expectAuditLog("RECOMMENDED_QUERY_DELETE", null, {
+      harness.expectAuditLog("RECOMMENDED_QUERY_DELETE", null, {
         entityName: "Hoge",
       });
-      expect(test.revalidateTags).toHaveBeenCalledExactlyOnceWith([
+      expect(harness.revalidateTags).toHaveBeenCalledExactlyOnceWith([
         CACHE_TAGS.RECOMMENDATION_QUERIES,
       ]);
     });
@@ -140,8 +140,8 @@ describe("recommended query actions", () => {
         error: ACTION_FAILED_ERROR,
         success: false,
       });
-      test.expectNoAuditLog();
-      test.expectNotRevalidated();
+      harness.expectNoAuditLog();
+      harness.expectNotRevalidated();
     });
   });
 });
