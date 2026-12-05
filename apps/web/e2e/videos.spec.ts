@@ -142,9 +142,13 @@ test.describe("Kinds of the videos page", () => {
 
     const kindNav = page.getByRole("navigation", { name: "種別" });
 
-    await expect(
-      kindNav.getByRole("link").allTextContents()
-    ).resolves.toStrictEqual(["すべて", "配信", "動画", "ショート"]);
+    // 読み込み中はスケルトンなので、ナビが表示されるまで待って確かめる
+    await expect(kindNav.getByRole("link")).toHaveText([
+      "すべて",
+      "配信",
+      "動画",
+      "ショート",
+    ]);
     await expect(
       kindNav.getByRole("link", { exact: true, name: "配信" })
     ).toHaveAttribute("href", "/videos?kind=stream");

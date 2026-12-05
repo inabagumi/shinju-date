@@ -57,8 +57,9 @@ export default function VideoKindFilterNav({
   );
 }
 
+// 実物のナビと同じく折り返し、狭い画面で横にはみ出さないようにする
 export const VideoKindFilterNavSkeleton = () => (
-  <div aria-hidden="true" className="flex gap-2">
+  <div aria-hidden="true" className="flex flex-wrap gap-2">
     {VIDEO_KIND_FILTER_OPTIONS.map((option) => (
       <div
         className="h-9 w-20 animate-pulse rounded-full bg-muted"
