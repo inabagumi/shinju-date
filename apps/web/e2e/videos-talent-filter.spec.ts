@@ -108,6 +108,10 @@ test.describe("Videos - Talent filter", () => {
 
     await selectTalent(page, "タレント", "朝霧ミオ");
     await expect(page).toHaveURL(TALENT_PARAM_PATTERN);
+    // 読み込み中のスケルトンではなく、選んだタレントを表示し終えた画面で測る
+    await expect(
+      getSelectedTalentList(page).getByText("朝霧ミオ")
+    ).toBeVisible();
 
     const hasHorizontalScroll = await page.evaluate(
       () =>
