@@ -213,6 +213,7 @@ CI は、プルリクエストごとに次のことを確かめます。どれ�
 - CI が通り、レビューで承認されたら、GitHub の UI の「Merge when ready」か `gh pr merge --auto` で queue に並べる。直接 `main` にはマージできない
 - queue の中で CI が失敗したプルリクエストは、取り込まれずに queue から外れる。`main` を取り込んで直し、もう一度並べる
 - queue の中の CI（`merge_group` のイベント）でも、データベースと Terraform のジョブは、それらを変えた場合だけ動く
+- queue が作るブランチ（`gh-readonly-queue/` で始まる）では、Vercel はデプロイしない。各プロジェクトの `vercel.json` の `git.deploymentEnabled` で除いている。プレビューを開く人がおらず、ビルドの枠を使って、`main` の本番のデプロイなどを待たせるため。Vercel のプロジェクトを足すときは、その `vercel.json` にも同じ設定を書く
 
 ## Issue の起票ルール
 
