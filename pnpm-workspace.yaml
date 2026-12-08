@@ -34,7 +34,7 @@ catalog:
   jsdom: 31.0.1
   lucide-react: 1.88.0
   msw: 3.0.9
-  next: 16.5.0
+  next: 16.5.1
   oxlint: 1.96.0
   react: 19.3.1
   react-dom: 19.3.1
