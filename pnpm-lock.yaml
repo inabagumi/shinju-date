@@ -666,8 +666,8 @@ importers:
         specifier: 8.6.0
         version: 8.6.0(react@19.3.1)
       ics:
-        specifier: 3.12.1
-        version: 3.12.1
+        specifier: 3.12.3
+        version: 3.12.3
       lucide-react:
         specifier: 'catalog:'
         version: 1.88.0(@types/react@19.3.3)(react@19.3.1)
@@ -4733,8 +4733,8 @@ packages:
     resolution: {integrity: sha512-1dhVQZXhcHje7798IVM+xoo/1ZdVfzOMIc8/rgVSijRK38EDqOJoGula9N/8ZI5RD8QTxNQtK/Gozpr+qUqRRA==}
     engines: {node: '>=20.0.0'}
 
-  ics@3.12.1:
-    resolution: {integrity: sha512-Ju0prGo1DoVNEqHnNQqlSnWZBxoqjZ4wIlNxfzNsEnCXP3IEPRKsERVyoZpQeFej6EN8BvMgfHRuzc2fqnGf2A==}
+  ics@3.12.3:
+    resolution: {integrity: sha512-sjkIlfGOOExpRIK/zcx4/lcQMUIJneOlWvyOK56VwmAx+MZqYnmj/U3SW+2ymAmHI4/Z3YN8th9volRy10+jcA==}
 
   ignore@7.0.17:
     resolution: {integrity: sha512-0c3zcBRlWmcKhcIQWckzkYncJRv5HHB8O32wO/FcWL8DDXWDJgiEF6SX9ThbTv5h/eZ+xJK+VvDjjQ+cQJhp3Q==}
@@ -9168,7 +9168,7 @@ snapshots:
 
   iceberg-js@0.8.1: {}
 
-  ics@3.12.1:
+  ics@3.12.3:
     dependencies:
       nanoid: 3.3.20
       runes2: 1.1.10
