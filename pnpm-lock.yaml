@@ -296,7 +296,7 @@ catalogs:
       version: 4.6.7
 
 overrides:
-  '@joshwooding/vite-plugin-react-docgen-typescript>glob': 14.0.7
+  '@joshwooding/vite-plugin-react-docgen-typescript>glob': 14.0.8
   '@tailwindcss/typography>postcss-selector-parser': 6.1.6
 
 importers:
