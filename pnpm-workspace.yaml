@@ -14,8 +14,8 @@ allowBuilds:
 catalog:
   "@googleapis/youtube": 40.1.1
   "@playwright/test": 1.65.2
-  "@radix-ui/react-popover": 1.3.2
-  "@radix-ui/react-slot": 1.5.1
+  "@radix-ui/react-popover": 1.3.3
+  "@radix-ui/react-slot": 1.5.2
   "@sentry/nextjs": 11.23.0
   "@sentry/profiling-node": 11.23.0
   "@supabase/sentry-js-integration": 0.3.0
