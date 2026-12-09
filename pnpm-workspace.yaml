@@ -35,7 +35,7 @@ catalog:
   lucide-react: 1.88.0
   msw: 3.0.9
   next: 16.5.1
-  oxlint: 1.96.0
+  oxlint: 1.97.0
   react: 19.3.1
   react-dom: 19.3.1
   react-markdown: 10.1.0
