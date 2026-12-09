@@ -299,6 +299,9 @@ overrides:
   '@joshwooding/vite-plugin-react-docgen-typescript>glob': 14.0.8
   '@tailwindcss/typography>postcss-selector-parser': 6.1.6
 
+patchedDependencies:
+  oxlint@1.97.0: f343600e55aea45c4ed0481b29f315d876ad22fe007f725e0e5467aaced0fcfb
+
 importers:
 
   .:
@@ -314,7 +317,7 @@ importers:
         version: 0.82.0
       oxlint:
         specifier: 'catalog:'
-        version: 1.97.0
+        version: 1.97.0(patch_hash=f343600e55aea45c4ed0481b29f315d876ad22fe007f725e0e5467aaced0fcfb)
       stylelint:
         specifier: 18.2.0
         version: 18.2.0
@@ -338,7 +341,7 @@ importers:
         version: 6.0.3
       ultracite:
         specifier: 8.3.2
-        version: 8.3.2(oxfmt@0.82.0)(oxlint@1.97.0)(stylelint@18.2.0)
+        version: 8.3.2(oxfmt@0.82.0)(oxlint@1.97.0(patch_hash=f343600e55aea45c4ed0481b29f315d876ad22fe007f725e0e5467aaced0fcfb))(stylelint@18.2.0)
       vitest:
         specifier: 'catalog:'
         version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1(@noble/hashes@1.8.0))(msw@3.0.9(@types/node@26.6.11)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -1042,7 +1045,7 @@ importers:
         version: 26.6.11
       oxlint:
         specifier: 'catalog:'
-        version: 1.97.0
+        version: 1.97.0(patch_hash=f343600e55aea45c4ed0481b29f315d876ad22fe007f725e0e5467aaced0fcfb)
       typescript:
         specifier: 'catalog:'
         version: 6.0.3
@@ -10021,7 +10024,7 @@ snapshots:
       '@oxfmt/binding-win32-ia32-msvc': 0.82.0
       '@oxfmt/binding-win32-x64-msvc': 0.82.0
 
-  oxlint@1.97.0:
+  oxlint@1.97.0(patch_hash=f343600e55aea45c4ed0481b29f315d876ad22fe007f725e0e5467aaced0fcfb):
     optionalDependencies:
       '@oxlint/binding-android-arm-eabi': 1.97.0
       '@oxlint/binding-android-arm64': 1.97.0
@@ -10792,7 +10795,7 @@ snapshots:
 
   ufo@1.6.4: {}
 
-  ultracite@8.3.2(oxfmt@0.82.0)(oxlint@1.97.0)(stylelint@18.2.0):
+  ultracite@8.3.2(oxfmt@0.82.0)(oxlint@1.97.0(patch_hash=f343600e55aea45c4ed0481b29f315d876ad22fe007f725e0e5467aaced0fcfb))(stylelint@18.2.0):
     dependencies:
       '@clack/prompts': 1.9.0
       cli-truncate: 6.2.0
@@ -10815,7 +10818,7 @@ snapshots:
       zod: 4.6.7
     optionalDependencies:
       oxfmt: 0.82.0
-      oxlint: 1.97.0
+      oxlint: 1.97.0(patch_hash=f343600e55aea45c4ed0481b29f315d876ad22fe007f725e0e5467aaced0fcfb)
       stylelint: 18.2.0
 
   unconfig-core@7.5.0:

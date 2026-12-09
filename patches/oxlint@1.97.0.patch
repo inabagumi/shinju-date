@@ -1,0 +1,13 @@
+diff --git a/dist/lint.js b/dist/lint.js
+index 27aca3c79a8d7a67133709361e406ae706f46467..ee58bfb9ee147fb31c20399737cc996e58fad4e7 100644
+--- a/dist/lint.js
++++ b/dist/lint.js
+@@ -482,7 +482,7 @@ function traverse(node) {
+ 				if (entry.end > index) return traverse(entry);
+ 			}
+ 		}
+-		else if (child !== null) {
++		else if (child != null) {
+ 			if (child.start > index) break;
+ 			if (child.end > index) return traverse(child);
+ 		}

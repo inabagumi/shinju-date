@@ -56,6 +56,10 @@ overrides:
   # GHSA-rj75-hqrm-r3gf: @tailwindcss/typography は postcss-selector-parser 6.0.10 に固定している
   "@tailwindcss/typography>postcss-selector-parser": 6.1.6
 
+patchedDependencies:
+  # oxc-project/oxc#30960: 1.97.0 の getNodeByRangeIndex は TSModuleDeclaration の attributes が undefined のときに例外を投げる。修正（oxc-project/oxc#30961）が入ったら外す
+  oxlint@1.97.0: patches/oxlint@1.97.0.patch
+
 permissions:
   tsdown:
     skills: false
