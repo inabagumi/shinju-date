@@ -690,8 +690,8 @@ importers:
         specifier: 'catalog:'
         version: 10.1.0(@types/react@19.3.3)(react@19.3.1)
       resend:
-        specifier: 6.42.0
-        version: 6.42.0
+        specifier: 6.43.0
+        version: 6.43.0
       sharp:
         specifier: 'catalog:'
         version: 0.35.6(@types/node@26.6.11)
@@ -5831,8 +5831,8 @@ packages:
   reselect@5.2.0:
     resolution: {integrity: sha512-AgZ3UOZm3YndfrJ4OYjgrT7bmCm/1iqkjvEfH/oYjzh6PD2qw4QuT3jjnXIrpdt4MTpMXclMT3lXbmRY+XRakw==}
 
-  resend@6.42.0:
-    resolution: {integrity: sha512-MYvFgBHSIIyRcPzHGGenvSsGlwmhU24bYwgipz/SKeOBLIiTWeTojxtFWxev83rKE6x5Zj+TDbk/cZLJDmRrzQ==}
+  resend@6.43.0:
+    resolution: {integrity: sha512-Ft1H/9pmuI3yvXZWNo45lre69Uwh3sWdDatApZ97nmVQZU5b4zxUaoXC0Y6/Ta+mrmASZaLDSwT0kO3ijRDDkQ==}
     engines: {node: '>=20'}
     peerDependencies:
       '@react-email/render': '*'
@@ -10522,7 +10522,7 @@ snapshots:
 
   reselect@5.2.0: {}
 
-  resend@6.42.0:
+  resend@6.43.0:
     dependencies:
       postal-mime: 2.7.6
       standardwebhooks: 1.1.1
