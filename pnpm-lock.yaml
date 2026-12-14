@@ -184,8 +184,8 @@ settings:
 catalogs:
   default:
     '@googleapis/youtube':
-      specifier: 40.1.1
-      version: 40.1.1
+      specifier: 42.0.0
+      version: 42.0.0
     '@playwright/test':
       specifier: 1.66.0
       version: 1.66.0
@@ -1079,7 +1079,7 @@ importers:
     dependencies:
       '@googleapis/youtube':
         specifier: 'catalog:'
-        version: 40.1.1
+        version: 42.0.0
       '@shinju-date/constants':
         specifier: workspace:*
         version: link:../constants
@@ -1368,7 +1368,7 @@ importers:
     dependencies:
       '@googleapis/youtube':
         specifier: 'catalog:'
-        version: 40.1.1
+        version: 42.0.0
       '@shinju-date/database':
         specifier: workspace:*
         version: link:../database
@@ -1723,8 +1723,8 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
-  '@googleapis/youtube@40.1.1':
-    resolution: {integrity: sha512-c0pHNmTBqHbUdHpzOWfTexZNLAAZn5N9upRvD9InqZxo/5dxtHiQfDiFOtoVUOT86HmrBvw9gXuXHIUtE5N9wg==}
+  '@googleapis/youtube@42.0.0':
+    resolution: {integrity: sha512-8/cBadD5tFia66/C1RTZavWUKuAKhw/8mhEM2/wER9L8+ET5/5uzb8fDBag/WCaqePOxTm9i6TXcMtyn40zV/Q==}
     engines: {node: '>=22.0.0'}
 
   '@img/colour@1.1.0':
@@ -6786,7 +6786,7 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@googleapis/youtube@40.1.1':
+  '@googleapis/youtube@42.0.0':
     dependencies:
       googleapis-common: 9.4.0
     transitivePeerDependencies:
