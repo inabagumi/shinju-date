@@ -16,8 +16,8 @@ catalog:
   "@playwright/test": 1.66.0
   "@radix-ui/react-popover": 1.4.0
   "@radix-ui/react-slot": 1.5.3
-  "@sentry/nextjs": 11.27.0
-  "@sentry/profiling-node": 11.27.0
+  "@sentry/nextjs": 11.28.0
+  "@sentry/profiling-node": 11.28.0
   "@supabase/sentry-js-integration": 0.3.0
   "@supabase/supabase-js": 2.120.1
   "@tailwindcss/turbopack": 4.3.5
