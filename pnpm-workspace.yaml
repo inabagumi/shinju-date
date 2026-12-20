@@ -13,7 +13,7 @@ allowBuilds:
 
 catalog:
   "@googleapis/youtube": 42.0.0
-  "@playwright/test": 1.66.0
+  "@playwright/test": 1.66.1
   "@radix-ui/react-popover": 1.4.1
   "@radix-ui/react-slot": 1.5.4
   "@sentry/nextjs": 11.28.0
