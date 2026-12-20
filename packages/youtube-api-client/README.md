@@ -39,12 +39,12 @@ import {
 ### Get YouTube channels
 
 ```typescript
-const channelIds = ['UCxxxxxx', 'UCyyyyyy']
+const channelIds = ["UCxxxxxx", "UCyyyyyy"];
 
 for await (const channel of getChannels({ ids: channelIds })) {
-  console.log(channel.id)
-  console.log(channel.snippet.title)
-  console.log(channel.contentDetails.relatedPlaylists.uploads)
+  console.log(channel.id);
+  console.log(channel.snippet.title);
+  console.log(channel.contentDetails.relatedPlaylists.uploads);
 }
 ```
 
@@ -70,25 +70,25 @@ if (identifier) {
 ### Get YouTube videos
 
 ```typescript
-const videoIds = ['dQw4w9WgXcQ', 'jNQXAC9IVRw']
+const videoIds = ["dQw4w9WgXcQ", "jNQXAC9IVRw"];
 
 for await (const video of getVideos({ ids: videoIds })) {
-  console.log(video.id)
-  console.log(video.snippet.title)
-  console.log(video.snippet.publishedAt)
+  console.log(video.id);
+  console.log(video.snippet.title);
+  console.log(video.snippet.publishedAt);
 }
 ```
 
 ### Get playlist items
 
 ```typescript
-const playlistId = 'PLxxxxxx'
+const playlistId = "PLxxxxxx";
 
 for await (const item of getPlaylistItems({
   playlistID: playlistId,
   all: false, // Set to true to fetch all items across pages
 })) {
-  console.log(item.contentDetails.videoId)
+  console.log(item.contentDetails.videoId);
 }
 ```
 
@@ -97,7 +97,7 @@ for await (const item of getPlaylistItems({
 ```typescript
 // Requests only the `id` part: the cheapest way to detect deleted/private videos
 for await (const id of getVideoIds({ ids: videoIds })) {
-  console.log(`${id} is still available`)
+  console.log(`${id} is still available`);
 }
 ```
 
