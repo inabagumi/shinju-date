@@ -69,7 +69,6 @@
     "@tailwindcss/typography": "catalog:",
     "@testing-library/jest-dom": "catalog:",
     "@testing-library/react": "catalog:",
-    "@types/dedent": "1.7.2",
     "@types/mdx": "2.0.14",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
