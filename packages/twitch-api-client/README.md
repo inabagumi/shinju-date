@@ -94,15 +94,15 @@ for await (const video of getVideos({
 ```typescript
 // First page only (newest first)
 for await (const video of getVideosByUser({
-  userId: '125328655',
-  type: 'archive', // 'archive' | 'highlight' | 'upload' | 'all'
+  userId: "125328655",
+  type: "archive", // 'archive' | 'highlight' | 'upload' | 'all'
   limit: 20,
 })) {
-  console.log(video.id, video.stream_id)
+  console.log(video.id, video.stream_id);
 }
 
 // Every page
-for await (const video of getVideosByUser({ userId: '125328655', all: true })) {
+for await (const video of getVideosByUser({ userId: "125328655", all: true })) {
   // ...
 }
 ```
