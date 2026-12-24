@@ -36,7 +36,7 @@
     "supabase": "3.8.0",
     "turbo": "2.11.17",
     "typescript": "catalog:",
-    "ultracite": "8.3.2",
+    "ultracite": "8.4.1",
     "vitest": "catalog:"
   },
   "devEngines": {
