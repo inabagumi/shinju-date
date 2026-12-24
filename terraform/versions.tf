@@ -7,7 +7,7 @@ terraform {
 
     vercel = {
       source  = "vercel/vercel"
-      version = "5.33.4"
+      version = "5.34.0"
     }
   }
 
