@@ -55,12 +55,10 @@ const createClientMock = (options: {
         onfulfilled?: ((value: QueryResult) => unknown) | null,
         onrejected?: ((reason: unknown) => unknown) | null
       ) {
-        return (
-          Promise.resolve()
-            .then(options.onSelectVideos)
-            // oxlint-disable-next-line promise/prefer-catch -- a thenable passes both of its callbacks on to then()
-            .then(onfulfilled, onrejected)
-        );
+        return Promise.resolve()
+          .then(options.onSelectVideos)
+          // oxlint-disable-next-line promise/prefer-catch -- a thenable passes both of its callbacks on to then()
+          .then(onfulfilled, onrejected);
       },
     };
 

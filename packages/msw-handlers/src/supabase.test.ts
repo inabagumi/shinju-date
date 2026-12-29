@@ -1556,7 +1556,7 @@ describe("Supabase Handlers", () => {
 
       expect({
         withImage: profileImages.some(Boolean),
-        withoutImage: profileImages.some((image) => image === null),
+        withoutImage: profileImages.includes(null),
       }).toStrictEqual({ withImage: true, withoutImage: true });
     });
 
