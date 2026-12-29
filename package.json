@@ -27,13 +27,13 @@
   },
   "devDependencies": {
     "@shinju-date/oxlint-plugin": "workspace:*",
-    "oxfmt": "0.83.0",
+    "oxfmt": "0.84.0",
     "oxlint": "catalog:",
-    "stylelint": "18.2.0",
+    "stylelint": "18.3.0",
     "stylelint-config-idiomatic-order": "10.0.0",
     "stylelint-config-standard": "41.1.0",
     "stylelint-order": "9.0.0",
-    "supabase": "3.7.0",
+    "supabase": "3.8.0",
     "turbo": "2.11.17",
     "typescript": "catalog:",
     "ultracite": "8.3.2",
@@ -42,7 +42,7 @@
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.30.1",
+      "version": "12.31.0",
       "onFail": "download"
     },
     "runtime": {
