@@ -255,6 +255,7 @@ describe("refreshYouTubeVideos and thumbnails", () => {
     expect(storage.uploads.map(({ path }) => path)).toStrictEqual([
       expect.stringMatching(/^a\//u),
     ]);
+
     const inserted = supabase.written("POST", "thumbnails")[0]?.body;
 
     expect(inserted).toMatchObject({ etag: '"etag-1"' });
@@ -293,6 +294,7 @@ describe("refreshYouTubeVideos and thumbnails", () => {
       requests: [{ ifNoneMatch: '"etag-1"', url: IMAGE_URL }],
       uploads: 1,
     });
+
     const inserted = supabase.written("POST", "thumbnails")[0]?.body;
 
     expect(inserted).toMatchObject({ etag: '"etag-2"' });

@@ -185,6 +185,7 @@ describe("VideoBackfillPanel", () => {
     fireEvent.click(screen.getByRole("button", { name: "キャンセル" }));
 
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+
     expect(mocks.requestVideoBackfillAction).not.toHaveBeenCalled();
   });
 

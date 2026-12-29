@@ -495,6 +495,7 @@ describe("workOffBackfillQueue", () => {
     const claim = (await spies.claim.mock.results[0]?.value) as BackfillClaim;
 
     expect(spies.recordPage).toHaveBeenCalledTimes(2);
+
     for (const [written] of spies.recordPage.mock.calls) {
       expect(written.token).toBe(claim.token);
     }

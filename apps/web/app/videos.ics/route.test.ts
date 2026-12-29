@@ -133,6 +133,7 @@ describe("GET /videos.ics", () => {
     const body = await response.clone().text();
 
     expect(body).toContain("SUMMARY:歌枠");
+
     const ids = await eventIds(response);
 
     expect(ids.toSorted()).toStrictEqual(
@@ -144,6 +145,7 @@ describe("GET /videos.ics", () => {
     const response = await get(`?talent=${talentA.id}`);
 
     expect(response.status).toBe(200);
+
     const ids = await eventIds(response);
 
     expect(ids.toSorted()).toStrictEqual(videoIds(songA, shortA).toSorted());
@@ -176,6 +178,7 @@ describe("GET /videos.ics", () => {
     );
 
     expect(response.status).toBe(200);
+
     const ids = await eventIds(response);
 
     expect(ids.toSorted()).toStrictEqual(videoIds(shortA, shortB).toSorted());

@@ -68,6 +68,7 @@ describe(createRedisDataFactory, () => {
       const talentId = video?.talent_id ?? "";
 
       expect(score).toBeGreaterThan(0);
+
       expected.set(talentId, (expected.get(talentId) ?? 0) + score);
     }
 

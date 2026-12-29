@@ -86,6 +86,7 @@ describe("updateTalentAction()", () => {
       reading: null,
       theme_color: "#FF5733",
     });
+
     harness.expectAuditLog("CHANNEL_UPDATE", TALENT_ID, {
       entityName: "Updated Talent",
     });
@@ -132,6 +133,7 @@ describe("updateTalentAction()", () => {
 
     expect(result).toStrictEqual({ success: true });
     expect(talentUpdates()).toHaveLength(1);
+
     harness.expectAuditLog("CHANNEL_UPDATE", seedTalentId, {
       entityName: "Updated Talent",
     });
@@ -355,6 +357,7 @@ describe.each(lifecycleActionCases)("$name", (testCase) => {
     expect(talentUpdates()).toHaveLength(1);
     expect(talentUpdates()[0]?.body).toStrictEqual(testCase.expectedUpdate);
     expect(talentUpdates()[0]?.query["select"]).toBe("name");
+
     harness.expectAuditLog(testCase.auditAction, TALENT_ID, {
       entityName: "Test Talent",
     });
@@ -403,7 +406,9 @@ describe.each(lifecycleActionCases)("$name", (testCase) => {
       id: TALENT_ID,
     });
     expect(harness.logger.error).not.toHaveBeenCalled();
+
     harness.expectNoAuditLog();
+
     expect(harness.revalidateTags).not.toHaveBeenCalled();
   });
 
@@ -421,6 +426,7 @@ describe.each(lifecycleActionCases)("$name", (testCase) => {
       success: false,
     });
     expect(supabase.requests).toHaveLength(0);
+
     harness.expectNoAuditLog();
     harness.expectNotRevalidated();
   });
@@ -439,7 +445,9 @@ describe.each(lifecycleActionCases)("$name", (testCase) => {
       "Server Action が失敗しました",
       { action: testCase.name, args: [TALENT_ID], error: DATABASE_ERROR }
     );
+
     harness.expectNoAuditLog();
+
     expect(harness.revalidateTags).not.toHaveBeenCalled();
   });
 });
@@ -447,6 +455,7 @@ describe.each(lifecycleActionCases)("$name", (testCase) => {
 const expectNothingCompleted = (): void => {
   harness.expectNoAuditLog();
   harness.expectNotRevalidated();
+
   expect(syncYouTubeChannelIconSafely).not.toHaveBeenCalled();
 };
 
@@ -468,6 +477,7 @@ describe("createTalentAction()", () => {
       name: "New Talent",
       reading: null,
     });
+
     harness.expectAuditLog("CHANNEL_CREATE", TALENT_ID, {
       entityName: "New Talent",
     });
@@ -521,6 +531,7 @@ describe("createTalentAction()", () => {
       profile_images: null,
       youtube_channel_id: youtubeChannel.id,
     });
+
     harness.expectAuditLog("YOUTUBE_CHANNEL_CREATE", TALENT_ID, {
       account: {
         id: "channel-row-1",
@@ -570,6 +581,7 @@ describe("createTalentAction()", () => {
         },
       });
       expect(supabase.requests).toHaveLength(0);
+
       expectNothingCompleted();
     });
 
@@ -588,6 +600,7 @@ describe("createTalentAction()", () => {
       });
       expect(resolveYouTubeChannel).not.toHaveBeenCalled();
       expect(supabase.requests).toHaveLength(0);
+
       expectNothingCompleted();
     });
 
@@ -606,6 +619,7 @@ describe("createTalentAction()", () => {
         },
       });
       expect(supabase.requests).toHaveLength(0);
+
       expectNothingCompleted();
     });
 
@@ -635,6 +649,7 @@ describe("createTalentAction()", () => {
       ).toBe(`eq.${youtubeChannel.id}`);
       expect(supabase.calls("insert", "talents")).toHaveLength(0);
       expect(supabase.calls("insert", "youtube_channels")).toHaveLength(0);
+
       expectNothingCompleted();
     });
 
@@ -673,6 +688,7 @@ describe("createTalentAction()", () => {
       expect(supabase.calls("delete", "talents")[0]?.query["id"]).toBe(
         `eq.${TALENT_ID}`
       );
+
       expectNothingCompleted();
     });
 
@@ -700,6 +716,7 @@ describe("createTalentAction()", () => {
         "youtube_channelsテーブルへの書き込みに失敗しました",
         { error: DATABASE_ERROR, youtube_channel_id: youtubeChannel.id }
       );
+
       expectNothingCompleted();
     });
 
@@ -719,6 +736,7 @@ describe("createTalentAction()", () => {
         "作成したタレントの削除に失敗しました",
         { error: DATABASE_ERROR, id: TALENT_ID }
       );
+
       expectNothingCompleted();
     });
   });

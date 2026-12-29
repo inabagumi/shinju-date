@@ -8,12 +8,14 @@ describe(toDBString, () => {
       "2025-11-02T10:30:00.123456Z"
     );
     const expected = "2025-11-02T10:30:00Z";
+
     expect(toDBString(instantWithMillis)).toBe(expected);
   });
 
   it("Temporal.Instant without fractional seconds should remain unchanged", () => {
     const instantWithoutMillis = Temporal.Instant.from("2025-11-02T10:30:00Z");
     const expected = "2025-11-02T10:30:00Z";
+
     expect(toDBString(instantWithoutMillis)).toBe(expected);
   });
 
@@ -24,6 +26,7 @@ describe(toDBString, () => {
     );
     // UTCに変換すると 2025-11-02T10:30:00.987Z となり、秒で切り捨てられる
     const expected = "2025-11-02T10:30:00Z";
+
     expect(toDBString(zonedDateTimeJST)).toBe(expected);
   });
 
@@ -32,6 +35,7 @@ describe(toDBString, () => {
       "2025-11-02T19:30:00[Asia/Tokyo]"
     );
     const expected = "2025-11-02T10:30:00Z";
+
     expect(toDBString(zonedDateTimeJST)).toBe(expected);
   });
 
@@ -41,6 +45,7 @@ describe(toDBString, () => {
       "2025-11-02T10:30:00.999999999Z"
     );
     const expected = "2025-11-02T10:30:00Z";
+
     expect(toDBString(nearlyNextSecond)).toBe(expected);
   });
 });

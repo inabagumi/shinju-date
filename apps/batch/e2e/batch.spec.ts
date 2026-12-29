@@ -10,6 +10,7 @@ test.describe("Batch App - Health Checks", () => {
 
     // Check response body
     const body = await response.json();
+
     expect(body).toBeDefined();
   });
 

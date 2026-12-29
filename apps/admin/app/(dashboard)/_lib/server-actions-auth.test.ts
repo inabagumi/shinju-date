@@ -72,6 +72,7 @@ const expectNoSideEffects = () => {
   // No PostgREST request at all, through either client
   expect(supabase.requests).toStrictEqual([]);
   expect(harness.getRedisClient).not.toHaveBeenCalled();
+
   harness.expectNoAuditLog();
   harness.expectNotRevalidated();
 };
@@ -95,6 +96,7 @@ describe("mutation Server Actions without an authenticated user", () => {
         unauthenticatedFormState(),
       ]).toContainEqual(result);
       expect(harness.requireAuthenticatedUser).toHaveBeenCalledOnce();
+
       expectNoSideEffects();
     }
   );

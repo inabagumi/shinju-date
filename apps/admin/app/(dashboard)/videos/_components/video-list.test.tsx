@@ -114,6 +114,7 @@ describe(VideoList, () => {
     });
 
     const row = screen.getByText("Test Video").closest("tr");
+
     expect(row).not.toBeNull();
     expect(
       within(row as HTMLElement).getByText("Talent A")
@@ -126,6 +127,7 @@ describe(VideoList, () => {
     });
 
     const row = screen.getByText("Test Video").closest("tr");
+
     expect(row).not.toBeNull();
     expect(
       within(row as HTMLElement).getByText("タレント不明")
@@ -189,6 +191,7 @@ describe(VideoList, () => {
       expect(toggleVisibilityAction).toHaveBeenCalledWith([
         "00000000-0000-4000-8000-000000000001",
       ]);
+
       await waitFor(() =>
         expect(screen.queryByText("1 件選択中")).not.toBeInTheDocument()
       );
@@ -255,14 +258,17 @@ describe(VideoList, () => {
 
     it("drops the selection that is no longer in the list", () => {
       const { moveToNextList } = selectAcrossLists();
+
       expect(screen.getByText("2 件選択中")).toBeInTheDocument();
 
       moveToNextList();
+
       expect(
         screen.getByText("動画を選択すると、まとめて操作できます。")
       ).toBeInTheDocument();
 
       select("Video C");
+
       expect(screen.getByText("1 件選択中")).toBeInTheDocument();
     });
 
@@ -273,6 +279,7 @@ describe(VideoList, () => {
 
       fireEvent.click(screen.getByRole("button", { name: "削除" }));
       const dialog = screen.getByRole("dialog");
+
       expect(within(dialog).getByText("Video C")).toBeInTheDocument();
       expect(within(dialog).queryByText("Video A")).not.toBeInTheDocument();
       expect(within(dialog).queryByText("Video B")).not.toBeInTheDocument();
@@ -320,10 +327,12 @@ describe(VideoList, () => {
         wrapper: Wrapper,
       });
       fireEvent.click(screen.getByLabelText("すべて選択"));
+
       expect(screen.getByText("2 件選択中")).toBeInTheDocument();
 
       fireEvent.click(screen.getByRole("button", { name: "削除" }));
       const dialog = screen.getByRole("dialog");
+
       expect(within(dialog).getByText("Video A")).toBeInTheDocument();
       expect(
         within(dialog).queryByText("Deleted Video")
@@ -344,6 +353,7 @@ describe(VideoList, () => {
 
       fireEvent.click(screen.getByRole("button", { name: "復元" }));
       const dialog = screen.getByRole("dialog");
+
       expect(within(dialog).getByText("Deleted Video")).toBeInTheDocument();
       expect(within(dialog).queryByText("Video A")).not.toBeInTheDocument();
 
@@ -362,6 +372,7 @@ describe(VideoList, () => {
       });
 
       const link = screen.getByRole("link", { name: /更新日時/u });
+
       expect(link).toHaveAttribute("href", "/videos?sortOrder=asc");
       expect(link).toHaveTextContent("降順で並べ替え中");
       expect(getDateHeader()).toHaveAttribute("aria-sort", "descending");
@@ -405,6 +416,7 @@ describe(VideoList, () => {
       openMenu();
 
       const link = screen.getByRole("menuitem", { name: "YouTubeで見る" });
+
       expect(link).toHaveAttribute(
         "href",
         "https://www.youtube.com/watch?v=abcdefghijk"
@@ -423,7 +435,9 @@ describe(VideoList, () => {
       fireEvent.click(screen.getByText("表示/非表示を切り替え"));
 
       const dialog = screen.getByRole("dialog");
+
       expect(within(dialog).getByText("Test Video")).toBeInTheDocument();
+
       fireEvent.click(
         within(dialog).getByRole("button", { name: "切り替える" })
       );
@@ -447,6 +461,7 @@ describe(VideoList, () => {
       openMenu();
 
       expect(screen.queryByText("削除")).not.toBeInTheDocument();
+
       fireEvent.click(screen.getByText("復元"));
       fireEvent.click(
         within(screen.getByRole("dialog")).getByRole("button", {

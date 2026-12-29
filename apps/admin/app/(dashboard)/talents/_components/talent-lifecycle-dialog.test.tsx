@@ -112,6 +112,7 @@ describe("TalentLifecycleDialog", () => {
       await waitFor(() => {
         expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
       });
+
       expect(config.action).not.toHaveBeenCalled();
       expect(onSuccess).not.toHaveBeenCalled();
     });
@@ -127,6 +128,7 @@ describe("TalentLifecycleDialog", () => {
       await waitFor(() => {
         expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
       });
+
       expect(config.action).toHaveBeenCalledExactlyOnceWith("talent-1");
       expect(onSuccess).toHaveBeenCalledWith(config.successText);
     });

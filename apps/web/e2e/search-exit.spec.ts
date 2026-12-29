@@ -37,10 +37,12 @@ const getVideoCards = (page: Page) =>
 
 const openSearchResults = async (page: Page, query: string) => {
   await page.goto(`/videos/${encodeURIComponent(query)}`);
+
   await expect(
     page.getByRole("heading", { level: 1, name: `『${query}』の検索結果` })
   ).toBeVisible({ timeout: NAVIGATION_TIMEOUT });
   await expect(getVideoCards(page).first()).toBeVisible();
+
   // Wait for the hydration, which starts tracking the search
   await page.waitForLoadState("networkidle");
 };
@@ -50,6 +52,7 @@ const goHome = async (page: Page) => {
     .getByRole("banner")
     .getByRole("link", { exact: true, name: "SHINJU DATE" })
     .click();
+
   await expect(page).toHaveURL("/", { timeout: NAVIGATION_TIMEOUT });
 };
 

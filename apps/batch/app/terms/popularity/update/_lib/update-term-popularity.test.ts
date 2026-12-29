@@ -133,6 +133,7 @@ describe(updateTermPopularity, () => {
     const sentItems = mockSupabase.rpc.mock.calls.flatMap(
       ([, { p_items }]) => p_items
     );
+
     expect(sentItems).toHaveLength(count);
     expect(sentItems.at(-1)).toStrictEqual({
       score: count - 1,

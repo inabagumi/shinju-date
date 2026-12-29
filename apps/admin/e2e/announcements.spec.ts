@@ -16,6 +16,7 @@ test.describe("Announcements", () => {
     const row = page
       .getByRole("row")
       .filter({ hasText: "メンテナンスのお知らせ" });
+
     await expect(
       row.getByRole("link", { name: "メンテナンス情報" })
     ).toHaveAttribute("href", "https://example.com/maintenance");

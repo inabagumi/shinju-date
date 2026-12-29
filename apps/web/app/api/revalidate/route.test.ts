@@ -54,6 +54,7 @@ describe("POST /api/revalidate", () => {
 
     expect(response.status).toBe(204);
     expect(mocks.revalidateTag).toHaveBeenCalledTimes(tags.length);
+
     for (const tag of tags) {
       expect(mocks.revalidateTag).toHaveBeenCalledWith(tag, "hours");
     }

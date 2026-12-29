@@ -52,6 +52,7 @@ describe("QueriesList", () => {
     fireEvent.click(screen.getByRole("button", { name: "「歌枠」を削除" }));
 
     const dialog = screen.getByRole("dialog");
+
     expect(dialog).toHaveTextContent("おすすめクエリを削除");
     expect(dialog).toHaveTextContent("「歌枠」を削除しますか？");
     expect(mocks.deleteQueryAction).not.toHaveBeenCalled();
@@ -66,6 +67,7 @@ describe("QueriesList", () => {
     await waitFor(() => {
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     });
+
     expect(mocks.deleteQueryAction).not.toHaveBeenCalled();
   });
 
@@ -77,9 +79,11 @@ describe("QueriesList", () => {
     fireEvent.click(screen.getByRole("button", { name: "削除" }));
 
     expect(mocks.deleteQueryAction).toHaveBeenCalledWith("歌枠");
+
     await waitFor(() => {
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     });
+
     expect(screen.getByText("クエリを削除しました。")).toBeInTheDocument();
   });
 

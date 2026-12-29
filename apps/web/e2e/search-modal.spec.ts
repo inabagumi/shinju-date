@@ -26,6 +26,7 @@ const openSearchModal = async (page: Page) => {
   await page.getByRole("button", { name: "検索" }).click();
 
   const searchInput = getSearchInput(page);
+
   await expect(searchInput).toBeVisible();
 
   return searchInput;
@@ -35,6 +36,7 @@ const openAndCloseSearchModal = async (page: Page) => {
   const searchInput = await openSearchModal(page);
 
   await page.keyboard.press("Escape");
+
   await expect(searchInput).toBeHidden();
 };
 
@@ -72,6 +74,7 @@ test.describe("Search Modal - Opening and Closing", () => {
 
     // Verify we can actually type in it
     await searchInput.fill("test");
+
     await expect(searchInput).toHaveValue("test");
 
     // Verify "Loading..." text is not visible (Suspense resolved)
@@ -105,6 +108,7 @@ test.describe("Search Modal - Opening and Closing", () => {
     // the dialog closes
     await expect(async () => {
       await page.mouse.click((viewportSize?.width ?? 0) - 10, 10);
+
       await expect(searchInput).toBeHidden({ timeout: 1000 });
     }).toPass();
   });
@@ -147,9 +151,11 @@ test.describe("Search Modal - Direct Navigation", () => {
     const expectedURL = `/videos/${encodeURIComponent("a b")}`;
 
     await page.goto("/search?q=a&q=b");
+
     await expect(page).toHaveURL(expectedURL, { timeout: NAVIGATION_TIMEOUT });
 
     await page.goto("/videos?q=a&q=b");
+
     await expect(page).toHaveURL(expectedURL, { timeout: NAVIGATION_TIMEOUT });
   });
 });
@@ -162,6 +168,7 @@ test.describe("Search Modal - Search Functionality", () => {
     const searchInput = await openSearchModal(page);
 
     await searchInput.fill("test query");
+
     await expect(searchInput).toHaveValue("test query");
 
     await searchInput.press("Enter");
@@ -178,9 +185,11 @@ test.describe("Search Modal - Search Functionality", () => {
     const searchInput = await openSearchModal(page);
 
     await searchInput.fill("test");
+
     await expect(searchInput).toHaveValue("test");
 
     await searchInput.fill("updated");
+
     await expect(searchInput).toHaveValue("updated");
   });
 
@@ -245,14 +254,17 @@ test.describe("Search Modal - Suggestion Links", () => {
     await searchInput.fill(SUGGESTION_QUERY);
 
     const suggestionLink = getSuggestionLink(page, SUGGESTED_TERM);
+
     await expect(suggestionLink).toBeVisible();
 
     // ArrowDown moves the focus to the first suggestion
     await page.keyboard.press("ArrowDown");
+
     await expect(suggestionLink).toBeFocused();
 
     // ArrowUp moves the focus back to the input
     await page.keyboard.press("ArrowUp");
+
     await expect(searchInput).toBeFocused();
   });
 });
@@ -309,6 +321,7 @@ test.describe("Search Modal - Stability Tests", () => {
     const searchInput = await openSearchModal(page);
 
     await page.keyboard.press("Escape");
+
     await expect(searchInput).toBeHidden();
 
     // Browser back button should work normally (though there might not be history)
@@ -371,6 +384,7 @@ test.describe("Search Modal - Talent", () => {
 
     // 絞り込んだ動画一覧で開き直すと、そのタレントのチップが入っている
     await openSearchModal(page);
+
     await expect(getChipList(page).getByText("凪沢ユラ")).toBeVisible();
   });
 
@@ -406,29 +420,39 @@ test.describe("Search Modal - Talent", () => {
 
     // 候補を選ぶ
     await searchInput.pressSequentially("ミオ");
+
     await expect(getTalentOption(page, "朝霧ミオ")).toBeVisible();
+
     await page.keyboard.press("ArrowDown");
+
     await expect(getTalentOption(page, "朝霧ミオ")).toBeFocused();
+
     await page.keyboard.press("Enter");
+
     await expect(getChipList(page).getByText("朝霧ミオ")).toBeVisible();
     await expect(searchInput).toBeFocused();
 
     await searchInput.pressSequentially("ユラ");
     await page.keyboard.press("ArrowDown");
     await page.keyboard.press("Enter");
+
     await expect(getChipList(page).getByRole("listitem")).toHaveCount(2);
 
     // 入力が空のときの Backspace で最後のチップを外す
     await page.keyboard.press("Backspace");
+
     await expect(getChipList(page).getByRole("listitem")).toHaveCount(1);
     await expect(getChipList(page).getByText("朝霧ミオ")).toBeVisible();
 
     // 「外す」ボタンで外す
     await page.keyboard.press("Shift+Tab");
+
     await expect(
       page.getByRole("button", { name: "朝霧ミオを外す" })
     ).toBeFocused();
+
     await page.keyboard.press("Enter");
+
     await expect(getChipList(page)).toHaveCount(0);
     await expect(searchInput).toBeFocused();
 

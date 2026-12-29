@@ -170,6 +170,7 @@ describe(ConfirmDialog, () => {
       await waitFor(() => {
         expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
       });
+
       expect(onOpenChange).toHaveBeenCalledWith(false);
     });
 
@@ -253,9 +254,11 @@ describe(ConfirmDialog, () => {
       });
 
       fireEvent.click(screen.getByRole("button", { name: "削除" }));
+
       await expect(screen.findByRole("alert")).resolves.toBeInTheDocument();
 
       fireEvent.click(screen.getByRole("button", { name: "キャンセル" }));
+
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 
       openDialog();
@@ -268,9 +271,11 @@ describe(ConfirmDialog, () => {
       render(<ControlledConfirmDialog />);
 
       fireEvent.click(screen.getByRole("button", { name: "削除" }));
+
       await expect(screen.findByRole("alert")).resolves.toBeInTheDocument();
 
       fireEvent.click(screen.getByRole("button", { name: "キャンセル" }));
+
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 
       fireEvent.click(screen.getByRole("button", { name: "外から開く" }));
@@ -292,15 +297,19 @@ describe(ConfirmDialog, () => {
       expect(confirmButton).toBeDisabled();
 
       fireEvent.change(input, { target: { value: "delete" } });
+
       expect(confirmButton).toBeDisabled();
 
       fireEvent.click(confirmButton);
+
       expect(onConfirm).not.toHaveBeenCalled();
 
       fireEvent.change(input, { target: { value: "DELETE" } });
+
       expect(confirmButton).toBeEnabled();
 
       fireEvent.click(confirmButton);
+
       expect(onConfirm).toHaveBeenCalledOnce();
     });
 

@@ -58,6 +58,7 @@ describe(Toast, () => {
     const status = await screen.findByRole("status");
 
     expect(status).toHaveAttribute("aria-live", "assertive");
+
     await waitFor(() => {
       expect(status).toHaveTextContent("設定を保存しました。");
     });

@@ -10,6 +10,7 @@ describe(createErrorResponse, () => {
     expect(response.headers.get("Cache-Control")).toBe("no-store");
 
     const json = await response.json();
+
     expect(json).toStrictEqual({ error: "Something went wrong" });
   });
 
@@ -19,6 +20,7 @@ describe(createErrorResponse, () => {
     expect(response.status).toBe(404);
 
     const json = await response.json();
+
     expect(json).toStrictEqual({ error: "Not found" });
   });
 
@@ -28,6 +30,7 @@ describe(createErrorResponse, () => {
     expect(response.status).toBe(401);
 
     const json = await response.json();
+
     expect(json).toStrictEqual({ error: "Unauthorized" });
   });
 });

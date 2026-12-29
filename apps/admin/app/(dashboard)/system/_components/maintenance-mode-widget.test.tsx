@@ -37,6 +37,7 @@ describe("MaintenanceModeWidget", () => {
     toggle();
 
     const dialog = screen.getByRole("dialog");
+
     expect(dialog).toHaveTextContent("メンテナンスモードを有効にしますか？");
     expect(mocks.enableMaintenanceModeAction).not.toHaveBeenCalled();
     expect(screen.getByText("OFF")).toBeInTheDocument();
@@ -52,6 +53,7 @@ describe("MaintenanceModeWidget", () => {
     await waitFor(() => {
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     });
+
     expect(mocks.enableMaintenanceModeAction).toHaveBeenCalledOnce();
     expect(screen.getByText("ON")).toBeInTheDocument();
   });
@@ -61,14 +63,17 @@ describe("MaintenanceModeWidget", () => {
     render(<MaintenanceModeWidget initialStatus={true} />);
 
     toggle();
+
     expect(screen.getByRole("dialog")).toHaveTextContent(
       "メンテナンスモードを無効にしますか？"
     );
+
     fireEvent.click(screen.getByRole("button", { name: "無効にする" }));
 
     await waitFor(() => {
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     });
+
     expect(mocks.disableMaintenanceModeAction).toHaveBeenCalledOnce();
     expect(screen.getByText("OFF")).toBeInTheDocument();
   });
@@ -82,6 +87,7 @@ describe("MaintenanceModeWidget", () => {
     await waitFor(() => {
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     });
+
     expect(mocks.enableMaintenanceModeAction).not.toHaveBeenCalled();
     expect(screen.getByText("OFF")).toBeInTheDocument();
   });

@@ -57,6 +57,7 @@ describe(RankingWidget, () => {
     renderTalentRanking();
 
     const [, firstRow, secondRow] = screen.getAllByRole("row");
+
     expect(
       within(firstRow as HTMLElement).getByRole("link", { name: "Alpha" })
     ).toHaveAttribute("href", "/talents/a");

@@ -85,6 +85,7 @@ describe(paginate, () => {
       done: false,
       value: 1,
     });
+
     // What `break` in `for await` does
     await iterator.return();
 

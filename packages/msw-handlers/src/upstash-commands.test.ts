@@ -127,6 +127,7 @@ describe("Upstash Redis commands", () => {
   const redis = new Redis({ token: "fake-token", url: UPSTASH_URL });
 
   beforeAll(() => server.listen());
+
   afterEach(() => {
     vi.restoreAllMocks();
   });
@@ -279,8 +280,10 @@ describe("Upstash Redis commands", () => {
         await redis.setex(other, 10, "b"),
         await redis.ttl(other),
       ]).toStrictEqual(["OK", 10]);
+
       // SET removes the expiry
       await redis.set(key, "b");
+
       await expect(redis.ttl(key)).resolves.toBe(-1);
     });
 

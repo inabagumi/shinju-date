@@ -21,6 +21,7 @@ test.describe("Analytics", () => {
 
     // The ranking links each video to its detail page
     const ranking = page.getByRole("table");
+
     await expect(
       ranking.getByRole("columnheader", { name: "クリック数" })
     ).toBeVisible();

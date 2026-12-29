@@ -89,6 +89,7 @@ describe("account actions", () => {
         { email: "new@example.com" },
         { emailRedirectTo: expect.stringMatching(/\/api\/auth\/callback$/u) }
       );
+
       harness.expectRevalidated({ paths: ["/account"] });
     });
 
@@ -115,6 +116,7 @@ describe("account actions", () => {
       expect(result).toStrictEqual({
         errors: { generic: ["メールアドレスの更新に失敗しました。"] },
       });
+
       harness.expectNotRevalidated();
     });
   });
@@ -134,6 +136,7 @@ describe("account actions", () => {
         "ACCOUNT_PASSWORD_UPDATE",
         TEST_USER.id
       );
+
       harness.expectRevalidated({ paths: ["/account"] });
     });
 
@@ -165,6 +168,7 @@ describe("account actions", () => {
         errors: { currentPassword: ["現在のパスワードが正しくありません。"] },
       });
       expect(auth.updateUser).not.toHaveBeenCalled();
+
       harness.expectNoAuditLog();
     });
 
@@ -191,6 +195,7 @@ describe("account actions", () => {
         "Server Action が失敗しました",
         { action: "updateUserPasswordAction", error }
       );
+
       harness.expectNoAuditLog();
       harness.expectNotRevalidated();
     });

@@ -120,6 +120,7 @@ describe(getVideoStatus, () => {
 
       // Should not throw error
       const status = getVideoStatus(video);
+
       expect(status).toBe("PUBLISHED");
     });
 

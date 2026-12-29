@@ -385,6 +385,7 @@ describe("VideoSummaryWidget", () => {
     fireEvent.click(getPeriodButton("過去30日間"));
 
     const netChanges = getChartItems("chart");
+
     // Compared with 10/13, the snapshot before the first day
     expect(netChanges[0]).toBe("10-14: 1");
     expect(netChanges.at(-1)).toBe("11-12: 1");
@@ -481,6 +482,7 @@ describe("VideoSummaryWidget", () => {
     fireEvent.click(getPeriodButton("過去30日間"));
 
     const netChanges = getChartItems("chart");
+
     expect(netChanges[0]).toBe("12-08: 1");
     expect(netChanges).toContain("12-31: 1");
     expect(netChanges).toContain("01-01: 1");
@@ -504,6 +506,7 @@ describe("VideoSummaryWidget", () => {
     fireEvent.click(getPeriodButton("過去30日間"));
 
     const notice = screen.getByRole("status");
+
     expect(notice).toHaveTextContent("集計のない日があります");
     expect(notice).toHaveTextContent(
       "過去30日間のグラフに要る31日分（最初の日と比べる前日を含む）のうち、20日分の集計がありません。"
@@ -523,6 +526,7 @@ describe("VideoSummaryWidget", () => {
     fireEvent.click(getPeriodButton("過去30日間"));
 
     const netChanges = getChartItems("chart");
+
     // The first day with a snapshot has nothing to compare with
     expect(
       netChanges.slice(0, 20).filter((item) => !item?.endsWith(": null"))

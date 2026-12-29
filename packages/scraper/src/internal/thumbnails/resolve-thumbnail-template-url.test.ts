@@ -39,6 +39,7 @@ describe(resolveThumbnailTemplateUrl, () => {
 
   it("returns unchanged URL when no placeholders exist", () => {
     const url = "https://example.com/thumb.jpg";
+
     expect(resolveThumbnailTemplateUrl(url)).toBe(url);
   });
 });

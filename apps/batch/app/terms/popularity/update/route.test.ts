@@ -98,7 +98,9 @@ describe("POST /terms/popularity/update", () => {
 
     // Verify
     expect(response.status).toBe(200);
+
     const data = await response.json();
+
     expect(data).toStrictEqual({
       notFound: 5,
       total: 100,

@@ -115,6 +115,7 @@ describe(SearchModalContent, () => {
     expect(actions.fetchSearchModalTalents).toHaveBeenCalledOnce();
 
     fireEvent.change(getInput(), { target: { value: "朝霧" } });
+
     expect(
       within(getTalentSection()).getByRole("button", { name: "朝霧ミオ" })
     ).toBeInTheDocument();
@@ -130,6 +131,7 @@ describe(SearchModalContent, () => {
     );
 
     expect(screen.getByText("おすすめの検索キーワード")).toBeInTheDocument();
+
     await waitFor(() =>
       expect(screen.queryByText("おすすめの検索キーワード")).toBeNull()
     );
@@ -141,6 +143,7 @@ describe(SearchModalContent, () => {
     await renderContent();
 
     fireEvent.change(getInput(), { target: { value: "test query" } });
+
     expect(screen.getByText("読み込み中...")).toBeInTheDocument();
     await expect(
       screen.findByText("Enterキーを押して「test query」を検索")
@@ -158,6 +161,7 @@ describe(SearchModalContent, () => {
     await screen.findByRole("link", { name: "ミオ 歌枠" });
 
     fireEvent.change(getInput(), { target: { value: "ミオソ" } });
+
     expect(screen.getByRole("link", { name: "ミオ 歌枠" })).toBeInTheDocument();
     await expect(
       screen.findByRole("link", { name: "ミオソ 歌枠" })
@@ -170,11 +174,13 @@ describe(SearchModalContent, () => {
     await renderContent();
 
     fireEvent.change(getInput(), { target: { value: "みお" } });
+
     expect(screen.queryByRole("region", { name: "タレント" })).toBeNull();
 
     fireEvent.change(getInput(), { target: { value: "ミオ" } });
 
     const section = getTalentSection();
+
     expect(
       within(section)
         .getAllByRole("button")
@@ -182,6 +188,7 @@ describe(SearchModalContent, () => {
     ).toStrictEqual(["朝霧ミオ", "ミオソティス"]);
 
     const suggestion = await screen.findByRole("link", { name: "ミオ" });
+
     expect(
       // oxlint-disable-next-line eslint/no-bitwise -- compareDocumentPosition returns a bit mask
       section.compareDocumentPosition(suggestion) &
@@ -200,6 +207,7 @@ describe(SearchModalContent, () => {
 
     // すでにチップになっているタレントは候補に出さない
     fireEvent.change(getInput(), { target: { value: "ミオ" } });
+
     expect(
       within(getTalentSection())
         .getAllByRole("button")
@@ -240,13 +248,16 @@ describe(SearchModalContent, () => {
     const { onClose } = await renderContent();
 
     submit();
+
     expect(navigation.push).not.toHaveBeenCalled();
     expect(onClose).not.toHaveBeenCalled();
 
     fireEvent.change(getInput(), { target: { value: "test query" } });
+
     await expect(
       screen.findByText("Enterキーを押して「test query」を検索")
     ).resolves.toBeInTheDocument();
+
     submit();
 
     expect(navigation.push).toHaveBeenCalledWith(
@@ -262,14 +273,17 @@ describe(SearchModalContent, () => {
 
     fireEvent.change(getInput(), { target: { value: "a" } });
     fireEvent.keyDown(getInput(), { key: "Backspace" });
+
     expect(within(getChipList()).getAllByRole("listitem")).toHaveLength(2);
 
     fireEvent.change(getInput(), { target: { value: "" } });
     fireEvent.keyDown(getInput(), { key: "Backspace" });
+
     expect(within(getChipList()).getByText("朝霧ミオ")).toBeInTheDocument();
     expect(within(getChipList()).queryByText("凪沢ユラ")).toBeNull();
 
     fireEvent.keyDown(getInput(), { key: "Backspace" });
+
     expect(
       screen.queryByRole("list", { name: "選んでいるタレント" })
     ).toBeNull();
@@ -383,25 +397,30 @@ describe(SearchModalContent, () => {
 
     getInput().focus();
     fireEvent.keyDown(getInput(), { key: "ArrowDown" });
+
     expect(options[0]).toHaveFocus();
 
     for (let index = 1; index < options.length; index += 1) {
       fireEvent.keyDown(document.activeElement as Element, {
         key: "ArrowDown",
       });
+
       expect(options[index]).toHaveFocus();
     }
 
     // 最後の候補では止まる
     fireEvent.keyDown(document.activeElement as Element, { key: "ArrowDown" });
+
     expect(options.at(-1)).toHaveFocus();
 
     for (let index = options.length - 2; index >= 0; index -= 1) {
       fireEvent.keyDown(document.activeElement as Element, { key: "ArrowUp" });
+
       expect(options[index]).toHaveFocus();
     }
 
     fireEvent.keyDown(document.activeElement as Element, { key: "ArrowUp" });
+
     expect(getInput()).toHaveFocus();
   });
 });

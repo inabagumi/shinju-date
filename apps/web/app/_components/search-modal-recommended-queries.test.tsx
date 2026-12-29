@@ -38,6 +38,7 @@ describe(SearchModalRecommendedQueries, () => {
     expect(screen.queryByText("読み込み中...")).not.toBeInTheDocument();
 
     const link = screen.getByRole("link", { name: "歌枠" });
+
     expect(link).toHaveAttribute(
       "href",
       `/videos/${encodeURIComponent("歌枠")}`
@@ -45,6 +46,7 @@ describe(SearchModalRecommendedQueries, () => {
     expect(screen.getByRole("link", { name: "ゲーム" })).toBeInTheDocument();
 
     fireEvent.click(link);
+
     expect(onClickLink).toHaveBeenCalledOnce();
   });
 

@@ -78,6 +78,7 @@ describe("YouTube Handlers", () => {
   beforeAll(() => {
     server.listen();
   });
+
   afterEach(() => {
     server.resetHandlers();
   });

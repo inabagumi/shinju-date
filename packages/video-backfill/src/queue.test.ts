@@ -137,6 +137,7 @@ describeOnEachRedis((createClient) => {
       await expect(
         redis.lrange(REDIS_KEYS.VIDEO_BACKFILL_QUEUE, 0, -1)
       ).resolves.toStrictEqual([jobId]);
+
       await expectTtl(
         redis,
         `${REDIS_KEYS.VIDEO_BACKFILL_JOB_PREFIX}${jobId}`,
@@ -294,7 +295,9 @@ describeOnEachRedis((createClient) => {
         }),
         token: expect.any(String),
       });
+
       await expectTtl(redis, lockKey, queue.leaseSeconds);
+
       await expect(queue.claim(later(1))).resolves.toMatchObject({
         job: { id: "youtube:channel-row-2" },
       });
@@ -888,6 +891,7 @@ describeOnEachRedis((createClient) => {
       await expect(redis.get("copy:failed")).resolves.toStrictEqual(
         failed.status === "saved" && failed.job
       );
+
       await expectTtl(redis, "copy:done", BACKFILL_JOB_TTL_SECONDS);
       await expectTtl(redis, "copy:failed", BACKFILL_JOB_TTL_SECONDS);
     });
@@ -910,7 +914,9 @@ describeOnEachRedis((createClient) => {
       expect(calls.reduce((sum, spy) => sum + spy.mock.calls.length, 0)).toBe(
         1
       );
+
       vi.restoreAllMocks();
+
       await expect(redis.mget("copy-1", "copy-2")).resolves.toStrictEqual([
         done.status === "saved" && done.job,
         done.status === "saved" && done.job,
@@ -945,6 +951,7 @@ describeOnEachRedis((createClient) => {
       const enqueued = await stored();
 
       const claim = await claimJob(queue, later(1));
+
       expect({
         claimed: claim.job.version,
         enqueued,
@@ -952,18 +959,21 @@ describeOnEachRedis((createClient) => {
       }).toStrictEqual({ claimed: 2, enqueued: 1, stored: 2 });
 
       const recorded = await queue.recordPage(claim, page(1, "page-2"));
+
       expect({ recorded, stored: await stored() }).toMatchObject({
         recorded: { job: { version: 3 } },
         stored: 3,
       });
 
       await queue.requeue(nextClaim(claim, recorded));
+
       await expect(stored()).resolves.toBe(4);
 
       const done = await queue.recordPage(
         await claimJob(queue, later(2)),
         lastPage()
       );
+
       expect({ done, stored: await stored() }).toMatchObject({
         done: { job: { version: 6 } },
         stored: 6,

@@ -165,6 +165,7 @@ describe(linkAccount, () => {
         youtube_handle: "@example",
       }
     );
+
     harness.expectAuditLog("YOUTUBE_CHANNEL_CREATE", talentId, {
       account: {
         id: "channel-row-1",
@@ -190,6 +191,7 @@ describe(linkAccount, () => {
     });
 
     await expect(promise).rejects.toMatchObject({ code: "XX000" });
+
     harness.expectNoAuditLog();
     harness.expectNotRevalidated();
   });

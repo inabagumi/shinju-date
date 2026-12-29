@@ -67,6 +67,7 @@ test.describe("Mobile Navigation", () => {
 
     // Focus moves into the menu with Tab
     await page.keyboard.press("Tab");
+
     await expect(
       menu.getByRole("link", { name: "SHINJU DATEとは" })
     ).toBeFocused();
@@ -87,6 +88,7 @@ test.describe("Mobile Navigation", () => {
     const { menu, menuButton } = await getMobileMenu(page);
 
     await menuButton.click();
+
     await expect(menu).toBeVisible();
 
     // Click on an empty area of the page outside of the header
@@ -127,6 +129,7 @@ test.describe("Desktop Navigation", () => {
     const videosLink = getInlineNavigation(page).getByRole("link", {
       name: "動画一覧",
     });
+
     await expect(videosLink).toBeVisible();
 
     await videosLink.click();

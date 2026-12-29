@@ -47,6 +47,7 @@ describe(AsyncPanelBody, () => {
     fireEvent.click(button);
 
     expect(onRetry).toHaveBeenCalledOnce();
+
     await waitFor(() => expect(button).toBeDisabled());
 
     reload.resolve(undefined);

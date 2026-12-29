@@ -32,6 +32,7 @@ const send = async (command: unknown[]) => {
 
 describe("Upstash Redis Handlers", () => {
   beforeAll(() => server.listen());
+
   afterEach(() => server.resetHandlers());
 
   afterAll(() => server.close());

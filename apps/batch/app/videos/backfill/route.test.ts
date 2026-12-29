@@ -105,7 +105,9 @@ describe("POST /videos/backfill", () => {
     const { getScraper } = getQueueOptions();
 
     expect(getScraper("youtube")).toBe(getScraper("youtube"));
+
     getScraper("twitch");
+
     expect(createScraper.mock.calls).toStrictEqual([["youtube"], ["twitch"]]);
   });
 

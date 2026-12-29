@@ -29,22 +29,27 @@ test.describe("Videos", () => {
       ).toBeVisible();
 
       const table = page.getByRole("table");
+
       await expect(
         table.getByRole("columnheader", { name: "タレント" })
       ).toBeVisible();
 
       // Rows rendered from MSW mock data
       const rows = videoRows(page);
+
       await expect(rows.first()).toBeVisible();
       await expect(table.getByText("動画がありません。")).toHaveCount(0);
 
       // The title links to the detail page and the talent relation is resolved
       const firstRow = rows.first();
+
       await expect(firstRow.getByRole("link").first()).toHaveAttribute(
         "href",
         /^\/videos\/[0-9a-f-]{36}$/u
       );
+
       const talentCell = firstRow.getByRole("cell").nth(3);
+
       await expect(talentCell).not.toBeEmpty();
       await expect(talentCell).not.toHaveText("タレント不明");
 
@@ -81,6 +86,7 @@ test.describe("Videos", () => {
     ).toBeVisible();
 
     const rows = videoRows(page);
+
     await expect(rows).toHaveCount(6);
     await expect(rows.getByRole("cell", { name: /^Twitch /u })).toHaveCount(6);
     await expect(rows.getByRole("cell", { name: /^YouTube /u })).toHaveCount(0);
@@ -108,7 +114,9 @@ test.describe("Videos", () => {
     }
 
     const toolbar = page.getByRole("toolbar", { name: "選択した動画の操作" });
+
     await expect(toolbar).toContainText("2 件選択中");
+
     await toolbar
       .getByRole("button", { name: "表示/非表示を切り替え" })
       .click();
@@ -126,6 +134,7 @@ test.describe("Videos", () => {
     await expect(toolbar).toContainText(
       "動画を選択すると、まとめて操作できます。"
     );
+
     for (const [index, title] of titles.entries()) {
       // oxlint-disable-next-line eslint/no-await-in-loop -- e2e checks run one at a time, so a failure names the first unchanged row
       await expect(statusCell(title)).not.toHaveText(

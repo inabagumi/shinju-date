@@ -44,6 +44,7 @@ describe("VideosPage", () => {
     // `getVideos` is a `'use cache: private'` function, so the calls with the
     // same arguments share one entry and query the database once per request.
     const args = [2, 20, { search: "test" }, "updated_at", "desc"];
+
     expect(mocks.getVideos.mock.calls).toStrictEqual([args, args]);
   });
 
@@ -51,6 +52,7 @@ describe("VideosPage", () => {
     await expect(renderPage({ page: "abc" })).resolves.toHaveLength(3);
 
     const args = [1, 20, {}, "updated_at", "desc"];
+
     expect(mocks.getVideos.mock.calls).toStrictEqual([args, args]);
   });
 });

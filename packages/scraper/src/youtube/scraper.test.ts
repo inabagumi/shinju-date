@@ -558,6 +558,7 @@ describe(YouTubeScraper, () => {
       ).resolves.toStrictEqual({
         status: "unavailable",
       });
+
       const single = supabase.requests.filter(({ method }) => method !== "GET");
 
       supabase.requests.length = 0;

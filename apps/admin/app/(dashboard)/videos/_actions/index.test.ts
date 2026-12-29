@@ -83,6 +83,7 @@ describe("restoreAction()", () => {
     ]);
     expect(supabase.calls("update", "videos")).toHaveLength(0);
     expect(supabase.calls("update", "thumbnails")).toHaveLength(0);
+
     // Both videos are recorded with one call
     harness.expectAuditLogs([
       {
@@ -130,6 +131,7 @@ describe("restoreAction()", () => {
       data: { skippedCount: 1, updatedCount: 1 },
       success: true,
     });
+
     harness.expectAuditLogs([
       {
         action: "VIDEO_RESTORE",
@@ -165,6 +167,7 @@ describe("restoreAction()", () => {
       "Server Action が失敗しました",
       expect.any(Object)
     );
+
     harness.expectNoAuditLog();
   });
 
@@ -221,6 +224,7 @@ describe("softDeleteAction()", () => {
     ]);
     expect(supabase.calls("update", "videos")).toHaveLength(0);
     expect(supabase.calls("update", "thumbnails")).toHaveLength(0);
+
     harness.expectAuditLogs([
       {
         action: "VIDEO_DELETE",
@@ -270,6 +274,7 @@ describe("softDeleteAction()", () => {
       data: { skippedCount: 1, updatedCount: 1 },
       success: true,
     });
+
     harness.expectAuditLogs([
       {
         action: "VIDEO_DELETE",
@@ -297,6 +302,7 @@ describe("softDeleteAction()", () => {
       data: { skippedCount: 1, updatedCount: 0 },
       success: true,
     });
+
     harness.expectNoAuditLog();
     harness.expectNotRevalidated();
   });
@@ -319,6 +325,7 @@ describe("softDeleteAction()", () => {
       error: ACTION_FAILED_ERROR,
       success: false,
     });
+
     harness.expectNoAuditLog();
   });
 });
@@ -401,6 +408,7 @@ describe("toggleVisibilityAction()", () => {
         visible: "eq.true",
       },
     ]);
+
     harness.expectAuditLogs(
       videos.map((video) => ({
         action: "VIDEO_VISIBILITY_TOGGLE",
@@ -428,6 +436,7 @@ describe("toggleVisibilityAction()", () => {
       error: "2 件を更新し、1 件は失敗しました。",
       success: false,
     });
+
     harness.expectAuditLogs([
       {
         action: "VIDEO_VISIBILITY_TOGGLE",
@@ -448,6 +457,7 @@ describe("toggleVisibilityAction()", () => {
       ],
       tags: [["videos"]],
     });
+
     expect(harness.revalidatePath).not.toHaveBeenCalledWith(
       "/videos/30000000-0000-0000-0000-000000000001"
     );
@@ -473,6 +483,7 @@ describe("toggleVisibilityAction()", () => {
       error: "動画の表示状態を更新できませんでした。",
       success: false,
     });
+
     harness.expectNoAuditLog();
     harness.expectNotRevalidated();
   });
@@ -491,6 +502,7 @@ describe("toggleVisibilityAction()", () => {
       error: "2 件を更新し、1 件は失敗しました。",
       success: false,
     });
+
     harness.expectAuditLogs([
       {
         action: "VIDEO_VISIBILITY_TOGGLE",
@@ -538,6 +550,7 @@ describe.each([
       success: false,
     });
     expect(supabase.requests).toHaveLength(0);
+
     harness.expectNoAuditLog();
     harness.expectNotRevalidated();
   });

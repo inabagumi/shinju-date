@@ -102,6 +102,7 @@ describe(FeatureRequestList, () => {
     fireEvent.change(screen.getByLabelText("ステータス"), {
       target: { value: "rejected" },
     });
+
     expect(mocks.replace).toHaveBeenLastCalledWith(
       "/feedback?read=unread&status=rejected"
     );
@@ -109,6 +110,7 @@ describe(FeatureRequestList, () => {
     fireEvent.change(screen.getByLabelText("既読状態"), {
       target: { value: "all" },
     });
+
     expect(mocks.replace).toHaveBeenLastCalledWith("/feedback");
   });
 });

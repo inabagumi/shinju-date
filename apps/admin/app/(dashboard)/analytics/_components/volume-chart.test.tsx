@@ -151,6 +151,7 @@ describe("VolumeChart", () => {
     );
 
     const tooltip = document.querySelector(".recharts-tooltip-wrapper");
+
     expect(tooltip).toHaveTextContent("2026/11/09");
     expect(tooltip).toHaveTextContent("クリック数");
     expect(tooltip).toHaveTextContent("1,200 回");
@@ -186,8 +187,11 @@ describe("VolumeChart", () => {
     const area = document.querySelector(".recharts-area-area");
     const gradientId = area?.getAttribute("fill")?.match(/^url\(#(?<id>.+)\)$/u)
       ?.groups?.["id"];
+
     expect(gradientId).toBeDefined();
+
     const gradient = document.querySelector(`[id="${gradientId ?? ""}"]`);
+
     expect(gradient?.tagName.toLowerCase()).toBe("lineargradient");
     expect(gradient).toHaveClass("text-accent");
   });
@@ -218,6 +222,7 @@ describe("VolumeChart", () => {
     );
 
     const tooltip = document.querySelector(".recharts-tooltip-wrapper");
+
     expect(tooltip).toHaveTextContent("検索数");
     expect(tooltip).toHaveTextContent("4,500 回");
   });

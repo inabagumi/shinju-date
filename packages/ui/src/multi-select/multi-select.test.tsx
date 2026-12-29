@@ -215,6 +215,7 @@ describe(MultiSelect, () => {
     );
 
     const button = screen.getByRole("button", { name: "表示状態" });
+
     expect(button).toHaveTextContent("2件選択中");
   });
 
@@ -277,6 +278,7 @@ describe(MultiSelect, () => {
     );
 
     const button = screen.getByRole("button");
+
     expect(button).toHaveClass("custom-class");
   });
 });

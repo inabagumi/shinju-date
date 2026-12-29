@@ -16,6 +16,7 @@ test.describe("Terms", () => {
       const row = page
         .getByRole("row")
         .filter({ has: page.getByRole("cell", { exact: true, name: term }) });
+
       // oxlint-disable-next-line eslint/no-await-in-loop -- e2e checks run one at a time, so a failure names the first wrong row
       await expect(row.getByRole("cell").nth(1)).toHaveText(reading);
       // oxlint-disable-next-line eslint/no-await-in-loop -- e2e checks run one at a time, so a failure names the first wrong row
@@ -38,6 +39,7 @@ test.describe("Terms", () => {
 
     // The focus moves to the term input, which does not wait for dnd-kit
     await expect(termInput).toBeFocused();
+
     await termInput.fill("歌枠（編集中）");
 
     // The sortable list replaces the placeholder once dnd-kit is loaded
@@ -57,6 +59,7 @@ test.describe("Terms", () => {
     // Add and remove an input
     await dialog.getByRole("button", { name: "類義語を追加" }).click();
     await synonymInputs.nth(2).fill("歌ってみた");
+
     expect(await synonymValues()).toEqual([
       "歌配信",
       "カラオケ配信",
@@ -65,6 +68,7 @@ test.describe("Terms", () => {
 
     // The readings have only one input, so every remove button is a synonym's
     await dialog.getByRole("button", { name: "削除" }).first().click();
+
     expect(await synonymValues()).toEqual(["カラオケ配信", "歌ってみた"]);
 
     // The first handle belongs to the only reading
@@ -85,7 +89,9 @@ test.describe("Terms", () => {
         await expect(
           page.getByText(/^Draggable item .+ was moved over droppable area /u)
         ).toBeAttached({ timeout: 1000 });
+
         await page.keyboard.press("ArrowDown");
+
         // Drop only after dnd-kit has moved the row over the next one
         await expect(
           page.getByText(
@@ -120,6 +126,7 @@ test.describe("Terms", () => {
       { steps: 10 }
     );
     await page.mouse.up();
+
     await expect.poll(synonymValues).toEqual(["カラオケ配信", "歌ってみた"]);
   });
 
@@ -133,6 +140,7 @@ test.describe("Terms", () => {
     ).toBeVisible();
 
     await page.getByRole("searchbox", { name: "用語を検索" }).fill("ASMR");
+
     await expect(page).toHaveURL(/\/terms\?search=ASMR$/u);
 
     await expect(

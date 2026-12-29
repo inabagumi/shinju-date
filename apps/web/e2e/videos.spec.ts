@@ -71,6 +71,7 @@ test.describe("Videos page", () => {
     page,
   }) => {
     await page.goto("/videos");
+
     await expect(getVideoCards(page).first()).toBeVisible();
 
     await page.getByRole("button", { name: "動画を検索" }).click();

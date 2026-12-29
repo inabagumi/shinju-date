@@ -43,6 +43,7 @@ describe("client instrumentation", () => {
       initClient(options);
 
       await vi.waitFor(() => expect(sentry.init).toHaveBeenCalledOnce());
+
       expect(sentry.init).toHaveBeenCalledWith({
         dsn: "https://key@example.com/1",
         enabled: true,
