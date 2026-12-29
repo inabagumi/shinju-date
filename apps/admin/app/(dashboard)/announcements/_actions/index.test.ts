@@ -100,6 +100,7 @@ describe("announcement actions", () => {
           },
         },
       ]);
+
       harness.expectAuditLog("ANNOUNCEMENT_CREATE", ID, {
         entityName: MESSAGE,
       });
@@ -126,6 +127,7 @@ describe("announcement actions", () => {
         errors: { level: ["レベルを選択してください。"] },
       });
       expect(supabase.requests).toStrictEqual([]);
+
       harness.expectNoAuditLog();
       harness.expectNotRevalidated();
     });
@@ -163,6 +165,7 @@ describe("announcement actions", () => {
 
         expect(result).toStrictEqual({ errors: { generic: [message] } });
         expect(supabase.requests).toStrictEqual([]);
+
         harness.expectNotRevalidated();
       }
     );
@@ -177,6 +180,7 @@ describe("announcement actions", () => {
       const result = await createAnnouncementAction({}, announcementForm({}));
 
       expect(result).toStrictEqual({ error: ACTION_FAILED_ERROR });
+
       harness.expectNoAuditLog();
       harness.expectNotRevalidated();
     });
@@ -208,6 +212,7 @@ describe("announcement actions", () => {
       expect(
         supabase.calls("update", "announcements")[0]?.body
       ).not.toHaveProperty("updated_at");
+
       harness.expectAuditLog("ANNOUNCEMENT_UPDATE", ID, {
         entityName: MESSAGE,
       });
@@ -261,6 +266,7 @@ describe("announcement actions", () => {
       );
 
       expect(result).toStrictEqual({ error: ACTION_FAILED_ERROR });
+
       harness.expectNoAuditLog();
       harness.expectNotRevalidated();
     });

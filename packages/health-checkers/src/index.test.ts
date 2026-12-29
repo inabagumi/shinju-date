@@ -181,6 +181,7 @@ describe(createReadinessResponse, () => {
     expect(response.status).toBe(200);
 
     const json = await response.json();
+
     expect(json).toStrictEqual({ status: "ok" });
   });
 
@@ -199,6 +200,7 @@ describe(createReadinessResponse, () => {
     expect(response.status).toBe(503);
 
     const json = await response.json();
+
     expect(json).toStrictEqual({
       checks: results,
       message: "Service not ready",
@@ -217,6 +219,7 @@ describe(createReadinessResponse, () => {
     expect(response.status).toBe(503);
 
     const json = await response.json();
+
     expect(json).toStrictEqual({
       details: "Custom error details",
       message: "Custom error message",
@@ -230,6 +233,7 @@ describe(createReadinessResponse, () => {
     expect(response.status).toBe(503);
 
     const json = await response.json();
+
     expect(json).toStrictEqual({
       message: "Health check failed",
       status: "error",

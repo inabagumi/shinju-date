@@ -95,6 +95,7 @@ describe(getDisplayRecommendationQueries, () => {
 
     // random() close to 1 leaves the pool (3rd to 20th) in order
     vi.spyOn(Math, "random").mockReturnValue(0.999999);
+
     await expect(getDisplayRecommendationQueries()).resolves.toStrictEqual([
       "query1",
       "query2",
@@ -105,6 +106,7 @@ describe(getDisplayRecommendationQueries, () => {
     // The first swap exchanges the last item of the pool (20th) with the
     // first (3rd), and the rest leave the pool as is
     vi.spyOn(Math, "random").mockReturnValueOnce(0).mockReturnValue(0.999999);
+
     await expect(getDisplayRecommendationQueries()).resolves.toStrictEqual([
       "query1",
       "query2",
@@ -131,6 +133,7 @@ describe(getDisplayRecommendationQueries, () => {
 
     // With 20 calls and 18 possible queries (3-20), the picks should vary
     const randomParts = new Set(results.map((r) => r.slice(2).join(",")));
+
     expect(randomParts.size).toBeGreaterThan(1);
   });
 
@@ -144,6 +147,7 @@ describe(getDisplayRecommendationQueries, () => {
     expect(result).toHaveLength(TOTAL_DISPLAY_COUNT);
     expect(result[0]).toBe("query1");
     expect(result[1]).toBe("query2");
+
     for (const query of result.slice(2)) {
       expect(["query3", "query4", "query5"]).toContain(query);
     }

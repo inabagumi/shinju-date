@@ -97,6 +97,7 @@ describe("Supabase Handlers", () => {
   beforeAll(() => {
     server.listen();
   });
+
   afterEach(() => {
     server.resetHandlers();
     delete process.env["MSW_SUPABASE_AUTHENTICATED"];
@@ -110,6 +111,7 @@ describe("Supabase Handlers", () => {
     describe("/auth/v1/user", () => {
       it("should return 401 if not authenticated", async () => {
         const response = await fetch("https://fake.supabase.test/auth/v1/user");
+
         expect(response.status).toBe(401);
       });
 
@@ -123,6 +125,7 @@ describe("Supabase Handlers", () => {
           }
         );
         const json = (await response.json()) as { email: string; id: string };
+
         expect(response.status).toBe(200);
         expect(json.id).toBe("mock-user-id");
         expect(json.email).toBe("admin@example.com");
@@ -132,6 +135,7 @@ describe("Supabase Handlers", () => {
         process.env["MSW_SUPABASE_AUTHENTICATED"] = "true";
         const response = await fetch("https://fake.supabase.test/auth/v1/user");
         const json = (await response.json()) as { id: string };
+
         expect(response.status).toBe(200);
         expect(json.id).toBe("mock-user-id");
       });
@@ -151,6 +155,7 @@ describe("Supabase Handlers", () => {
           }
         );
         const json = (await response.json()) as { access_token: string };
+
         expect(response.status).toBe(200);
         expect(json.access_token).toBe("mock_access_token");
         expect(response.headers.get("set-cookie")).toContain(
@@ -173,6 +178,7 @@ describe("Supabase Handlers", () => {
             method: "POST",
           }
         );
+
         expect(response.status).toBe(400);
       });
     });
@@ -185,8 +191,11 @@ describe("Supabase Handlers", () => {
             method: "POST",
           }
         );
+
         expect(response.status).toBe(204);
+
         const cookies = response.headers.get("set-cookie");
+
         expect(cookies).toContain("sb-access-token=;");
         expect(cookies).toContain("sb-refresh-token=;");
       });
@@ -250,6 +259,7 @@ describe("Supabase Handlers", () => {
         twitch: data.some((video) => video.twitch_video),
         youtube: data.some((video) => video.youtube_video),
       }).toStrictEqual({ twitch: true, youtube: true });
+
       for (const video of data) {
         expect({
           keys: Object.keys(video).toSorted(),
@@ -321,6 +331,7 @@ describe("Supabase Handlers", () => {
         "https://fake.supabase.test/rest/v1/videos?select=id"
       );
       const all = (await allResponse.json()) as { id: string }[];
+
       expect(all.length).toBeGreaterThan(2);
 
       const response = await fetch(
@@ -339,6 +350,7 @@ describe("Supabase Handlers", () => {
       )
         .slice(0, 2)
         .map((video) => video.id);
+
       expect(ids).toHaveLength(2);
 
       const response = await fetch(
@@ -479,6 +491,7 @@ describe("Supabase Handlers", () => {
         for (const { id } of untouched) {
           expect(visibleById.get(id)).toBeTruthy();
         }
+
         expect(visibleById.get(hiddenVideo?.id ?? "")).toBeFalsy();
       } finally {
         await setVisible(
@@ -825,6 +838,7 @@ describe("Supabase Handlers", () => {
       await expect(
         listIds("videos", "&deleted_at=eq.null")
       ).resolves.toStrictEqual([]);
+
       const notDeleted = await listIds("videos", "&deleted_at=is.null");
 
       expect(notDeleted.length).toBeGreaterThan(0);
@@ -1077,6 +1091,7 @@ describe("Supabase Handlers", () => {
       await expect(
         listIds("terms", `&popularity=in.(${encodeURIComponent('"0"')})`)
       ).resolves.toStrictEqual(await listIds("terms", "&popularity=in.(0)"));
+
       const unpopular = await listIds("terms", "&popularity=in.(0)");
 
       expect(unpopular.length).toBeGreaterThan(0);
@@ -1517,6 +1532,7 @@ describe("Supabase Handlers", () => {
       const twitchVideos = data.filter((video) => video.platform === "twitch");
 
       expect(twitchVideos.length).toBeGreaterThan(0);
+
       for (const video of twitchVideos) {
         expect({
           twitch_video: video.twitch_video,
@@ -2625,7 +2641,9 @@ describe("Supabase Handlers", () => {
 
         expect(response.ok).toBeTruthy();
         expect(response.headers.get("content-type")).toBe("image/svg+xml");
+
         const text = await response.text();
+
         expect(text).toContain("<svg");
       });
 
@@ -2636,7 +2654,9 @@ describe("Supabase Handlers", () => {
 
         expect(response.ok).toBeTruthy();
         expect(response.headers.get("content-type")).toBe("image/svg+xml");
+
         const text = await response.text();
+
         expect(text).toContain("<svg");
       });
 
@@ -2648,7 +2668,9 @@ describe("Supabase Handlers", () => {
 
         expect(response.ok).toBeTruthy();
         expect(response.headers.get("content-type")).toBe("image/svg+xml");
+
         const text = await response.text();
+
         expect(text).toContain("<svg");
       });
     });

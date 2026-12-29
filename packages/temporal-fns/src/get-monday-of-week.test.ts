@@ -14,6 +14,7 @@ describe(getMondayOfWeek, () => {
     });
 
     const result = getMondayOfWeek(dateTime);
+
     expect(result).toBe("20251013");
   });
 
@@ -28,6 +29,7 @@ describe(getMondayOfWeek, () => {
     });
 
     const result = getMondayOfWeek(dateTime);
+
     expect(result).toBe("20251013");
   });
 
@@ -42,6 +44,7 @@ describe(getMondayOfWeek, () => {
     });
 
     const result = getMondayOfWeek(dateTime);
+
     expect(result).toBe("20251013");
   });
 
@@ -56,6 +59,7 @@ describe(getMondayOfWeek, () => {
     });
 
     const result = getMondayOfWeek(dateTime);
+
     expect(result).toBe("20251013");
   });
 
@@ -70,6 +74,7 @@ describe(getMondayOfWeek, () => {
     });
 
     const result = getMondayOfWeek(dateTime);
+
     expect(result).toBe("20241230");
   });
 
@@ -84,6 +89,7 @@ describe(getMondayOfWeek, () => {
     });
 
     const result = getMondayOfWeek(dateTime);
+
     expect(result).toBe("20251013");
   });
 
@@ -98,6 +104,7 @@ describe(getMondayOfWeek, () => {
     });
 
     const result = getMondayOfWeek(dateTime);
+
     expect(result).toBe("20250526");
   });
 });

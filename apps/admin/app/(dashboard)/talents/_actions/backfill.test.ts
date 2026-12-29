@@ -219,6 +219,7 @@ describe("talent backfill actions", () => {
       });
       expect(supabase.requests).toStrictEqual([]);
       expect(mocks.enqueue).not.toHaveBeenCalled();
+
       harness.expectNoAuditLog();
     });
   });

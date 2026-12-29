@@ -63,11 +63,13 @@ describe(VideoActionsProvider, () => {
     renderActions();
 
     fireEvent.click(screen.getByRole("button", { name: "非表示にする" }));
+
     expect(screen.getAllByRole("dialog")).toHaveLength(1);
     expect(screen.getByText("表示状態を切り替え")).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "キャンセル" }));
     fireEvent.click(screen.getByRole("button", { name: "動画を削除" }));
+
     expect(screen.getAllByRole("dialog")).toHaveLength(1);
     expect(
       screen.getByText("以下の動画を削除します。この操作は取り消せません。")
@@ -119,6 +121,7 @@ describe(VideoActionsProvider, () => {
     await expect(
       screen.findByText("復元できませんでした。")
     ).resolves.toBeInTheDocument();
+
     await waitFor(() =>
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
     );

@@ -64,6 +64,7 @@ describe("createTermAction()", () => {
         },
       },
     ]);
+
     harness.expectAuditLog("TERM_CREATE", ID, { entityName: "配信" });
     harness.expectRevalidated({
       paths: ["/terms"],
@@ -99,6 +100,7 @@ describe("createTermAction()", () => {
       errors: { term: ["用語を入力してください。"] },
     });
     expect(supabase.requests).toStrictEqual([]);
+
     harness.expectNotRevalidated();
   });
 
@@ -108,6 +110,7 @@ describe("createTermAction()", () => {
     const result = await createTermAction({}, termForm({ term: "Term" }, {}));
 
     expect(result).toStrictEqual({ error: ACTION_FAILED_ERROR });
+
     harness.expectNoAuditLog();
     harness.expectNotRevalidated();
   });
@@ -140,6 +143,7 @@ describe("updateTermAction()", () => {
     expect(supabase.calls("update", "terms")[0]?.body).not.toHaveProperty(
       "updated_at"
     );
+
     harness.expectAuditLog("TERM_UPDATE", ID, { entityName: "配信" });
     harness.expectRevalidated({
       paths: ["/terms"],
@@ -171,6 +175,7 @@ describe("updateTermAction()", () => {
     );
 
     expect(result).toStrictEqual({ error: ACTION_FAILED_ERROR });
+
     harness.expectNoAuditLog();
     harness.expectNotRevalidated();
   });
@@ -186,6 +191,7 @@ describe("deleteTermAction()", () => {
     expect(supabase.calls("delete", "terms")).toMatchObject([
       { query: { id: `eq.${ID}` } },
     ]);
+
     harness.expectAuditLog("TERM_DELETE", ID, { entityName: "配信" });
     harness.expectRevalidated({
       paths: ["/terms"],
@@ -212,6 +218,7 @@ describe("deleteTermAction()", () => {
       error: ACTION_FAILED_ERROR,
       success: false,
     });
+
     harness.expectNoAuditLog();
     harness.expectNotRevalidated();
   });

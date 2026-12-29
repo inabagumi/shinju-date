@@ -54,10 +54,12 @@ test.describe("Feedback", () => {
 
     await status.selectOption(nextStatus);
     await page.getByRole("button", { name: "ステータスを更新" }).click();
+
     await expect(page.getByText("更新しました。")).toBeVisible();
 
     // The list shows the new status
     await page.getByRole("link", { name: "機能要望一覧に戻る" }).click();
+
     await expect(
       page
         .getByRole("row")
@@ -73,6 +75,7 @@ test.describe("Feedback", () => {
     await page.goto("/feedback");
 
     await page.getByLabel("既読状態").selectOption("read");
+
     await expect(page).toHaveURL(/\/feedback\?read=read$/u);
 
     // Every remaining row is read
@@ -81,6 +84,7 @@ test.describe("Feedback", () => {
     );
 
     await page.getByLabel("既読状態").selectOption("all");
+
     await expect(page).toHaveURL(/\/feedback$/u);
   });
 });

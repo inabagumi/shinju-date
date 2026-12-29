@@ -7,6 +7,7 @@ const openFirstTalent = async (page: Page) => {
 
   // The first row is the header
   await page.getByRole("row").nth(1).getByRole("link").first().click();
+
   await expect(page).toHaveURL(/\/talents\/[0-9a-f-]{36}$/u);
 };
 
@@ -33,11 +34,13 @@ test.describe("Talents", () => {
     const dialog = page.getByRole("dialog", { name: "新しいタレントを追加" });
     await dialog.getByLabel("タレント名").fill(name);
     await dialog.getByRole("button", { exact: true, name: "追加" }).click();
+
     await expect(dialog).toBeHidden();
 
     const row = page.getByRole("row").filter({
       has: page.getByRole("link", { exact: true, name }),
     });
+
     await expect(row).toBeVisible();
     await expect(row).toContainText("アクティブ");
 
@@ -47,9 +50,11 @@ test.describe("Talents", () => {
     const retireDialog = page.getByRole("dialog", {
       name: "タレントを引退にする",
     });
+
     await expect(retireDialog).toContainText(
       `タレント「${name}」を引退にしますか？`
     );
+
     await retireDialog.getByRole("button", { name: "引退にする" }).click();
 
     await expect(
@@ -70,10 +75,12 @@ test.describe("Talents", () => {
     await page.getByRole("menuitem", { name: "削除" }).click();
 
     const dialog = page.getByRole("dialog", { name: "タレントを削除" });
+
     await expect(dialog).toBeVisible();
     await expect(dialog).toContainText(/タレント「.+」を削除しますか？/u);
 
     await dialog.getByRole("button", { name: "キャンセル" }).click();
+
     await expect(dialog).toBeHidden();
   });
 
@@ -85,10 +92,12 @@ test.describe("Talents", () => {
     await page.getByRole("button", { exact: true, name: "削除" }).click();
 
     const dialog = page.getByRole("dialog", { name: "タレントを削除" });
+
     await expect(dialog).toBeVisible();
     await expect(dialog).toContainText(/タレント「.+」を削除しますか？/u);
 
     await dialog.getByRole("button", { name: "キャンセル" }).click();
+
     await expect(dialog).toBeHidden();
   });
 
@@ -100,18 +109,23 @@ test.describe("Talents", () => {
     await page
       .getByRole("combobox", { name: "状態で絞り込み" })
       .selectOption("all");
+
     await expect(page).toHaveURL(/\/talents\?status=all$/u);
 
     const sortHeader = page.getByRole("columnheader", {
       name: /最終更新日時/u,
     });
+
     await expect(sortHeader).toHaveAttribute("aria-sort", "descending");
+
     await sortHeader.getByRole("link").click();
+
     await expect(page).toHaveURL(/\/talents\?status=all&sort=asc$/u);
     await expect(sortHeader).toHaveAttribute("aria-sort", "ascending");
 
     // The filters stay after a reload
     await page.reload();
+
     await expect(
       page.getByRole("combobox", { name: "状態で絞り込み" })
     ).toHaveValue("all");
@@ -121,6 +135,7 @@ test.describe("Talents", () => {
     await page
       .getByRole("searchbox", { name: "タレント名またはIDで検索" })
       .fill(`none-${crypto.randomUUID()}`);
+
     await expect(page.getByText("検索結果がありません。")).toBeVisible();
   });
 });

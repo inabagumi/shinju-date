@@ -253,6 +253,7 @@ const expectTalentTouched = (): void => {
 /** Asserts that nothing that follows a change was done. */
 const expectNothingCompleted = (): void => {
   expect(talentTouches()).toHaveLength(0);
+
   harness.expectNoAuditLog();
   harness.expectNotRevalidated();
 };
@@ -316,6 +317,7 @@ describe.each(platformCases)("$platform accounts", (platformCase) => {
           ?.query["select"]?.split(",")
           .toSorted()
       ).toStrictEqual(accountSelect.toSorted());
+
       expectTalentTouched();
       harness.expectAuditLog(
         platformCase.linkAuditAction,
@@ -386,6 +388,7 @@ describe.each(platformCases)("$platform accounts", (platformCase) => {
         "タレントの更新日時の更新に失敗しました",
         expect.objectContaining({ talentId })
       );
+
       harness.expectAuditLog(
         platformCase.linkAuditAction,
         talentId,
@@ -483,6 +486,7 @@ describe.each(platformCases)("$platform accounts", (platformCase) => {
         expect(result).toStrictEqual({ errors: { [field]: [message] } });
         expect(insertedRows()).toHaveLength(0);
         expect(platformCase.syncIcon).not.toHaveBeenCalled();
+
         expectNothingCompleted();
       }
     );
@@ -503,6 +507,7 @@ describe.each(platformCases)("$platform accounts", (platformCase) => {
         errors: { [field]: [messages.alreadyLinked] },
       });
       expect(platformCase.syncIcon).not.toHaveBeenCalled();
+
       expectNothingCompleted();
     });
 
@@ -519,6 +524,7 @@ describe.each(platformCases)("$platform accounts", (platformCase) => {
         expect.any(Object)
       );
       expect(platformCase.syncIcon).not.toHaveBeenCalled();
+
       expectNothingCompleted();
     });
   });
@@ -540,6 +546,7 @@ describe.each(platformCases)("$platform accounts", (platformCase) => {
 
       expect(removal?.query["id"]).toBe(`eq.${accountId}`);
       expect(removal?.query["talent_id"]).toBe(`eq.${talentId}`);
+
       expectTalentTouched();
       harness.expectAuditLog(
         platformCase.unlinkAuditAction,
@@ -581,6 +588,7 @@ describe.each(platformCases)("$platform accounts", (platformCase) => {
         { accountId, platform: platformCase.platform, talentId }
       );
       expect(supabase.calls("delete", table)).toHaveLength(0);
+
       expectNothingCompleted();
     });
 
@@ -606,6 +614,7 @@ describe.each(platformCases)("$platform accounts", (platformCase) => {
           success: false,
         });
         expect(supabase.requests).toHaveLength(0);
+
         expectNothingCompleted();
       }
     );
@@ -624,6 +633,7 @@ describe.each(platformCases)("$platform accounts", (platformCase) => {
         "Server Action が失敗しました",
         expect.any(Object)
       );
+
       expectNothingCompleted();
     });
   });

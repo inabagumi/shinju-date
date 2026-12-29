@@ -210,6 +210,7 @@ describe(FormDialog, () => {
     await waitFor(() =>
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
     );
+
     expect(onSuccess).toHaveBeenCalledOnce();
   });
 
@@ -249,14 +250,17 @@ describe(FormDialog, () => {
       const { action, dialog, onSuccess } = submitReturning(state);
 
       await waitFor(() => expect(action).toHaveBeenCalledOnce());
+
       await expect(
         within(dialog).findByRole("alert")
       ).resolves.toHaveTextContent(message);
+
       await waitFor(() =>
         expect(
           within(dialog).getByRole("button", { name: "追加" })
         ).toBeEnabled()
       );
+
       expect(screen.getByRole("dialog")).toBe(dialog);
       expect(onSuccess).not.toHaveBeenCalled();
     }
@@ -270,6 +274,7 @@ describe(FormDialog, () => {
     await waitFor(() =>
       expect(within(dialog).getByRole("button", { name: "追加" })).toBeEnabled()
     );
+
     expect(screen.getByRole("dialog")).toBe(dialog);
     expect(onSuccess).not.toHaveBeenCalled();
   });
@@ -346,6 +351,7 @@ describe(FormDialog, () => {
     await waitFor(() =>
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
     );
+
     expect(action).toHaveBeenCalledTimes(2);
 
     const [, formData] = action.mock.calls[1] ?? [];
@@ -421,6 +427,7 @@ describe(FormDialog, () => {
     });
 
     await waitFor(() => expect(cancelButton).toBeDisabled());
+
     expect(within(dialog).getByRole("button", { name: "追加" })).toBeDisabled();
 
     fireEvent.keyDown(dialog, { code: "Escape", key: "Escape" });

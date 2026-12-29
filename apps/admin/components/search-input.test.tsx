@@ -65,11 +65,13 @@ describe(SearchInput, () => {
     act(() => {
       vi.advanceTimersByTime(499);
     });
+
     expect(mocks.replace).not.toHaveBeenCalled();
 
     act(() => {
       vi.advanceTimersByTime(1);
     });
+
     expect(mocks.replace).toHaveBeenCalledExactlyOnceWith(
       "/talents?status=all&search=abc"
     );
@@ -125,6 +127,7 @@ describe(SearchInput, () => {
     act(() => {
       vi.runAllTimers();
     });
+
     expect(mocks.replace).not.toHaveBeenCalled();
   });
 
@@ -156,6 +159,7 @@ describe(SearchInput, () => {
     act(() => {
       vi.runAllTimers();
     });
+
     expect(mocks.replace).toHaveBeenLastCalledWith("/talents?search=abc");
   });
 });

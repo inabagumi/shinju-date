@@ -159,6 +159,7 @@ const openPage = async (page: Page, path: string) => {
   await expect(getBanner(page)).toBeVisible();
   await expect(getBanner(page)).toContainText(ANNOUNCEMENT_MESSAGE);
   await expect(getVideoCards(page).first()).toBeVisible();
+
   // Wait for hydration so that the click handlers are attached
   await page.waitForLoadState("networkidle");
 };
@@ -178,12 +179,14 @@ const describeViewport = (
       await scrollToEnd(page);
 
       const banner = getBanner(page);
+
       await expect(banner).toBeInViewport({ ratio: 1 });
 
       const bannerBox = await getBoundingBox(banner);
       const cardBoxes = await getVideoCardBoxes(page);
 
       expect(cardBoxes.length).toBeGreaterThan(0);
+
       for (const cardBox of cardBoxes) {
         expect(intersects(bannerBox, cardBox)).toBe(false);
       }
@@ -214,6 +217,7 @@ const describeViewport = (
       await minimizeButton.click();
 
       const minimized = getMinimizedBanner(page);
+
       await expect(banner).toBeHidden();
       await expect(minimized).toBeVisible();
       await expect(minimized).toBeFocused();
@@ -222,6 +226,7 @@ const describeViewport = (
       // The minimized pill is much smaller than the banner and keeps the
       // area the banner used to cover visible
       const minimizedBox = await getBoundingBox(minimized);
+
       expect(minimizedBox.width).toBeLessThan(bannerBox.width / 2);
       expect(minimizedBox.height).toBeLessThan(bannerBox.height);
       expect(minimizedBox.x + minimizedBox.width).toBeLessThanOrEqual(
@@ -238,6 +243,7 @@ const describeViewport = (
 
       // The announcement can be restored from the pill
       await minimized.click();
+
       await expect(minimized).toBeHidden();
       await expect(banner).toBeVisible();
       await expect(minimizeButton).toBeFocused();
@@ -259,17 +265,21 @@ const describeViewport = (
       await expect(messageButton).toHaveAttribute("aria-expanded", "false");
 
       await messageButton.click();
+
       await expect(messageButton).toHaveAttribute("aria-expanded", "true");
 
       await messageButton.click();
+
       await expect(messageButton).toHaveAttribute("aria-expanded", "false");
 
       await closeButton.click();
+
       await expect(banner).toBeHidden();
       await expect(getMinimizedBanner(page)).toBeHidden();
 
       // The dismissed state is persisted in a cookie
       await page.reload();
+
       await expect(getVideoCards(page).first()).toBeVisible();
       await expect(banner).toBeHidden();
     });
@@ -286,10 +296,12 @@ test.describe("Announcement Banner", () => {
     });
 
     await messageButton.click();
+
     await expect(messageButton).toHaveAttribute("aria-expanded", "true");
 
     // Links open in a new tab without passing the referrer
     const link = banner.getByRole("link", { name: ANNOUNCEMENT_LINK_TEXT });
+
     await expect(link).toBeVisible();
     await expect(link).toHaveAttribute("href", ANNOUNCEMENT_LINK_URL);
     await expect(link).toHaveAttribute("target", "_blank");
@@ -357,6 +369,7 @@ test.describe("Announcement Banner", () => {
       await expect(banner).toBeInViewport({ ratio: 1 });
 
       await closeButton.click();
+
       await expect(banner).toBeHidden();
     });
   });

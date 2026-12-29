@@ -69,6 +69,7 @@ describe("updateFeatureRequestStatusAction()", () => {
     expect(supabase.calls("update", "feature_requests")).toMatchObject([
       { body: { status: "in_progress" }, query: { id: `eq.${ID}` } },
     ]);
+
     harness.expectAuditLog("FEATURE_REQUEST_UPDATE", ID, {
       changes: {
         after: { status: "in_progress" },
@@ -105,6 +106,7 @@ describe("updateFeatureRequestStatusAction()", () => {
 
     expect(result).toStrictEqual({ success: true });
     expect(supabase.calls("update", "feature_requests")).toStrictEqual([]);
+
     harness.expectNoAuditLog();
   });
 
@@ -118,6 +120,7 @@ describe("updateFeatureRequestStatusAction()", () => {
       errorState("フィードバックが見つかりませんでした。")
     );
     expect(supabase.calls("update", "feature_requests")).toStrictEqual([]);
+
     harness.expectNoAuditLog();
   });
 
@@ -137,6 +140,7 @@ describe("updateFeatureRequestStatusAction()", () => {
     );
 
     expect(result).toStrictEqual({ error: ACTION_FAILED_ERROR });
+
     harness.expectNoAuditLog();
     harness.expectNotRevalidated();
   });
@@ -154,6 +158,7 @@ describe("updateFeatureRequestMemoAction()", () => {
     expect(supabase.calls("update", "feature_requests")).toMatchObject([
       { body: { admin_memo: MEMO }, query: { id: `eq.${ID}` } },
     ]);
+
     harness.expectAuditLog("FEATURE_REQUEST_UPDATE", ID, {
       changes: {
         after: { hasMemo: true },
@@ -161,7 +166,9 @@ describe("updateFeatureRequestMemoAction()", () => {
       },
       entityName: "Message",
     });
+
     expect(recordedAuditLogs()).not.toContain(MEMO);
+
     harness.expectRevalidated({ paths: ["/feedback", `/feedback/${ID}`] });
   });
 
@@ -190,6 +197,7 @@ describe("updateFeatureRequestMemoAction()", () => {
 
   it("records that the memo was removed", async () => {
     expect.hasAssertions();
+
     supabase.on("select", "feature_requests", [
       { admin_memo: MEMO, message: "Message" },
     ]);
@@ -222,6 +230,7 @@ describe("updateFeatureRequestMemoAction()", () => {
 
       expect(result).toStrictEqual({ success: true });
       expect(supabase.calls("update", "feature_requests")).toStrictEqual([]);
+
       harness.expectNoAuditLog();
     }
   );
@@ -233,6 +242,7 @@ describe("updateFeatureRequestMemoAction()", () => {
       errorState("フィードバックが見つかりませんでした。")
     );
     expect(supabase.calls("update", "feature_requests")).toStrictEqual([]);
+
     harness.expectNoAuditLog();
   });
 
@@ -249,6 +259,7 @@ describe("updateFeatureRequestMemoAction()", () => {
     const result = await updateFeatureRequestMemoAction({}, memoForm(MEMO));
 
     expect(result).toStrictEqual({ error: ACTION_FAILED_ERROR });
+
     harness.expectNoAuditLog();
     harness.expectNotRevalidated();
   });
@@ -267,6 +278,7 @@ describe("markFeatureRequestAsReadAction()", () => {
       expect(supabase.calls("update", "feature_requests")).toMatchObject([
         { body: { is_read: isRead }, query: { id: `eq.${ID}` } },
       ]);
+
       harness.expectNoAuditLog();
       harness.expectRevalidated({ paths: ["/feedback", `/feedback/${ID}`] });
     }
@@ -282,6 +294,7 @@ describe("markFeatureRequestAsReadAction()", () => {
     const result = await markFeatureRequestAsReadAction({}, readForm("true"));
 
     expect(result).toStrictEqual({ error: ACTION_FAILED_ERROR });
+
     harness.expectNotRevalidated();
   });
 });
@@ -380,6 +393,7 @@ describe("with an invalid input", () => {
   ])("updates nothing for %s", async (_label, action) => {
     await expect(action()).resolves.toStrictEqual(INVALID_INPUT);
     expect(supabase.requests).toStrictEqual([]);
+
     harness.expectNoAuditLog();
     harness.expectNotRevalidated();
   });
@@ -391,6 +405,7 @@ describe("with an invalid input", () => {
       errorState("メモは10,000文字以内で入力してください。")
     );
     expect(supabase.requests).toStrictEqual([]);
+
     harness.expectNoAuditLog();
     harness.expectNotRevalidated();
   });

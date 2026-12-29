@@ -88,6 +88,7 @@ describe("VideoStatsChartUI", () => {
     render(<VideoStatsChartUI data={DATA} />);
 
     const bars = document.querySelectorAll(".recharts-bar-rectangle path");
+
     expect([...bars].map((bar) => bar.getAttribute("class"))).toStrictEqual([
       expect.stringContaining("text-success"),
       expect.stringContaining("text-danger"),
@@ -98,6 +99,7 @@ describe("VideoStatsChartUI", () => {
     render(<VideoStatsChartUI data={DATA} />);
 
     const labels = document.querySelectorAll(".recharts-label-list text");
+
     expect([...labels].map((label) => label.textContent)).toStrictEqual([
       "+12",
       "-3",
@@ -111,6 +113,7 @@ describe("VideoStatsChartUI", () => {
 
     const ticks = document.querySelectorAll(".recharts-yAxis-tick-labels text");
     const values = [...ticks].map((tick) => tick.textContent);
+
     // Only the increase, but the axis goes to the same width below 0
     expect(values).toStrictEqual(["-12", "-6", "±0", "+6", "+12"]);
     expect(document.querySelector(".recharts-reference-line")).not.toBeNull();
@@ -129,6 +132,7 @@ describe("VideoStatsChartUI", () => {
       const ticks = document.querySelectorAll(
         ".recharts-xAxis-tick-labels text"
       );
+
       expect([...ticks].map((tick) => tick.textContent)).toStrictEqual([
         "11/08",
         "11/09",
@@ -154,7 +158,9 @@ describe("VideoStatsChartUI", () => {
     const tooltip = await hover(clientX);
 
     expect(tooltip).toHaveTextContent(day);
+
     const items = tooltip?.querySelectorAll("li") ?? [];
+
     expect([...items].map((element) => element.textContent)).toStrictEqual([
       item,
     ]);

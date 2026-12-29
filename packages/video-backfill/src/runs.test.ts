@@ -158,11 +158,13 @@ describeOnEachRedis((createClient) => {
       await expect(
         redis.lrange(REDIS_KEYS.VIDEO_BACKFILL_QUEUE, 0, -1)
       ).resolves.toHaveLength(3);
+
       await expectTtl(
         redis,
         REDIS_KEYS.VIDEO_BACKFILL_RUN,
         BACKFILL_JOB_TTL_SECONDS
       );
+
       // The lock is released once the check is saved.
       await expect(
         redis.exists(REDIS_KEYS.VIDEO_BACKFILL_RUN_LOCK)
@@ -511,6 +513,7 @@ describeOnEachRedis((createClient) => {
       const resultKey = getRunResultKey(run.id, youtubeJobId);
 
       await expect(redis.get(resultKey)).resolves.toStrictEqual(done.job);
+
       await expectTtl(redis, resultKey, BACKFILL_JOB_TTL_SECONDS);
     });
 

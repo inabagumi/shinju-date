@@ -6,6 +6,7 @@ import { Badge } from "./badge";
 describe(Badge, () => {
   it("should render with the correct text", () => {
     render(<Badge>Test Badge</Badge>);
+
     expect(screen.getByText("Test Badge")).toBeInTheDocument();
   });
 });

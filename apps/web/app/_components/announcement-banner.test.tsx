@@ -87,6 +87,7 @@ describe(AnnouncementBanner, () => {
         "新しいお知らせ"
       );
     });
+
     expect(screen.getByText("お知らせ", { selector: "del" })).toBeVisible();
   });
 

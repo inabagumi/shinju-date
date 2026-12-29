@@ -112,7 +112,7 @@ export abstract class Scraper {
    * failure to read the platform or the database rejects (a thumbnail that
    * cannot be stored is still only reported).
    *
-   * @param videoId Primary key of the `videos` row.
+   * @param videoId - Primary key of the `videos` row.
    */
   abstract refreshVideo(
     videoId: string,
@@ -140,7 +140,7 @@ export abstract class Scraper {
    * the platform or the database rejects; an account that cannot be updated is
    * still only reported, and returned as `failed`.
    *
-   * @param talentId Primary key of the `talents` row.
+   * @param talentId - Primary key of the `talents` row.
    * @returns One result per saved account of the talent on this platform;
    *   empty when the talent has none or was deleted.
    */

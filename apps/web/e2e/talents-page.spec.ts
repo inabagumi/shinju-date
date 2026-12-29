@@ -178,6 +178,7 @@ test.describe("Navigation to the talents page on mobile", () => {
     await menuButton.click();
 
     const menu = page.locator(`[id="${menuId}"]`);
+
     await expect(menu).toBeVisible();
 
     // お問い合わせ follows them only when the contact form is enabled

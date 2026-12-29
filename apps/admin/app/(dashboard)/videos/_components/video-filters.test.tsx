@@ -85,11 +85,13 @@ describe("VideoFilters search", () => {
     act(() => {
       vi.advanceTimersByTime(499);
     });
+
     expect(mocks.replace).not.toHaveBeenCalled();
 
     act(() => {
       vi.advanceTimersByTime(1);
     });
+
     // Keeps the other filters and goes back to page 1
     expect(mocks.replace).toHaveBeenCalledExactlyOnceWith(
       "/videos?status=LIVE&search=anime"
@@ -132,11 +134,15 @@ describe("VideoFilters search", () => {
     const { rerender } = render(<VideoFilters talents={[]} />);
 
     search("A");
+
     expect(mocks.replace).toHaveBeenLastCalledWith("/videos?search=A");
+
     navigate(rerender, "search=A");
 
     search("B");
+
     expect(mocks.replace).toHaveBeenLastCalledWith("/videos?search=B");
+
     navigate(rerender, "search=B");
 
     mocks.replace.mockClear();

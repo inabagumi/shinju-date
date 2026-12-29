@@ -68,6 +68,7 @@ describe(shuffle, () => {
 
     // 3! = 6 orders, each expected 10,000 times
     expect(counts.size).toBe(6);
+
     for (const count of counts.values()) {
       expect(count).toBeGreaterThan(9500);
       expect(count).toBeLessThan(10_500);

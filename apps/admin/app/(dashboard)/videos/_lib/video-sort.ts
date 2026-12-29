@@ -12,7 +12,7 @@ export interface VideoSort {
  * 見出しの並べ替えのリンク先。今と同じ項目なら向きを反対にし、違う項目なら
  * 降順にする。ほかのパラメータ（絞り込み）は引き継ぎ、1ページ目に戻す
  *
- * @param searchParams 今のページの URL のパラメータ
+ * @param searchParams - 今のページの URL のパラメータ
  */
 export const getVideoSortHref = (
   searchParams: URLSearchParams | string,

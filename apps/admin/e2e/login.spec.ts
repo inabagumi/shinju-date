@@ -52,6 +52,7 @@ test.describe("Login", () => {
     await page.getByLabel("メールアドレス").fill("admin@example.com");
     await page.getByLabel("パスワード").fill("password123");
     await page.getByRole("button", { name: "ログイン" }).click();
+
     await expect(
       page.getByRole("heading", { level: 1, name: "ダッシュボード" })
     ).toBeVisible();
@@ -66,6 +67,7 @@ test.describe("Login", () => {
 
     // The session is gone, so the dashboard redirects to the login page
     await page.goto("/");
+
     await expect(page).toHaveURL(/\/login$/u);
   });
 });

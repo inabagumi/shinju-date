@@ -38,6 +38,7 @@ describe(Form, () => {
     submit();
 
     const alert = await screen.findByRole("alert");
+
     expect(alert).toHaveTextContent("保存に失敗しました。");
     expect(alert.closest("form")?.firstElementChild).toBe(alert);
   });
@@ -50,6 +51,7 @@ describe(Form, () => {
     submit();
 
     const alert = await screen.findByRole("alert");
+
     expect(alert).toHaveTextContent("入力された値が正しくありません。");
     expect(alert.closest("form")?.firstElementChild).toBe(alert);
   });
@@ -63,6 +65,7 @@ describe(Form, () => {
     submit();
 
     const alert = await screen.findByRole("alert");
+
     expect(alert).toHaveTextContent("保存に失敗しました。");
     expect(alert).toHaveTextContent("時間をおいてもう一度お試しください。");
   });
@@ -162,6 +165,7 @@ describe("Form after a failed submission", () => {
 
     await vi.waitFor(() => expect(action).toHaveBeenCalledTimes(2));
     const formData = action.mock.calls[1]?.[1];
+
     expect(formData?.get("level")).toBe("alert");
     expect(formData?.get("enabled")).toBe("true");
     expect(formData?.get("note")).toBe("メモの内容");
@@ -182,6 +186,7 @@ describe("Form after a failed submission", () => {
     submit();
 
     await vi.waitFor(() => expect(action).toHaveBeenCalledOnce());
+
     expect(action.mock.calls[0]?.[1].get("intent")).toBe("save");
   });
 
@@ -193,6 +198,7 @@ describe("Form after a failed submission", () => {
 
     const button = screen.getByRole("button", { name: "保存" });
     await vi.waitFor(() => expect(button).toBeDisabled());
+
     expect(screen.getByLabelText("レベル")).toBeDisabled();
 
     await act(async () => {
@@ -217,10 +223,12 @@ describe(ErrorMessage, () => {
     submit();
 
     const alert = await screen.findByRole("alert");
+
     expect(alert).toHaveTextContent("メールアドレスを入力してください。");
     expect(alert).toHaveClass("mt-1", "text-meta", "text-danger");
 
     const input = screen.getByLabelText("メールアドレス");
+
     expect(input).toHaveAttribute("aria-invalid", "true");
     expect(input).toHaveAttribute("aria-describedby", alert.id);
   });
@@ -251,6 +259,7 @@ describe(Checkbox, () => {
     renderCheckboxForm(() => ({}));
 
     const checkbox = screen.getByRole("checkbox", { name: "有効化" });
+
     expect(checkbox).toHaveAttribute("name", "enabled");
     expect(checkbox).toHaveAttribute("value", "true");
     expect(screen.getByText("有効化")).toHaveAttribute("for", checkbox.id);
@@ -260,12 +269,15 @@ describe(Checkbox, () => {
     renderCheckboxForm(() => ({}));
 
     const checkbox = screen.getByRole("checkbox", { name: "有効化" });
+
     expect(checkbox).not.toBeChecked();
 
     fireEvent.click(screen.getByText("有効化"));
+
     expect(checkbox).toBeChecked();
 
     fireEvent.click(screen.getByText("有効化"));
+
     expect(checkbox).not.toBeChecked();
   });
 
@@ -277,11 +289,13 @@ describe(Checkbox, () => {
 
     submit();
     await vi.waitFor(() => expect(action).toHaveBeenCalledOnce());
+
     expect(action.mock.calls[0]?.[1].get("enabled")).toBeNull();
 
     fireEvent.click(screen.getByText("有効化"));
     submit();
     await vi.waitFor(() => expect(action).toHaveBeenCalledTimes(2));
+
     expect(action.mock.calls[1]?.[1].get("enabled")).toBe("true");
   });
 
@@ -311,6 +325,7 @@ describe(Checkbox, () => {
 
     const alert = await screen.findByRole("alert");
     const checkbox = screen.getByRole("checkbox", { name: "有効化" });
+
     expect(checkbox).toHaveAttribute("aria-invalid", "true");
     expect(checkbox).toHaveAttribute("aria-describedby", alert.id);
   });
@@ -358,6 +373,7 @@ describe(Label, () => {
     );
 
     const label = screen.getByText("有効化");
+
     expect(label).toHaveClass("mb-0", "flex", "text-meta", "font-semibold");
     expect(label).not.toHaveClass("mb-2", "block");
   });

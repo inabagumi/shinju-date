@@ -47,6 +47,7 @@ describe("recommended query actions", () => {
           success: false,
         });
         expect(redisClient.sadd).not.toHaveBeenCalled();
+
         harness.expectNoAuditLog();
         harness.expectNotRevalidated();
       }
@@ -72,9 +73,11 @@ describe("recommended query actions", () => {
         REDIS_KEYS.QUERIES_MANUAL_RECOMMENDED,
         "Hoge"
       );
+
       harness.expectAuditLog("RECOMMENDED_QUERY_CREATE", null, {
         entityName: "Hoge",
       });
+
       expect(harness.revalidateTags).toHaveBeenCalledExactlyOnceWith([
         CACHE_TAGS.RECOMMENDATION_QUERIES,
       ]);
@@ -89,6 +92,7 @@ describe("recommended query actions", () => {
         error: ACTION_FAILED_ERROR,
         success: false,
       });
+
       harness.expectNoAuditLog();
       harness.expectNotRevalidated();
     });
@@ -110,6 +114,7 @@ describe("recommended query actions", () => {
           success: false,
         });
         expect(redisClient.srem).not.toHaveBeenCalled();
+
         harness.expectNoAuditLog();
         harness.expectNotRevalidated();
       }
@@ -123,9 +128,11 @@ describe("recommended query actions", () => {
         REDIS_KEYS.QUERIES_MANUAL_RECOMMENDED,
         "Hoge"
       );
+
       harness.expectAuditLog("RECOMMENDED_QUERY_DELETE", null, {
         entityName: "Hoge",
       });
+
       expect(harness.revalidateTags).toHaveBeenCalledExactlyOnceWith([
         CACHE_TAGS.RECOMMENDATION_QUERIES,
       ]);
@@ -140,6 +147,7 @@ describe("recommended query actions", () => {
         error: ACTION_FAILED_ERROR,
         success: false,
       });
+
       harness.expectNoAuditLog();
       harness.expectNotRevalidated();
     });

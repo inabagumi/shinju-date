@@ -135,6 +135,7 @@ describe("TalentsList", () => {
     const { rerender } = renderList({ searchParams: "search=abc&status=all" });
 
     const header = screen.getByRole("columnheader", { name: /最終更新日時/u });
+
     expect(header).toHaveAttribute("aria-sort", "descending");
     expect(within(header).getByRole("link")).toHaveAttribute(
       "href",
@@ -164,15 +165,18 @@ describe("TalentsList", () => {
     renderList();
 
     const select = screen.getByRole("combobox", { name: "状態で絞り込み" });
+
     expect(select).toHaveValue("not_deleted");
 
     fireEvent.change(select, { target: { value: "retired" } });
+
     expect(mocks.replace).toHaveBeenLastCalledWith(
       "/talents?search=abc&status=retired"
     );
 
     mocks.searchParams = new URLSearchParams("search=abc&status=retired");
     fireEvent.change(select, { target: { value: "not_deleted" } });
+
     expect(mocks.replace).toHaveBeenLastCalledWith("/talents?search=abc");
   });
 

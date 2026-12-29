@@ -435,6 +435,7 @@ describe(TwitchScraper, () => {
       await expect(
         createScraper({}).scraper.refreshVideo("video-1", TEST_NOW)
       ).resolves.toStrictEqual({ status: "unavailable" });
+
       const single = writes();
 
       supabase.requests.length = 0;
@@ -515,6 +516,7 @@ describe(TwitchScraper, () => {
       const fake = { archives: [createVideo()] };
 
       respondWithSavedVideo(createSavedVideo());
+
       await expect(
         createScraper(fake).scraper.refreshVideo("video-1", TEST_NOW)
       ).resolves.toStrictEqual({
@@ -524,6 +526,7 @@ describe(TwitchScraper, () => {
         status: "updated",
         title: "Archive",
       });
+
       const single = writes();
 
       supabase.requests.length = 0;

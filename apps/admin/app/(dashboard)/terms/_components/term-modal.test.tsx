@@ -121,6 +121,7 @@ describe("TermModal", () => {
       await waitFor(() => {
         expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
       });
+
       expect(mocks.updateTermAction).toHaveBeenCalledOnce();
       expect(mocks.createTermAction).not.toHaveBeenCalled();
     });
@@ -169,6 +170,7 @@ describe("TermModal", () => {
       expect(
         getSynonymInputs(dialog).map((input) => input.value)
       ).toStrictEqual(["真珠", "パール"]);
+
       for (const input of [
         ...getReadingInputs(dialog),
         ...getSynonymInputs(dialog),

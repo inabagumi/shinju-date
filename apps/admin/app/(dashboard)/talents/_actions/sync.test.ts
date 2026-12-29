@@ -139,6 +139,7 @@ describe("talent sync actions", () => {
         success: true,
       });
       expect(talentTouches()[0]?.body).toStrictEqual({ p_talent_id: talentId });
+
       harness.expectAuditLog("CHANNEL_SYNC", talentId, {
         accounts: [
           {
@@ -164,6 +165,7 @@ describe("talent sync actions", () => {
         data: { unchanged: false },
         success: true,
       });
+
       harness.expectAuditLog("CHANNEL_SYNC", talentId, {
         accounts: [{ iconUpdated: true, id: "row", name: "Name" }],
         entityName: "Talent Name",
@@ -181,6 +183,7 @@ describe("talent sync actions", () => {
         success: true,
       });
       expect(talentTouches()).toHaveLength(0);
+
       harness.expectNoAuditLog();
       harness.expectNotRevalidated();
     });
@@ -208,6 +211,7 @@ describe("talent sync actions", () => {
         error: YOUTUBE_CHANNEL_NOT_FOUND_ERROR,
         success: false,
       });
+
       harness.expectNoAuditLog();
     });
 
@@ -225,6 +229,7 @@ describe("talent sync actions", () => {
         "タレントの同期に失敗しました",
         { error, platform: "youtube", talentId }
       );
+
       harness.expectNoAuditLog();
     });
 
@@ -242,6 +247,7 @@ describe("talent sync actions", () => {
         error: ACTION_FAILED_ERROR,
         success: false,
       });
+
       harness.expectNoAuditLog();
     });
 
@@ -281,6 +287,7 @@ describe("talent sync actions", () => {
       });
       expect(scraper.createScraper).toHaveBeenCalledWith("twitch");
       expect(scraper.twitch).toHaveBeenCalledWith(talentId, now);
+
       harness.expectAuditLog("CHANNEL_SYNC", talentId, {
         accounts: [
           { changes: updatedUser.changes, id: "user-row-1", name: "User" },
@@ -303,6 +310,7 @@ describe("talent sync actions", () => {
           success: true,
         }
       );
+
       harness.expectNoAuditLog();
     });
 
@@ -317,6 +325,7 @@ describe("talent sync actions", () => {
         data: { unchanged: false },
         success: true,
       });
+
       harness.expectAuditLog("CHANNEL_SYNC", talentId, {
         accounts: [{ iconUpdated: true, id: "row", name: "Name" }],
         entityName: "Talent Name",
@@ -333,6 +342,7 @@ describe("talent sync actions", () => {
           success: false,
         }
       );
+
       harness.expectNoAuditLog();
     });
 
@@ -363,6 +373,7 @@ describe("talent sync actions", () => {
         success: true,
       });
       expect(harness.createAuditLog).toHaveBeenCalledTimes(2);
+
       harness.expectAuditLog(
         "CHANNEL_SYNC",
         talentId,
@@ -401,6 +412,7 @@ describe("talent sync actions", () => {
         warnings: ["YouTube: 同期に失敗しました。"],
       });
       expect(harness.createAuditLog).toHaveBeenCalledOnce();
+
       harness.expectAuditLog(
         "CHANNEL_SYNC",
         talentId,
@@ -436,6 +448,7 @@ describe("talent sync actions", () => {
         error: `YouTube: 同期に失敗しました。\nTwitch: 同期に失敗しました。${TWITCH_USER_NOT_FOUND_ERROR}`,
         success: false,
       });
+
       harness.expectNoAuditLog();
     });
 
@@ -455,6 +468,7 @@ describe("talent sync actions", () => {
         },
         success: true,
       });
+
       harness.expectNoAuditLog();
       harness.expectNotRevalidated();
     });
@@ -503,6 +517,7 @@ describe("talent sync actions", () => {
       });
       expect(supabase.requests).toStrictEqual([]);
       expect(scraper.createScraper).not.toHaveBeenCalled();
+
       harness.expectNoAuditLog();
       harness.expectNotRevalidated();
     });

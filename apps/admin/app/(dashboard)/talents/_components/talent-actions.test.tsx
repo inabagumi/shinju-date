@@ -89,6 +89,7 @@ describe("TalentActions", () => {
     await waitFor(() => {
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     });
+
     expect(mocks.retireTalentAction).not.toHaveBeenCalled();
   });
 

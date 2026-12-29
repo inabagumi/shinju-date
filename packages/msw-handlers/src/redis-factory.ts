@@ -49,8 +49,8 @@ const SEARCH_KEYWORDS = [
  * The clicks of a talent are the sum of the clicks of their videos, like
  * `apps/web` records them.
  *
- * @param dateCount Number of days to generate data for, including today
- * @param options The videos to use and the last day
+ * @param dateCount - Number of days to generate data for, including today
+ * @param options - The videos to use and the last day
  * @returns Map of Redis keys to their values
  */
 export const createRedisDataFactory = (
@@ -163,7 +163,7 @@ const MISSING_SNAPSHOT_DAYS_BEFORE_YESTERDAY = 3;
  * scheduled and the hidden videos also change, by moving from (or to) the
  * public videos.
  *
- * @param current The current counts of the mock data
+ * @param current - The current counts of the mock data
  * @returns Map of Redis keys to the snapshots
  */
 export const createSummarySnapshots = (

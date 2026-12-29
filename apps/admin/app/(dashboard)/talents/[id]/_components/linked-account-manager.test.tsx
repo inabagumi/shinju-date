@@ -158,6 +158,7 @@ describe.each(definitions)("LinkedAccountManager ($name)", (definition) => {
     fireEvent.click(screen.getByRole("button", { name: "キャンセル" }));
 
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+
     expect(definition.removeAction).not.toHaveBeenCalled();
   });
 
@@ -176,6 +177,7 @@ describe.each(definitions)("LinkedAccountManager ($name)", (definition) => {
       definition.accountRowId,
       "talent-1"
     );
+
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   });
 

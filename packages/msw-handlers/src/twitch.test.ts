@@ -57,6 +57,7 @@ describe("Twitch Handlers", () => {
   beforeAll(() => {
     server.listen();
   });
+
   afterEach(() => {
     server.resetHandlers();
   });

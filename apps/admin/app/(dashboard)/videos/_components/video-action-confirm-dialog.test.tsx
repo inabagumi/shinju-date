@@ -51,6 +51,7 @@ describe(VideoActionConfirmDialog, () => {
 
     // Button should be disabled initially
     const confirmButton = screen.getByRole("button", { name: /削除する/iu });
+
     expect(confirmButton).toBeDisabled();
   });
 
@@ -215,14 +216,17 @@ describe(VideoActionConfirmDialog, () => {
     );
 
     fireEvent.change(keywordInput, { target: { value: "delete" } });
+
     expect(confirmButton).toBeDisabled();
 
     fireEvent.change(keywordInput, { target: { value: "DELETE" } });
+
     expect(confirmButton).toBeEnabled();
 
     fireEvent.click(confirmButton);
 
     expect(onConfirm).toHaveBeenCalledOnce();
+
     await waitFor(() => {
       expect(onOpenChange).toHaveBeenCalledWith(false);
     });

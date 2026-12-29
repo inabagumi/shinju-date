@@ -82,6 +82,7 @@ describe("syncVideoAction()", () => {
       data: { message: "動画情報を同期しました。" },
       success: true,
     });
+
     harness.expectAuditLog("VIDEO_SYNC", videoId, {
       changes: {
         after: { title: "New Title", video_kind: "short" },
@@ -102,6 +103,7 @@ describe("syncVideoAction()", () => {
       data: { message: "動画情報は既に最新です。", unchanged: true },
       success: true,
     });
+
     harness.expectNoAuditLog();
     harness.expectNotRevalidated();
   });
@@ -123,6 +125,7 @@ describe("syncVideoAction()", () => {
         },
         success: true,
       });
+
       harness.expectAuditLog("VIDEO_SYNC", videoId, {
         changes: {
           after: {
@@ -147,6 +150,7 @@ describe("syncVideoAction()", () => {
       error: "動画が見つかりませんでした。",
       success: false,
     });
+
     harness.expectNoAuditLog();
     harness.expectNotRevalidated();
   });
@@ -161,6 +165,7 @@ describe("syncVideoAction()", () => {
       success: false,
     });
     expect(scraper.createScraper).not.toHaveBeenCalled();
+
     harness.expectNoAuditLog();
     harness.expectNotRevalidated();
   });
@@ -182,6 +187,7 @@ describe("syncVideoAction()", () => {
         args: [videoId],
       })
     );
+
     harness.expectNoAuditLog();
     harness.expectNotRevalidated();
   });
@@ -199,6 +205,7 @@ describe("syncVideoAction()", () => {
     });
     expect(supabase.requests).toHaveLength(0);
     expect(scraper.refreshVideo).not.toHaveBeenCalled();
+
     harness.expectNoAuditLog();
     harness.expectNotRevalidated();
   });

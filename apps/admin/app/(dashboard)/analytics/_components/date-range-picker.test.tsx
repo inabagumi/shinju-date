@@ -84,6 +84,7 @@ describe(DateRangePicker, () => {
     );
 
     expect(getPressedButtons()).toStrictEqual(["カスタム期間を選択"]);
+
     for (const label of PRESET_LABELS) {
       expect(screen.getByRole("button", { name: label })).toHaveAttribute(
         "aria-pressed",

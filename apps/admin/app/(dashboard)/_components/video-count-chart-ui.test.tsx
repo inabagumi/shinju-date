@@ -89,6 +89,7 @@ describe("VideoCountChartUI", () => {
     renderChart();
 
     const dots = document.querySelectorAll(".recharts-line-dots circle");
+
     expect([...dots].map((dot) => dot.getAttribute("class"))).toStrictEqual(
       Array.from({ length: 3 }, () => expect.stringContaining("text-accent"))
     );
@@ -100,6 +101,7 @@ describe("VideoCountChartUI", () => {
     const path = document
       .querySelector(".recharts-line-curve")
       ?.getAttribute("d");
+
     // A line from 11/08 to 11/09, and a new line from 11/11
     expect(path?.match(/M/gu)).toHaveLength(2);
   });
@@ -147,6 +149,7 @@ describe("VideoCountChartUI", () => {
       const ticks = document.querySelectorAll(
         ".recharts-xAxis-tick-labels text"
       );
+
       expect([...ticks].map((tick) => tick.textContent)).toStrictEqual([
         "11/08",
         "11/09",
@@ -172,7 +175,9 @@ describe("VideoCountChartUI", () => {
     const tooltip = await hover(clientX);
 
     expect(tooltip).toHaveTextContent(day);
+
     const items = tooltip?.querySelectorAll("li") ?? [];
+
     expect([...items].map((element) => element.textContent)).toStrictEqual([
       item,
     ]);

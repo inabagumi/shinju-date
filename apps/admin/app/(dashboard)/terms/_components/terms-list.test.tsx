@@ -60,6 +60,7 @@ describe("TermsList", () => {
     );
 
     const index = screen.getByRole("navigation", { name: "頭文字の索引" });
+
     expect(
       within(index)
         .getAllByRole("link")
@@ -70,6 +71,7 @@ describe("TermsList", () => {
     ]);
 
     const groupHeader = screen.getByRole("columnheader", { name: /^ア/u });
+
     expect(groupHeader).toHaveTextContent("ア1件");
     expect(groupHeader.closest("tr")).toHaveAttribute("id", "group-ア");
   });
@@ -82,14 +84,18 @@ describe("TermsList", () => {
     const row = screen
       .getAllByRole("row")
       .find((element) => element.textContent?.includes("歌枠"));
+
     expect(row).toBeDefined();
+
     const cells = within(row as HTMLElement).getAllByRole("cell");
+
     expect(cells[1]).toHaveTextContent("ウタワク");
     expect(cells[2]).toHaveTextContent("歌配信、カラオケ配信");
 
     const asmrRow = screen
       .getAllByRole("row")
       .find((element) => element.textContent?.startsWith("ASMR"));
+
     expect(
       within(asmrRow as HTMLElement).getAllByRole("cell")[1]
     ).toHaveTextContent("—");
@@ -140,6 +146,7 @@ describe("TermsList", () => {
     fireEvent.click(within(row).getByRole("button", { name: "削除" }));
 
     const dialog = screen.getByRole("dialog", { name: "用語を削除" });
+
     expect(dialog).toHaveTextContent(
       "本当に「歌枠」を削除しますか？この操作は取り消せません。"
     );
@@ -148,6 +155,7 @@ describe("TermsList", () => {
     fireEvent.click(within(dialog).getByRole("button", { name: "削除" }));
 
     expect(mocks.deleteTermAction).toHaveBeenCalledWith("term-1");
+
     await waitFor(() => {
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     });

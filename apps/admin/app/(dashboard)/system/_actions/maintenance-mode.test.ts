@@ -41,6 +41,7 @@ describe("maintenance mode actions", () => {
         REDIS_KEYS.MAINTENANCE_MODE,
         "true"
       );
+
       harness.expectAuditLog("MAINTENANCE_MODE_ENABLE", null);
     });
 
@@ -51,6 +52,7 @@ describe("maintenance mode actions", () => {
         error: ACTION_FAILED_ERROR,
         success: false,
       });
+
       harness.expectNoAuditLog();
     });
   });
@@ -64,6 +66,7 @@ describe("maintenance mode actions", () => {
       expect(redisClient.del).toHaveBeenCalledExactlyOnceWith(
         REDIS_KEYS.MAINTENANCE_MODE
       );
+
       harness.expectAuditLog("MAINTENANCE_MODE_DISABLE", null);
     });
 
@@ -74,6 +77,7 @@ describe("maintenance mode actions", () => {
         error: ACTION_FAILED_ERROR,
         success: false,
       });
+
       harness.expectNoAuditLog();
     });
   });

@@ -108,6 +108,7 @@ const isTopmostAtCenter = (item: Locator): Promise<boolean> =>
 const openWednesdayAt21 = async (page: Page) => {
   await page.setViewportSize({ height: 900, width: 1280 });
   await page.goto("/schedule");
+
   await expect(getItems(page).first()).toBeVisible();
 
   // Weeks start on Sunday
@@ -115,6 +116,7 @@ const openWednesdayAt21 = async (page: Page) => {
   const items = day.locator('[data-start="21:00"]');
 
   await expect(items).toHaveCount(4);
+
   await scrollToMiddle(items.first());
 
   return { day, items };
@@ -182,6 +184,7 @@ test.describe("Schedule page", () => {
   }) => {
     await page.setViewportSize({ height: 900, width: 1280 });
     await page.goto("/schedule");
+
     await expect(getItems(page).first()).toBeVisible();
 
     // Every day of the current week has a stream at 21:00, at the same height
@@ -251,6 +254,7 @@ test.describe("Schedule page", () => {
   }) => {
     await page.setViewportSize({ height: 900, width: 1280 });
     await page.goto("/schedule");
+
     await expect(getItems(page).first()).toBeVisible();
 
     // Only 1 stream starts at 21:00 on Sunday of the current week
@@ -412,6 +416,7 @@ test.describe("Schedule page", () => {
     }) => {
       await page.setViewportSize({ height: 900, width });
       await page.goto("/schedule");
+
       await expect(getItems(page).first()).toBeVisible();
 
       // Weeks end on Saturday, so there is no room on the right of the day
@@ -419,6 +424,7 @@ test.describe("Schedule page", () => {
       const item = saturday.locator('[data-start="21:00"]');
 
       await expect(item).toHaveCount(1);
+
       await scrollToMiddle(item);
 
       const dayBox = await saturday.boundingBox();
@@ -439,6 +445,7 @@ test.describe("Schedule page", () => {
       // The pointer is still on the item, so it stays expanded
       await expect(item.getByTestId("schedule-item-tags")).toBeVisible();
       expect(await isTopmostAtCenter(item)).toBeTruthy();
+
       await expectNoHorizontalScroll(page);
     });
   }
@@ -451,6 +458,7 @@ test.describe("Schedule page", () => {
       const currentWeekStart = await getCurrentWeekStart(page);
 
       await page.goto(`/schedule/${addDays(currentWeekStart, -7)}`);
+
       await expect(getItems(page).first()).toBeVisible();
 
       // 8 streams start last Thursday from 20:00 every 5 minutes, and 1 more
@@ -518,6 +526,7 @@ test.describe("Schedule page", () => {
   }) => {
     await page.setViewportSize({ height: 900, width: 1280 });
     await page.goto("/schedule");
+
     await expect(getItems(page).first()).toBeVisible();
 
     const overflows = await page.evaluate(() =>
@@ -540,6 +549,7 @@ test.describe("Schedule page", () => {
   }) => {
     await page.setViewportSize({ height: 600, width: 1280 });
     await page.goto("/schedule");
+
     await expect(getItems(page).first()).toBeVisible();
 
     await getMain(page)
@@ -657,6 +667,7 @@ test.describe("Schedule page", () => {
     const boxes = await Promise.all(days.map((day) => day.boundingBox()));
 
     expect(new Set(boxes.map((box) => Math.round(box?.y ?? -1))).size).toBe(1);
+
     await expectNoHorizontalScroll(page);
   });
 
@@ -677,6 +688,7 @@ test.describe("Schedule page", () => {
         1
       );
       expect(tops).toEqual(tops.toSorted((a, b) => a - b));
+
       await expectNoHorizontalScroll(page);
 
       const band = page.getByRole("navigation", { name: "曜日" });

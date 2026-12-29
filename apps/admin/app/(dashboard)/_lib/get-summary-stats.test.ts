@@ -187,6 +187,7 @@ describe(getSummaryStats, () => {
       expect(trend.dayChange).toBeNull();
       expect(trend.weekChange).toBeNull();
     }
+
     expect(result.totalVideos.current).toBe(31);
   });
 

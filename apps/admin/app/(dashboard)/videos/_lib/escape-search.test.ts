@@ -38,6 +38,7 @@ describe(escapeSearchString, () => {
   it("handles SQL injection attempts", () => {
     const malicious = "xxx%other_column.ilike.%malicious_phrase";
     const escaped = escapeSearchString(malicious);
+
     expect(escaped).toBe("xxx\\%other\\_column.ilike.\\%malicious\\_phrase");
   });
 
