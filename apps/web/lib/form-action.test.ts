@@ -30,9 +30,13 @@ describe(withBotCheck, () => {
   beforeEach(() => {
     vi.mocked(checkBotId).mockResolvedValue({
       bypassed: false,
+      classificationCategory: undefined,
+      classificationReason: undefined,
       isBot: false,
       isHuman: true,
       isVerifiedBot: false,
+      verifiedBotCategory: undefined,
+      verifiedBotName: undefined,
     });
   });
 
@@ -57,9 +61,13 @@ describe(withBotCheck, () => {
   it("rejects a bot without running the action", async () => {
     vi.mocked(checkBotId).mockResolvedValue({
       bypassed: false,
+      classificationCategory: undefined,
+      classificationReason: undefined,
       isBot: true,
       isHuman: false,
       isVerifiedBot: false,
+      verifiedBotCategory: undefined,
+      verifiedBotName: undefined,
     });
     const handler = vi.fn<Handler>();
     const action = withBotCheck(handler, {
