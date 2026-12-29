@@ -46,9 +46,9 @@ interface ScheduleDependencies {
 
 /**
  * Streams for the schedule of the public site: 2 on each day of the current
- * week (from Sunday to Saturday in Japan), 1 in each of the previous and the
- * next weeks, the ones that overlap on Wednesday (4 at 21:00) and Thursday (9
- * from 20:00 to 21:00), 2 from 23:30 that cross 00:00 (on Thursday, and on
+ * week (from Sunday to Saturday in Japan), 1 standalone stream in each of the
+ * previous and next weeks, 4 at 21:00 this Wednesday, 9 from 20:00 to 21:00
+ * last Thursday, 2 from 23:30 that cross 00:00 (on Thursday, and on
  * Saturday into the Sunday of the next week), and 1 on air now
  * (`getLiveScheduleStart`, so that the hour it is drawn for stays within
  * today). Their status follows the start: `ENDED` before `now` and `UPCOMING`
@@ -75,11 +75,14 @@ export const createScheduleVideos = (
     // 3 more at 21:00 on Wednesday, so 4 streams start at the same time
     ...Array.from({ length: 3 }, () => weekStart.add({ days: 3, hours: 21 })),
   ];
-  // 8 more on Thursday, from 20:00 every 5 minutes, so the streams that
-  // overlap crowd the schedule with the one at 21:00
-  const crowdedStarts = Array.from({ length: 8 }, (_, index) =>
-    weekStart.add({ days: 4, hours: 20, minutes: index * 5 })
-  );
+  // Keep this group in the previous week so the live stream cannot overlap it.
+  const lastThursday = weekStart.subtract({ days: 3 });
+  const crowdedStarts = [
+    ...Array.from({ length: 8 }, (_, index) =>
+      lastThursday.add({ hours: 20, minutes: index * 5 })
+    ),
+    lastThursday.add({ hours: 21 }),
+  ];
   const getStatus = (start: Temporal.ZonedDateTime) =>
     Temporal.ZonedDateTime.compare(start, now) < 0
       ? ("ENDED" as const)
