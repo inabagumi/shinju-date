@@ -14,9 +14,13 @@ import { submitFeedback } from "./actions";
 vi.mock(import("botid/server"), () => ({
   checkBotId: vi.fn<typeof checkBotId>().mockResolvedValue({
     bypassed: false,
+    classificationCategory: undefined,
+    classificationReason: undefined,
     isBot: false,
     isHuman: true,
     isVerifiedBot: false,
+    verifiedBotCategory: undefined,
+    verifiedBotName: undefined,
   }),
 }));
 
