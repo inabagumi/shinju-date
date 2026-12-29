@@ -3,7 +3,8 @@ import type { Locator, Page } from "@playwright/test";
 
 // Seeded by the MSW mock data (packages/msw-handlers): a stream on air now,
 // 2 streams on each day of the current week (one of them at 21:00 in Japan),
-// 1 in each of the previous and the next weeks, and 2 from 23:30 that cross
+// 1 standalone stream in each of the previous and next weeks, plus a group
+// of overlapping streams last Thursday, and 2 from 23:30 that cross
 // 00:00. The title is `【スケジュール】ただいま配信中`, and the item shows it
 // without the label in 【】
 const LIVE_VIDEO_TITLE = "ただいま配信中";
@@ -447,11 +448,13 @@ test.describe("Schedule page", () => {
       page,
     }) => {
       await page.setViewportSize({ height: 900, width });
-      await page.goto("/schedule");
+      const currentWeekStart = await getCurrentWeekStart(page);
+
+      await page.goto(`/schedule/${addDays(currentWeekStart, -7)}`);
       await expect(getItems(page).first()).toBeVisible();
 
-      // 8 streams start on Thursday of the current week from 20:00 every 5
-      // minutes, and 1 more at 21:00
+      // 8 streams start last Thursday from 20:00 every 5 minutes, and 1 more
+      // at 21:00. The live stream is seeded in the current week.
       const thursday = getDays(page).nth(4);
       const starts = [
         ...Array.from(
