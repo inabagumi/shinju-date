@@ -34,7 +34,7 @@
     "stylelint-config-standard": "41.1.0",
     "stylelint-order": "9.0.0",
     "supabase": "3.8.0",
-    "turbo": "2.11.17",
+    "turbo": "2.11.18",
     "typescript": "catalog:",
     "ultracite": "8.4.2",
     "vitest": "catalog:"
