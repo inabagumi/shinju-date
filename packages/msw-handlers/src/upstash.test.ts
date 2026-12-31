@@ -46,7 +46,7 @@ describe("Upstash Redis Handlers", () => {
       });
       const data = (await response.json()) as { result: unknown };
 
-      expect(response.ok).toBeTruthy();
+      expect(response.ok).toBe(true);
       expect(data.result).toBe("PONG");
     });
   });
@@ -66,9 +66,9 @@ describe("Upstash Redis Handlers", () => {
       });
       const data = (await response.json()) as { result: unknown };
 
-      expect(response.ok).toBeTruthy();
+      expect(response.ok).toBe(true);
       expect(data.result).toBeDefined();
-      expect(Array.isArray(data.result)).toBeTruthy();
+      expect(Array.isArray(data.result)).toBe(true);
     });
   });
 
@@ -179,7 +179,7 @@ describe("Upstash Redis Handlers", () => {
       expect(videoScores.size).toBeGreaterThan(0);
 
       for (const id of videoScores.keys()) {
-        expect(visibleVideoIds.has(id)).toBeTruthy();
+        expect(visibleVideoIds.has(id)).toBe(true);
       }
     });
 
@@ -207,7 +207,7 @@ describe("Upstash Redis Handlers", () => {
       expect(talentScores).toStrictEqual(expected);
 
       for (const id of talentScores.keys()) {
-        expect(talentIds.has(id)).toBeTruthy();
+        expect(talentIds.has(id)).toBe(true);
       }
     });
   });
@@ -231,7 +231,7 @@ describe("Upstash Redis Handlers", () => {
       });
       const data = await response.json();
 
-      expect(response.ok).toBeTruthy();
+      expect(response.ok).toBe(true);
       expect(data).toHaveLength(2);
       expect(data).toMatchObject([{ result: "PONG" }, {}]);
     });
@@ -247,7 +247,7 @@ describe("Upstash Redis Handlers", () => {
       });
       const setData = (await setResponse.json()) as { result: unknown };
 
-      expect(setResponse.ok).toBeTruthy();
+      expect(setResponse.ok).toBe(true);
       expect(setData.result).toBe("OK");
 
       // Test GET
@@ -258,7 +258,7 @@ describe("Upstash Redis Handlers", () => {
       });
       const getData = (await getResponse.json()) as { result: unknown };
 
-      expect(getResponse.ok).toBeTruthy();
+      expect(getResponse.ok).toBe(true);
       expect(getData.result).toBe("test:value");
     });
   });

@@ -1078,7 +1078,7 @@ describe(getBackfillJobId, () => {
 describe("the transitions of the jobs", () => {
   it("lets a job be requested again from any status", () => {
     for (const status of ["done", "failed", "pending", "running"] as const) {
-      expect(canTransition("enqueue", status)).toBeTruthy();
+      expect(canTransition("enqueue", status)).toBe(true);
     }
   });
 
@@ -1089,18 +1089,18 @@ describe("the transitions of the jobs", () => {
       "recordPage",
       "requeue",
     ] as const) {
-      expect(canTransition(operation, "running")).toBeTruthy();
+      expect(canTransition(operation, "running")).toBe(true);
 
       for (const status of ["done", "failed", "pending"] as const) {
-        expect(canTransition(operation, status)).toBeFalsy();
+        expect(canTransition(operation, status)).toBe(false);
       }
     }
   });
 
   it("does not hand out a job that finished", () => {
-    expect(canTransition("claim", "pending")).toBeTruthy();
-    expect(canTransition("claim", "done")).toBeFalsy();
-    expect(canTransition("claim", "failed")).toBeFalsy();
+    expect(canTransition("claim", "pending")).toBe(true);
+    expect(canTransition("claim", "done")).toBe(false);
+    expect(canTransition("claim", "failed")).toBe(false);
   });
 
   it("names the status each operation moves a job to", () => {

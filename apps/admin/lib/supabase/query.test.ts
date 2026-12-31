@@ -38,20 +38,20 @@ describe("supabase/query", () => {
 
   describe(isNotFoundError, () => {
     it("should be true when no row matches", () => {
-      expect(isNotFoundError(noRows)).toBeTruthy();
+      expect(isNotFoundError(noRows)).toBe(true);
     });
 
     it("should be true when the ID is not in the form of a UUID", () => {
-      expect(isNotFoundError(invalidId)).toBeTruthy();
+      expect(isNotFoundError(invalidId)).toBe(true);
     });
 
     it("should be false for other errors", () => {
-      expect(isNotFoundError(connectionError)).toBeFalsy();
+      expect(isNotFoundError(connectionError)).toBe(false);
     });
 
     it("should be false without an error", () => {
-      expect(isNotFoundError(null)).toBeFalsy();
-      expect(isNotFoundError(undefined)).toBeFalsy();
+      expect(isNotFoundError(null)).toBe(false);
+      expect(isNotFoundError(undefined)).toBe(false);
     });
   });
 

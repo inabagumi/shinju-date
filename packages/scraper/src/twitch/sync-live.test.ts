@@ -242,9 +242,9 @@ describe(syncTwitchLive, () => {
     const changed = await syncTwitchLive(createContext(fetcher));
 
     expect(changed).toBe(0);
-    expect(
-      supabase.requests.every((request) => request.method === "GET")
-    ).toBeTruthy();
+    expect(supabase.requests.every((request) => request.method === "GET")).toBe(
+      true
+    );
     expect(getRecentVideos).not.toHaveBeenCalled();
   });
 

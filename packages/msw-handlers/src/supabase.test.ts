@@ -33,7 +33,7 @@ const searchVideoTitles = async (query: string) => {
     }
   );
 
-  expect(response.ok).toBeTruthy();
+  expect(response.ok).toBe(true);
 
   return ((await response.json()) as { title: string }[]).map(
     (video) => video.title
@@ -55,7 +55,7 @@ const searchVideoKinds = async (videoKinds?: string[]) => {
     }
   );
 
-  expect(response.ok).toBeTruthy();
+  expect(response.ok).toBe(true);
 
   return new Set(
     ((await response.json()) as { video_kind: string }[]).map(
@@ -72,7 +72,7 @@ const postJson = async (url: string, body: object) => {
     method: "POST",
   });
 
-  expect(response.ok).toBeTruthy();
+  expect(response.ok).toBe(true);
 
   return (await response.json()) as unknown;
 };
@@ -88,7 +88,7 @@ const suggest = async (query: string) => {
     }
   );
 
-  expect(response.ok).toBeTruthy();
+  expect(response.ok).toBe(true);
 
   return (await response.json()) as { priority: number; term: string }[];
 };
@@ -209,8 +209,8 @@ describe("Supabase Handlers", () => {
       );
       const data = (await response.json()) as unknown[];
 
-      expect(response.ok).toBeTruthy();
-      expect(Array.isArray(data)).toBeTruthy();
+      expect(response.ok).toBe(true);
+      expect(Array.isArray(data)).toBe(true);
       expect(data).toHaveLength(2);
       expect(data[0]).toHaveProperty("id");
       expect(data[0]).toHaveProperty("title");
@@ -222,8 +222,8 @@ describe("Supabase Handlers", () => {
       );
       const data = (await response.json()) as unknown[];
 
-      expect(response.ok).toBeTruthy();
-      expect(Array.isArray(data)).toBeTruthy();
+      expect(response.ok).toBe(true);
+      expect(Array.isArray(data)).toBe(true);
       // The relation handling should return thumbnails for videos that have them
       expect(data[0]).toStrictEqual({
         id: expect.any(String),
@@ -254,7 +254,7 @@ describe("Supabase Handlers", () => {
         youtube_video: unknown;
       }[];
 
-      expect(response.ok).toBeTruthy();
+      expect(response.ok).toBe(true);
       expect({
         twitch: data.some((video) => video.twitch_video),
         youtube: data.some((video) => video.youtube_video),
@@ -316,7 +316,7 @@ describe("Supabase Handlers", () => {
       );
       const data = (await response.json()) as { video: unknown }[];
 
-      expect(response.ok).toBeTruthy();
+      expect(response.ok).toBe(true);
       expect(data[0]?.video).toStrictEqual(
         expect.objectContaining({
           id: expect.any(String),
@@ -358,7 +358,7 @@ describe("Supabase Handlers", () => {
       );
       const data = (await response.json()) as { id: string }[];
 
-      expect(response.ok).toBeTruthy();
+      expect(response.ok).toBe(true);
       expect(data.map((video) => video.id).toSorted()).toStrictEqual(
         ids.toSorted()
       );
@@ -424,7 +424,7 @@ describe("Supabase Handlers", () => {
       )) as { id: string; video_kind: string }[];
 
       expect(data.length).toBeGreaterThan(0);
-      expect(data.every((video) => video.video_kind !== "short")).toBeTruthy();
+      expect(data.every((video) => video.video_kind !== "short")).toBe(true);
     });
 
     it("should seed at least one hidden video", async () => {
@@ -486,13 +486,13 @@ describe("Supabase Handlers", () => {
         );
 
         for (const { id } of targets) {
-          expect(visibleById.get(id)).toBeFalsy();
+          expect(visibleById.get(id)).toBe(false);
         }
         for (const { id } of untouched) {
-          expect(visibleById.get(id)).toBeTruthy();
+          expect(visibleById.get(id)).toBe(true);
         }
 
-        expect(visibleById.get(hiddenVideo?.id ?? "")).toBeFalsy();
+        expect(visibleById.get(hiddenVideo?.id ?? "")).toBe(false);
       } finally {
         await setVisible(
           [hiddenVideo, ...targets].map((video) => video?.id ?? ""),
@@ -1212,7 +1212,7 @@ describe("Supabase Handlers", () => {
         profile_image: unknown;
       }[];
 
-      expect(response.ok).toBeTruthy();
+      expect(response.ok).toBe(true);
       expect(data.length).toBeGreaterThan(1);
 
       const withIcon = data.filter((channel) => channel.profile_image);
@@ -1248,17 +1248,17 @@ describe("Supabase Handlers", () => {
         } | null;
       }[];
 
-      expect(response.ok).toBeTruthy();
+      expect(response.ok).toBe(true);
 
       const channels = data.map(
         (video) => video.youtube_video?.youtube_channel
       );
 
-      expect(channels.every((channel) => channel?.name)).toBeTruthy();
-      expect(channels.some((channel) => channel?.profile_image)).toBeTruthy();
-      expect(
-        channels.some((channel) => channel?.profile_image === null)
-      ).toBeTruthy();
+      expect(channels.every((channel) => channel?.name)).toBe(true);
+      expect(channels.some((channel) => channel?.profile_image)).toBe(true);
+      expect(channels.some((channel) => channel?.profile_image === null)).toBe(
+        true
+      );
     });
 
     it("should apply the select of search_videos_v4", async () => {
@@ -1274,7 +1274,7 @@ describe("Supabase Handlers", () => {
           }
         );
 
-        expect(response.ok).toBeTruthy();
+        expect(response.ok).toBe(true);
 
         return (await response.json()) as Record<string, unknown>[];
       };
@@ -1311,7 +1311,7 @@ describe("Supabase Handlers", () => {
       );
       const data = await response.json();
 
-      expect(response.ok).toBeTruthy();
+      expect(response.ok).toBe(true);
       expect(data).toStrictEqual([{ path: expect.stringMatching(/\.webp$/u) }]);
     });
 
@@ -1330,7 +1330,7 @@ describe("Supabase Handlers", () => {
 
       const imageResponse = await fetch(signedURL);
 
-      expect(imageResponse.ok).toBeTruthy();
+      expect(imageResponse.ok).toBe(true);
       expect(imageResponse.headers.get("content-type")).toBe("image/svg+xml");
       await expect(imageResponse.text()).resolves.toContain(
         'width="256" height="256"'
@@ -1342,7 +1342,7 @@ describe("Supabase Handlers", () => {
         "https://fake.supabase.test/storage/v1/object/profile-images/youtube/UC1/a.webp"
       );
 
-      expect(response.ok).toBeTruthy();
+      expect(response.ok).toBe(true);
       expect(response.headers.get("content-type")).toBe("image/svg+xml");
       await expect(response.text()).resolves.toContain("<rect");
     });
@@ -1490,7 +1490,7 @@ describe("Supabase Handlers", () => {
         }
       );
 
-      expect(response.ok).toBeTruthy();
+      expect(response.ok).toBe(true);
 
       return (await response.json()) as VideoRow[];
     };
@@ -1506,8 +1506,8 @@ describe("Supabase Handlers", () => {
         video: { platform: string; status: string };
       }[];
 
-      expect(response.ok).toBeTruthy();
-      expect(data.every((row) => row.video.platform === "twitch")).toBeTruthy();
+      expect(response.ok).toBe(true);
+      expect(data.every((row) => row.video.platform === "twitch")).toBe(true);
       expect(new Set(data.map((row) => row.type))).toStrictEqual(
         new Set(["archive", "clip", "highlight", "upload", null])
       );
@@ -1527,7 +1527,7 @@ describe("Supabase Handlers", () => {
       );
       const data = (await response.json()) as VideoRow[];
 
-      expect(response.ok).toBeTruthy();
+      expect(response.ok).toBe(true);
 
       const twitchVideos = data.filter((video) => video.platform === "twitch");
 
@@ -1582,7 +1582,7 @@ describe("Supabase Handlers", () => {
       )) as { id: string; twitch_videos: { id: string }[] }[];
 
       expect(users).toHaveLength(2);
-      expect(users.every((user) => user.twitch_videos.length > 0)).toBeTruthy();
+      expect(users.every((user) => user.twitch_videos.length > 0)).toBe(true);
 
       const [user] = users;
       const response = await fetch(
@@ -1602,7 +1602,7 @@ describe("Supabase Handlers", () => {
       );
       expect(
         data.some((video) => video.twitch_video?.twitch_user?.twitch_login_name)
-      ).toBeTruthy();
+      ).toBe(true);
 
       // The Twitch videos are among the latest up to now, so the first page
       // shows them. Upcoming streams of the schedule come later than now.
@@ -1619,9 +1619,9 @@ describe("Supabase Handlers", () => {
           p_until: now.toString(),
         });
 
-        expect(
-          firstPage.some((video) => video.platform === "twitch")
-        ).toBeTruthy();
+        expect(firstPage.some((video) => video.platform === "twitch")).toBe(
+          true
+        );
       } finally {
         await seedCollections();
       }
@@ -1636,8 +1636,8 @@ describe("Supabase Handlers", () => {
         data.every(
           (video) => Temporal.Instant.compare(video.published_at, until) < 0
         )
-      ).toBeTruthy();
-      expect(data.some((video) => video.status === "UPCOMING")).toBeFalsy();
+      ).toBe(true);
+      expect(data.some((video) => video.status === "UPCOMING")).toBe(false);
     });
 
     it("should search only videos of the given talents", async () => {
@@ -1648,9 +1648,9 @@ describe("Supabase Handlers", () => {
       });
 
       expect(data.length).toBeGreaterThan(0);
-      expect(
-        data.every((row) => row.talent.id === video?.talent.id)
-      ).toBeTruthy();
+      expect(data.every((row) => row.talent.id === video?.talent.id)).toBe(
+        true
+      );
     });
 
     it("should search only videos whose titles match the query", async () => {
@@ -1685,7 +1685,7 @@ describe("Supabase Handlers", () => {
       );
       const data = (await response.json()) as VideoRow[];
 
-      expect(response.ok).toBeTruthy();
+      expect(response.ok).toBe(true);
       expect(data.find((video) => video.platform === "twitch")).toMatchObject({
         twitch_video: {
           twitch_user: { twitch_login_name: expect.any(String) },
@@ -1763,7 +1763,7 @@ describe("Supabase Handlers", () => {
           }
         );
 
-        expect(response.ok).toBeTruthy();
+        expect(response.ok).toBe(true);
 
         return ((await response.json()) as { id: string }[]).map(
           (video) => video.id
@@ -2072,7 +2072,7 @@ describe("Supabase Handlers", () => {
         }
       );
 
-      expect(response.ok).toBeTruthy();
+      expect(response.ok).toBe(true);
       await expect(response.json()).resolves.toBe(2);
     });
   });
@@ -2147,9 +2147,9 @@ describe("Supabase Handlers", () => {
           .toSorted()
           .toReversed()
       );
-      expect(
-        rows.every((row) => typeof row.talents?.name === "string")
-      ).toBeTruthy();
+      expect(rows.every((row) => typeof row.talents?.name === "string")).toBe(
+        true
+      );
     });
 
     it("should return only the latest job of each account", async () => {
@@ -2258,7 +2258,7 @@ describe("Supabase Handlers", () => {
 
       const unread = await listFeatureRequests("&is_read=eq.false");
 
-      expect(unread.some((row) => row.id === latest?.id)).toBeTruthy();
+      expect(unread.some((row) => row.id === latest?.id)).toBe(true);
 
       const detail = await fetch(`${url}?select=*&id=eq.${latest?.id}`, {
         headers: { accept: "application/vnd.pgrst.object+json" },
@@ -2369,9 +2369,9 @@ describe("Supabase Handlers", () => {
           .toSorted()
           .toReversed()
       );
-      expect(
-        logs.every((log) => log.user_email === "admin@example.com")
-      ).toBeTruthy();
+      expect(logs.every((log) => log.user_email === "admin@example.com")).toBe(
+        true
+      );
     });
 
     it("should apply the limit, offset and sort direction", async () => {
@@ -2496,7 +2496,7 @@ describe("Supabase Handlers", () => {
       );
       const data = await response.json();
 
-      expect(response.ok).toBeTruthy();
+      expect(response.ok).toBe(true);
       expect(data).toHaveLength(1);
     });
   });
@@ -2518,7 +2518,7 @@ describe("Supabase Handlers", () => {
       expect(response.headers.get("content-type")).toContain(
         "application/vnd.pgrst.object+json"
       );
-      expect(Array.isArray(data)).toBeFalsy();
+      expect(Array.isArray(data)).toBe(false);
       expect(data).toMatchObject({ id: video.id, title: video.title });
       expect(data.talent).toHaveProperty("name");
     });
@@ -2594,7 +2594,7 @@ describe("Supabase Handlers", () => {
         "https://fake.supabase.test/rest/v1/videos?limit=1"
       );
 
-      expect(Array.isArray(await response.json())).toBeTruthy();
+      expect(Array.isArray(await response.json())).toBe(true);
     });
   });
 
@@ -2609,7 +2609,7 @@ describe("Supabase Handlers", () => {
         );
         const data = (await response.json()) as { signedURL: string };
 
-        expect(response.ok).toBeTruthy();
+        expect(response.ok).toBe(true);
         expect(data).toHaveProperty("signedURL");
         expect(data.signedURL).toContain(
           "https://fake.supabase.test/storage/v1/object/public/thumbnails/test.jpg"
@@ -2625,7 +2625,7 @@ describe("Supabase Handlers", () => {
         );
         const data = (await response.json()) as { signedURL: string };
 
-        expect(response.ok).toBeTruthy();
+        expect(response.ok).toBe(true);
         expect(data).toHaveProperty("signedURL");
         expect(data.signedURL).toContain(
           "https://fake.supabase.test/storage/v1/object/public/thumbnails/subfolder/test.jpg"
@@ -2639,7 +2639,7 @@ describe("Supabase Handlers", () => {
           "https://fake.supabase.test/storage/v1/object/public/thumbnails/test.jpg"
         );
 
-        expect(response.ok).toBeTruthy();
+        expect(response.ok).toBe(true);
         expect(response.headers.get("content-type")).toBe("image/svg+xml");
 
         const text = await response.text();
@@ -2652,7 +2652,7 @@ describe("Supabase Handlers", () => {
           "https://fake.supabase.test/storage/v1/object/public/thumbnails/subfolder/test.jpg"
         );
 
-        expect(response.ok).toBeTruthy();
+        expect(response.ok).toBe(true);
         expect(response.headers.get("content-type")).toBe("image/svg+xml");
 
         const text = await response.text();
@@ -2666,7 +2666,7 @@ describe("Supabase Handlers", () => {
           "https://fake.supabase.test/storage/v1/object/public/thumbnails/thumbnails/uuid-123.jpg"
         );
 
-        expect(response.ok).toBeTruthy();
+        expect(response.ok).toBe(true);
         expect(response.headers.get("content-type")).toBe("image/svg+xml");
 
         const text = await response.text();

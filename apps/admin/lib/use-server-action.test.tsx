@@ -211,7 +211,7 @@ describe(useServerAction, () => {
     );
     const { result } = renderServerAction(action);
 
-    expect(result.current.isPending).toBeFalsy();
+    expect(result.current.isPending).toBe(false);
 
     let pending: Promise<unknown> = Promise.resolve();
     act(() => {
@@ -219,7 +219,7 @@ describe(useServerAction, () => {
     });
 
     await waitFor(() => {
-      expect(result.current.isPending).toBeTruthy();
+      expect(result.current.isPending).toBe(true);
     });
 
     await act(async () => {
@@ -227,7 +227,7 @@ describe(useServerAction, () => {
       await pending;
     });
 
-    expect(result.current.isPending).toBeFalsy();
+    expect(result.current.isPending).toBe(false);
   });
 
   it("throws when used outside ActionToastProvider", () => {

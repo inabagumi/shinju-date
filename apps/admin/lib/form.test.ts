@@ -134,7 +134,7 @@ describe(zodErrorToFormState, () => {
     });
     const result = schema.safeParse({ password: "abc" });
 
-    expect(result.success).toBeFalsy();
+    expect(result.success).toBe(false);
     expect(zodErrorToFormState(result.error as z.ZodError)).toStrictEqual({
       errors: {
         password: ["8文字以上入力してください。", "数字を含めてください。"],
@@ -149,7 +149,7 @@ describe(zodErrorToFormState, () => {
     });
     const result = schema.safeParse({ id: "invalid", name: "" });
 
-    expect(result.success).toBeFalsy();
+    expect(result.success).toBe(false);
     expect(
       zodErrorToFormState(result.error as z.ZodError, { hiddenFields: ["id"] })
     ).toStrictEqual({
@@ -168,7 +168,7 @@ describe(zodErrorToFormState, () => {
     });
     const result = schema.safeParse({ id: "invalid", status: "unknown" });
 
-    expect(result.success).toBeFalsy();
+    expect(result.success).toBe(false);
     expect(
       zodErrorToFormState(result.error as z.ZodError, {
         hiddenFields: ["id", "status"],

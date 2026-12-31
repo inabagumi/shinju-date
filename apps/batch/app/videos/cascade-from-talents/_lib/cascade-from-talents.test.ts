@@ -143,7 +143,7 @@ describe(cascadeVideosFromTalents, () => {
           call.method === "not" &&
           call.args[0] === "talents.deleted_at"
       )
-    ).toBeTruthy();
+    ).toBe(true);
   });
 
   it("counts only the videos the function soft-deleted", async () => {
@@ -202,7 +202,7 @@ describe(cascadeVideosFromTalents, () => {
           call.args[0] === "deleted_reason" &&
           call.args[1] === "talent_deleted"
       )
-    ).toBeTruthy();
+    ).toBe(true);
 
     // Active talent: talents.deleted_at IS NULL
     expect(
@@ -213,7 +213,7 @@ describe(cascadeVideosFromTalents, () => {
           call.args[0] === "talents.deleted_at" &&
           call.args[1] === null
       )
-    ).toBeTruthy();
+    ).toBe(true);
   });
 
   it("returns zeros when there is nothing to process", async () => {

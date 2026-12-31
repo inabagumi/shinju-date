@@ -108,7 +108,7 @@ describe(ContactForm, () => {
     await submit(container);
 
     expect(getTypeSelect().value).toBe("other");
-    expect(getReplyCheckbox().checked).toBeFalsy();
+    expect(getReplyCheckbox().checked).toBe(false);
     expect(queryEmailInput()).toBeNull();
     expect(getMessageTextarea().value).toBe("動画が表示されません");
   });

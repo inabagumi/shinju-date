@@ -40,7 +40,7 @@ describe("termSchema.parse", () => {
   it.each([[""], ["   "], [undefined]])("requires the term for %j", (term) => {
     const result = termSchema.safeParse({ term });
 
-    expect(result.success).toBeFalsy();
+    expect(result.success).toBe(false);
     expect(
       result.error?.issues.map(({ message, path }) => [path.join("."), message])
     ).toStrictEqual([["term", "用語を入力してください。"]]);
@@ -60,7 +60,7 @@ describe("updateTermSchema.parse", () => {
   it.each([[""], ["not-a-uuid"], [undefined]])("rejects %j as the ID", (id) => {
     const result = updateTermSchema.safeParse({ id, term: "配信" });
 
-    expect(result.success).toBeFalsy();
+    expect(result.success).toBe(false);
     expect(
       result.error?.issues.map(({ message, path }) => [path.join("."), message])
     ).toStrictEqual([["id", "有効なIDではありません。"]]);

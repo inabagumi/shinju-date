@@ -25,6 +25,6 @@ describe(createEntityNameFromMessage, () => {
     const name = createEntityNameFromMessage(`${"a".repeat(39)}😀😀`);
 
     expect(name).toBe(`${"a".repeat(39)}😀`);
-    expect(name.isWellFormed()).toBeTruthy();
+    expect(name.isWellFormed()).toBe(true);
   });
 });

@@ -85,10 +85,10 @@ describe(syncYouTubeChannelIconSafely, () => {
 
 describe(hasProfileImageChanged, () => {
   it("is true only when the icon was written", () => {
-    expect(hasProfileImageChanged("created")).toBeTruthy();
-    expect(hasProfileImageChanged("replaced")).toBeTruthy();
-    expect(hasProfileImageChanged("removed")).toBeTruthy();
-    expect(hasProfileImageChanged("unchanged")).toBeFalsy();
-    expect(hasProfileImageChanged(null)).toBeFalsy();
+    expect(hasProfileImageChanged("created")).toBe(true);
+    expect(hasProfileImageChanged("replaced")).toBe(true);
+    expect(hasProfileImageChanged("removed")).toBe(true);
+    expect(hasProfileImageChanged("unchanged")).toBe(false);
+    expect(hasProfileImageChanged(null)).toBe(false);
   });
 });

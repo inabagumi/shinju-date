@@ -231,7 +231,7 @@ describe("runCronJob", () => {
 
     expect(response.status).toBe(204);
     expect(ttl).toBe(130);
-    expect(redis.values.has(LOCK_KEY)).toBeFalsy();
+    expect(redis.values.has(LOCK_KEY)).toBe(false);
   });
 
   it("locks each job separately", async () => {
@@ -373,7 +373,7 @@ describe("verifyCronRequest", () => {
 
     const result = verifyCronRequest(request, { cronSecure: "secret-token" });
 
-    expect(result).toBeTruthy();
+    expect(result).toBe(true);
   });
 
   it("should return false when Authorization header is missing", () => {
@@ -381,7 +381,7 @@ describe("verifyCronRequest", () => {
 
     const result = verifyCronRequest(request, { cronSecure: "secret-token" });
 
-    expect(result).toBeFalsy();
+    expect(result).toBe(false);
   });
 
   it("should return false when Authorization type is not Bearer", () => {
@@ -393,7 +393,7 @@ describe("verifyCronRequest", () => {
 
     const result = verifyCronRequest(request, { cronSecure: "secret-token" });
 
-    expect(result).toBeFalsy();
+    expect(result).toBe(false);
   });
 
   it("should return false when credentials do not match", () => {
@@ -405,7 +405,7 @@ describe("verifyCronRequest", () => {
 
     const result = verifyCronRequest(request, { cronSecure: "secret-token" });
 
-    expect(result).toBeFalsy();
+    expect(result).toBe(false);
   });
 
   it("should handle extra whitespace in Authorization header", () => {
@@ -417,6 +417,6 @@ describe("verifyCronRequest", () => {
 
     const result = verifyCronRequest(request, { cronSecure: "secret-token" });
 
-    expect(result).toBeTruthy();
+    expect(result).toBe(true);
   });
 });

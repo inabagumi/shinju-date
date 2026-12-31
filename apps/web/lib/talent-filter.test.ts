@@ -22,15 +22,15 @@ describe(normalizeTalentIds, () => {
 
 describe(hasInvalidTalentId, () => {
   it("should accept missing values and UUIDs", () => {
-    expect(hasInvalidTalentId(undefined)).toBeFalsy();
-    expect(hasInvalidTalentId([])).toBeFalsy();
-    expect(hasInvalidTalentId([TALENT_A, TALENT_B.toUpperCase()])).toBeFalsy();
+    expect(hasInvalidTalentId(undefined)).toBe(false);
+    expect(hasInvalidTalentId([])).toBe(false);
+    expect(hasInvalidTalentId([TALENT_A, TALENT_B.toUpperCase()])).toBe(false);
   });
 
   it("should find the values that are not UUIDs", () => {
-    expect(hasInvalidTalentId("abc")).toBeTruthy();
-    expect(hasInvalidTalentId([""])).toBeTruthy();
-    expect(hasInvalidTalentId([TALENT_A, `${TALENT_B}x`])).toBeTruthy();
+    expect(hasInvalidTalentId("abc")).toBe(true);
+    expect(hasInvalidTalentId([""])).toBe(true);
+    expect(hasInvalidTalentId([TALENT_A, `${TALENT_B}x`])).toBe(true);
   });
 });
 

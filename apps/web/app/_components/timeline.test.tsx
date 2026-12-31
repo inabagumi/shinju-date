@@ -143,7 +143,7 @@ describe(Timeline, () => {
       // oxlint-disable-next-line eslint/no-bitwise -- compareDocumentPosition returns a bit mask
       heading.compareDocumentPosition(card as HTMLElement) &
         Node.DOCUMENT_POSITION_FOLLOWING
-    ).toBeTruthy();
+    ).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     expect(within(heading).getByText("11/16（月）")).toHaveAttribute(
       "dateTime",
       "2026-11-16"

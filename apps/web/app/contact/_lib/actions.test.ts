@@ -101,7 +101,7 @@ describe("submitContactForm()", () => {
       })
     );
 
-    expect(result.success).toBeFalsy();
+    expect(result.success).toBe(false);
     expect(result.fieldErrors?.email).toBe(
       "メールアドレスの形式が正しくありません"
     );
@@ -117,7 +117,7 @@ describe("submitContactForm()", () => {
       })
     );
 
-    expect(result.success).toBeFalsy();
+    expect(result.success).toBe(false);
     expect(result.fieldErrors?.email).toBe(
       "返信を希望する場合はメールアドレスが必須です"
     );
@@ -187,7 +187,7 @@ describe("submitContactForm()", () => {
       })
     );
 
-    expect(result.success).toBeTruthy();
+    expect(result.success).toBe(true);
 
     const [options] = sendEmail.mock.calls[0] ?? [];
 

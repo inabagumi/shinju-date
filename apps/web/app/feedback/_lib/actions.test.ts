@@ -75,7 +75,7 @@ describe("submitFeedback()", () => {
       createFormData({ message: "  検索機能がほしい  " })
     );
 
-    expect(result.success).toBeTruthy();
+    expect(result.success).toBe(true);
     expect(result.values).toBeUndefined();
     expect(featureRequests.findMany()).toStrictEqual([
       expect.objectContaining({
@@ -95,7 +95,7 @@ describe("submitFeedback()", () => {
       createFormData({ message: "  検索機能がほしい  " })
     );
 
-    expect(result.success).toBeFalsy();
+    expect(result.success).toBe(false);
     expect(result.error).toBeDefined();
     expect(result.values).toStrictEqual({ message: "  検索機能がほしい  " });
     expect(storedMessages()).toStrictEqual([]);
@@ -110,7 +110,7 @@ describe("submitFeedback()", () => {
       createFormData({ message: "検索機能がほしい" })
     );
 
-    expect(result.success).toBeFalsy();
+    expect(result.success).toBe(false);
     expect(result.values).toStrictEqual({ message: "検索機能がほしい" });
   });
 });

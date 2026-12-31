@@ -36,7 +36,7 @@ describe("talentNameSchema.parse", () => {
   it.each([[""], ["   "], [undefined]])("should require %j", (input) => {
     const result = talentNameSchema.safeParse(input);
 
-    expect(result.success).toBeFalsy();
+    expect(result.success).toBe(false);
     expect(result.error?.issues[0]?.message).toBe(
       "タレント名を入力してください。"
     );
@@ -81,7 +81,7 @@ describe("talentReadingSchema.parse", () => {
   ])("should reject %j", (input) => {
     const result = talentReadingSchema.safeParse(input);
 
-    expect(result.success).toBeFalsy();
+    expect(result.success).toBe(false);
     expect(result.error?.issues[0]?.message).toBe(
       "読み仮名はひらがなと長音符（ー）で入力してください。"
     );
@@ -106,7 +106,7 @@ describe("talentThemeColorSchema.parse", () => {
     (input) => {
       const result = talentThemeColorSchema.safeParse(input);
 
-      expect(result.success).toBeFalsy();
+      expect(result.success).toBe(false);
       expect(result.error?.issues[0]?.message).toBe(
         "カラーコードは#RRGGBB形式で入力してください（例: #FF5733）"
       );

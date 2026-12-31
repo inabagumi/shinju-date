@@ -37,9 +37,7 @@ describe("announcementSchema.safeParse", () => {
       start_at: "2026-01-01T09:00:00+09:00",
     });
 
-    expect(
-      result.start_at.equals(Temporal.Instant.from(START_AT))
-    ).toBeTruthy();
+    expect(result.start_at.equals(Temporal.Instant.from(START_AT))).toBe(true);
   });
 
   it.each([

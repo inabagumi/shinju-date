@@ -13,15 +13,15 @@ describe(isFilteredYouTubePlaylistItem, () => {
       isFilteredYouTubePlaylistItem({
         contentDetails: { videoId: "dQw4w9WgXcQ" },
       })
-    ).toBeTruthy();
+    ).toBe(true);
   });
 
   it("rejects a playlist item without a video ID", () => {
-    expect(isFilteredYouTubePlaylistItem({ contentDetails: {} })).toBeFalsy();
+    expect(isFilteredYouTubePlaylistItem({ contentDetails: {} })).toBe(false);
     expect(
       isFilteredYouTubePlaylistItem({ contentDetails: { videoId: null } })
-    ).toBeFalsy();
-    expect(isFilteredYouTubePlaylistItem({})).toBeFalsy();
+    ).toBe(false);
+    expect(isFilteredYouTubePlaylistItem({})).toBe(false);
   });
 });
 

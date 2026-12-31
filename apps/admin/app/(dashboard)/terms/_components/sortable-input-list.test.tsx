@@ -127,7 +127,7 @@ describe(SortableInputList, () => {
 
     fireEvent.click(screen.getByRole("button", { name: "読み方を追加" }));
 
-    expect(submitted).toBeFalsy();
+    expect(submitted).toBe(false);
   });
 
   describe("pasting", () => {
@@ -140,7 +140,7 @@ describe(SortableInputList, () => {
       );
 
       // 既定の貼り付けを止め、1行目を貼り付けた入力欄に、残りをその後ろに入れる
-      expect(event).toBeFalsy();
+      expect(event).toBe(false);
       expect(getInputValues()).toStrictEqual([
         "しんじゅ",
         "シンジュ",
@@ -162,7 +162,7 @@ describe(SortableInputList, () => {
 
       const event = paste(getInputs()[0] as HTMLInputElement, "  \n\n  ");
 
-      expect(event).toBeFalsy();
+      expect(event).toBe(false);
       expect(getInputValues()).toStrictEqual(["しんじゅ"]);
     });
 
@@ -171,7 +171,7 @@ describe(SortableInputList, () => {
 
       const event = paste(getInputs()[0] as HTMLInputElement, "シンジュ");
 
-      expect(event).toBeTruthy();
+      expect(event).toBe(true);
       expect(getInputValues()).toStrictEqual(["しんじゅ"]);
     });
   });

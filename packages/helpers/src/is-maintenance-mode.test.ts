@@ -28,7 +28,7 @@ describe(isMaintenanceMode, () => {
   it("returns true when the value is true", async () => {
     const redisClient = createRedisClient(() => Promise.resolve(true));
 
-    await expect(isMaintenanceMode(redisClient)).resolves.toBeTruthy();
+    await expect(isMaintenanceMode(redisClient)).resolves.toBe(true);
   });
 
   it.each([null, false, "true", 1])(
@@ -36,7 +36,7 @@ describe(isMaintenanceMode, () => {
     async (value) => {
       const redisClient = createRedisClient(() => Promise.resolve(value));
 
-      await expect(isMaintenanceMode(redisClient)).resolves.toBeFalsy();
+      await expect(isMaintenanceMode(redisClient)).resolves.toBe(false);
     }
   );
 
@@ -46,7 +46,7 @@ describe(isMaintenanceMode, () => {
       Promise.reject(new Error("unavailable"))
     );
 
-    await expect(isMaintenanceMode(redisClient)).resolves.toBeFalsy();
+    await expect(isMaintenanceMode(redisClient)).resolves.toBe(false);
     expect(consoleError).toHaveBeenCalledWith(
       "Failed to check maintenance mode:",
       expect.any(Error)

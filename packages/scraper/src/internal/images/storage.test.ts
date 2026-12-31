@@ -121,7 +121,7 @@ describe(removeImage, () => {
         image,
         table: "thumbnails",
       })
-    ).resolves.toBeTruthy();
+    ).resolves.toBe(true);
     expect(supabase.written("DELETE", "thumbnails")[0]?.query["id"]).toBe(
       "eq.image-1"
     );
@@ -140,7 +140,7 @@ describe(removeImage, () => {
         image,
         table: "profile_images",
       })
-    ).resolves.toBeFalsy();
+    ).resolves.toBe(false);
     expect(storage.removed).toHaveLength(0);
   });
 

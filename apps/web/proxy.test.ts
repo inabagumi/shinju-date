@@ -61,7 +61,7 @@ describe("config.matcher", () => {
     "/icons",
     "/monitoring-page",
   ])("runs for the page %s", async (path) => {
-    await expect(doesMatch(path)).resolves.toBeTruthy();
+    await expect(doesMatch(path)).resolves.toBe(true);
   });
 
   it.each([
@@ -85,7 +85,7 @@ describe("config.matcher", () => {
     "/monitoring?o=1&p=2",
     "/hero.png",
   ])("does not run for %s", async (path) => {
-    await expect(doesMatch(path)).resolves.toBeFalsy();
+    await expect(doesMatch(path)).resolves.toBe(false);
   });
 });
 

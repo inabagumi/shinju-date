@@ -103,14 +103,14 @@ describe(getVideoUrl, () => {
 
 describe(hasPlatformSource, () => {
   it("is true for a video that can be linked to", () => {
-    expect(hasPlatformSource(createYouTubeVideo())).toBeTruthy();
-    expect(hasPlatformSource(createTwitchVideo())).toBeTruthy();
+    expect(hasPlatformSource(createYouTubeVideo())).toBe(true);
+    expect(hasPlatformSource(createTwitchVideo())).toBe(true);
   });
 
   it("is false for a video that cannot be linked to", () => {
-    expect(
-      hasPlatformSource(createYouTubeVideo({ youtube_video: null }))
-    ).toBeFalsy();
+    expect(hasPlatformSource(createYouTubeVideo({ youtube_video: null }))).toBe(
+      false
+    );
     expect(
       hasPlatformSource(
         createTwitchVideo({
@@ -119,6 +119,6 @@ describe(hasPlatformSource, () => {
           type: null,
         })
       )
-    ).toBeFalsy();
+    ).toBe(false);
   });
 });

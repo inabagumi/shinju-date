@@ -10,7 +10,7 @@ describe("uuidSchema.safeParse", () => {
     "123e4567-e89b-12d3-a456-426614174000",
     "A0EEBC99-9C0B-4EF8-BB6D-6BB9BD380A11",
   ])("accepts %s", (value) => {
-    expect(uuidSchema.safeParse(value).success).toBeTruthy();
+    expect(uuidSchema.safeParse(value).success).toBe(true);
   });
 
   it.each([
@@ -20,7 +20,7 @@ describe("uuidSchema.safeParse", () => {
     "00000000000000000000000000000001",
     "g0000000-0000-0000-0000-000000000001",
   ])("rejects %j", (value) => {
-    expect(uuidSchema.safeParse(value).success).toBeFalsy();
+    expect(uuidSchema.safeParse(value).success).toBe(false);
   });
 });
 
@@ -33,7 +33,7 @@ const uuids = (n: number): string[] =>
 
 describe("uuidListSchema.safeParse", () => {
   it.each([1, 2, MAX_UUID_LIST_LENGTH])("accepts %i ids", (n) => {
-    expect(uuidListSchema.safeParse(uuids(n)).success).toBeTruthy();
+    expect(uuidListSchema.safeParse(uuids(n)).success).toBe(true);
   });
 
   it.each([
@@ -60,6 +60,6 @@ describe("uuidListSchema.safeParse", () => {
     ["a string", "00000000-0000-0000-0000-000000000001"],
     ["null", null],
   ])("rejects %s", (_, value) => {
-    expect(uuidListSchema.safeParse(value).success).toBeFalsy();
+    expect(uuidListSchema.safeParse(value).success).toBe(false);
   });
 });

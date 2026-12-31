@@ -109,8 +109,8 @@ describe("VideoBackfillRunPanel", () => {
   it("shows the progress it was given without fetching it", () => {
     renderPanel(createRun());
 
-    expect(screen.getByText("Alice")).toBeTruthy();
-    expect(screen.getByText("終了")).toBeTruthy();
+    expect(screen.getByText("Alice")).toBeInTheDocument();
+    expect(screen.getByText("終了")).toBeInTheDocument();
     expect(mocks.getVideoBackfillRunAction).not.toHaveBeenCalled();
   });
 
@@ -119,7 +119,7 @@ describe("VideoBackfillRunPanel", () => {
 
     expect(
       screen.getByText("最近の取得漏れチェックはありません。")
-    ).toBeTruthy();
+    ).toBeInTheDocument();
 
     clickRequestButton();
 
@@ -141,14 +141,16 @@ describe("VideoBackfillRunPanel", () => {
       screen.findByText(
         "全タレントの取得漏れチェックを3件キューに追加しました。"
       )
-    ).resolves.toBeTruthy();
+    ).resolves.toBeInTheDocument();
     expect(mocks.requestVideoBackfillRunAction).toHaveBeenCalledOnce();
 
     // The check that was just queued shows up without reloading the page.
     await expect(
       screen.findByRole("button", { name: "実行中" })
-    ).resolves.toBeTruthy();
-    expect(screen.getByText("待機中", { selector: "span" })).toBeTruthy();
+    ).resolves.toBeInTheDocument();
+    expect(
+      screen.getByText("待機中", { selector: "span" })
+    ).toBeInTheDocument();
   });
 
   it("cannot be requested while the latest check is in progress", () => {
@@ -175,8 +177,8 @@ describe("VideoBackfillRunPanel", () => {
       "disabled",
       true
     );
-    expect(screen.getByText("quota exceeded")).toBeTruthy();
-    expect(screen.getByText(/実行中のため除外: 1件/u)).toBeTruthy();
+    expect(screen.getByText("quota exceeded")).toBeInTheDocument();
+    expect(screen.getByText(/実行中のため除外: 1件/u)).toBeInTheDocument();
     expect(screen.getByRole("progressbar").getAttribute("aria-valuenow")).toBe(
       "1"
     );

@@ -29,7 +29,7 @@ const get = async (path: string, init?: RequestInit): Promise<Response> =>
 const getJson = async <T>(path: string): Promise<T> => {
   const response = await get(path);
 
-  expect(response.ok).toBeTruthy();
+  expect(response.ok).toBe(true);
 
   return (await response.json()) as T;
 };
@@ -64,7 +64,7 @@ const searchVideoIds = async (filter: string) => {
     }
   );
 
-  expect(response.ok).toBeTruthy();
+  expect(response.ok).toBe(true);
 
   return ids((await response.json()) as { id: string }[]);
 };
