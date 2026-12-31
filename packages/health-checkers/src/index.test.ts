@@ -134,7 +134,7 @@ describe(runHealthChecks, () => {
 
     expect(result.status).toBe("ok");
     expect(result.results).toHaveLength(2);
-    expect(result.results.every((r) => r.status === "ok")).toBeTruthy();
+    expect(result.results.every((r) => r.status === "ok")).toBe(true);
   });
 
   it("should return error status when one check fails", async () => {

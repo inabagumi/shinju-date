@@ -91,7 +91,7 @@ describe(serveStorageImage, () => {
 
     expect(url).toBe(SIGNED_URL);
     expect(headers.get("Accept")).toBe("image/webp");
-    expect(headers.has("Cookie")).toBeFalsy();
+    expect(headers.has("Cookie")).toBe(false);
   });
 
   it("falls back to a transparent PNG when the object cannot be fetched", async () => {

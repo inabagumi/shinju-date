@@ -245,7 +245,7 @@ describe("profile images", () => {
 
       await expect(
         removeProfileImage(supabase.supabaseClient, saved)
-      ).resolves.toBeTruthy();
+      ).resolves.toBe(true);
       expect(supabase.written("DELETE", "profile_images")[0]?.query["id"]).toBe(
         "eq.image-1"
       );
@@ -260,7 +260,7 @@ describe("profile images", () => {
 
       await expect(
         removeProfileImage(supabase.supabaseClient, saved)
-      ).resolves.toBeFalsy();
+      ).resolves.toBe(false);
       expect(storage.removed).toHaveLength(0);
     });
 

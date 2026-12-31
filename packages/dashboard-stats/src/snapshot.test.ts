@@ -42,13 +42,13 @@ describe("summaryStatsSchema.safeParse", () => {
   it("rejects missing, negative and fractional counts", () => {
     const { scheduledVideos: _, ...withoutScheduled } = stats;
 
-    expect(summaryStatsSchema.safeParse(withoutScheduled).success).toBeFalsy();
+    expect(summaryStatsSchema.safeParse(withoutScheduled).success).toBe(false);
     expect(
       summaryStatsSchema.safeParse({ ...stats, totalVideos: -1 }).success
-    ).toBeFalsy();
+    ).toBe(false);
     expect(
       summaryStatsSchema.safeParse({ ...stats, totalVideos: 1.5 }).success
-    ).toBeFalsy();
+    ).toBe(false);
   });
 });
 
@@ -61,7 +61,7 @@ describe("analyticsSummarySchema.parse", () => {
     expect(
       analyticsSummarySchema.safeParse({ ...analytics, recentClicks: "10" })
         .success
-    ).toBeFalsy();
+    ).toBe(false);
   });
 });
 

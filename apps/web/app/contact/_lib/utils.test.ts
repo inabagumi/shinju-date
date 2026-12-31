@@ -40,7 +40,7 @@ describe(getContactFormConfig, () => {
       fromEmail: "noreply@example.org",
       resendApiKey: "re_test",
     });
-    expect(isContactFormEnabled()).toBeTruthy();
+    expect(isContactFormEnabled()).toBe(true);
   });
 
   it.each(["ADMIN_EMAIL", "FROM_EMAIL", "RESEND_API_KEY"] as const)(
@@ -49,7 +49,7 @@ describe(getContactFormConfig, () => {
       setEnv({ [name]: undefined });
 
       expect(getContactFormConfig()).toBeNull();
-      expect(isContactFormEnabled()).toBeFalsy();
+      expect(isContactFormEnabled()).toBe(false);
     }
   );
 
@@ -57,6 +57,6 @@ describe(getContactFormConfig, () => {
     setEnv({ ADMIN_EMAIL: "admin@example.com" });
 
     expect(getContactFormConfig()).toBeNull();
-    expect(isContactFormEnabled()).toBeFalsy();
+    expect(isContactFormEnabled()).toBe(false);
   });
 });

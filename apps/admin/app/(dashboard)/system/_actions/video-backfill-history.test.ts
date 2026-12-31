@@ -148,7 +148,7 @@ describe("video backfill history actions", () => {
     it("returns the history with names and who requested each job", async () => {
       const result = await getVideoBackfillHistoryAction();
 
-      expect(result.success).toBeTruthy();
+      expect(result.success).toBe(true);
       expect(result).toHaveProperty("data.entries", [
         {
           accountId: "channel-row-1",

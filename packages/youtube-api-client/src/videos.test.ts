@@ -14,7 +14,7 @@ describe(isFilteredYouTubeVideo, () => {
   } satisfies youtube.Schema$Video;
 
   it("accepts a video with an ID and a publication time", () => {
-    expect(isFilteredYouTubeVideo(video)).toBeTruthy();
+    expect(isFilteredYouTubeVideo(video)).toBe(true);
   });
 
   it("rejects a video without an ID", () => {
@@ -23,18 +23,18 @@ describe(isFilteredYouTubeVideo, () => {
         contentDetails: video.contentDetails,
         snippet: video.snippet,
       })
-    ).toBeFalsy();
-    expect(isFilteredYouTubeVideo({ ...video, id: null })).toBeFalsy();
+    ).toBe(false);
+    expect(isFilteredYouTubeVideo({ ...video, id: null })).toBe(false);
   });
 
   it("rejects a video without a publication time", () => {
-    expect(isFilteredYouTubeVideo({ ...video, snippet: {} })).toBeFalsy();
+    expect(isFilteredYouTubeVideo({ ...video, snippet: {} })).toBe(false);
     expect(
       isFilteredYouTubeVideo({
         contentDetails: video.contentDetails,
         id: video.id,
       })
-    ).toBeFalsy();
+    ).toBe(false);
   });
 });
 

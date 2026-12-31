@@ -187,7 +187,7 @@ describe(TwitchScraper, () => {
       supabase.respondWith({ "GET talents": TWITCH_TALENTS });
       const { scraper } = createScraper({ liveStreams: [createStream()] });
 
-      await expect(scraper.refreshLiveVideos(TEST_NOW)).resolves.toBeTruthy();
+      await expect(scraper.refreshLiveVideos(TEST_NOW)).resolves.toBe(true);
 
       expect(supabase.insertedVideos()[0]?.video).toMatchObject({
         platform: "twitch",
@@ -234,7 +234,7 @@ describe(TwitchScraper, () => {
       });
       const { scraper } = createScraper({ archives: [createVideo()] });
 
-      await expect(scraper.refreshLiveVideos(TEST_NOW)).resolves.toBeTruthy();
+      await expect(scraper.refreshLiveVideos(TEST_NOW)).resolves.toBe(true);
 
       expect(supabase.written("PATCH", "twitch_videos")[0]?.body).toStrictEqual(
         {
@@ -255,7 +255,7 @@ describe(TwitchScraper, () => {
       );
       const { scraper } = createScraper({});
 
-      await expect(scraper.refreshLiveVideos(TEST_NOW)).resolves.toBeFalsy();
+      await expect(scraper.refreshLiveVideos(TEST_NOW)).resolves.toBe(false);
     });
   });
 
@@ -269,7 +269,7 @@ describe(TwitchScraper, () => {
         ],
       });
 
-      await expect(scraper.addNewVideos(TEST_NOW)).resolves.toBeTruthy();
+      await expect(scraper.addNewVideos(TEST_NOW)).resolves.toBe(true);
 
       expect(client.getVideosByUser).toHaveBeenCalledWith(
         expect.objectContaining({ type: "archive", userId: "twitch-user-1" })
@@ -297,7 +297,7 @@ describe(TwitchScraper, () => {
         return fromArray([createVideo()]);
       });
 
-      await expect(scraper.addNewVideos(TEST_NOW)).resolves.toBeTruthy();
+      await expect(scraper.addNewVideos(TEST_NOW)).resolves.toBe(true);
       expect(onError).toHaveBeenCalledWith(error, {
         twitchUserId: "twitch-user-1",
       });
@@ -320,7 +320,7 @@ describe(TwitchScraper, () => {
       );
       const { scraper } = createScraper({ videos: [createVideo()] });
 
-      await expect(scraper.refreshRecentVideos(TEST_NOW)).resolves.toBeTruthy();
+      await expect(scraper.refreshRecentVideos(TEST_NOW)).resolves.toBe(true);
 
       expect(supabase.written("PATCH", "videos")[0]?.body).toStrictEqual({
         duration: "PT2H",
@@ -633,9 +633,9 @@ describe(TwitchScraper, () => {
       });
       const { scraper } = createScraper({});
 
-      await expect(
-        scraper.removeUnavailableVideos(TEST_NOW)
-      ).resolves.toBeTruthy();
+      await expect(scraper.removeUnavailableVideos(TEST_NOW)).resolves.toBe(
+        true
+      );
       expect(
         supabase.written("POST", "rpc/soft_delete_videos")[0]?.body
       ).toMatchObject({ p_reason: "unavailable", p_video_ids: ["video-1"] });
@@ -677,7 +677,7 @@ describe(TwitchScraper, () => {
         ],
       });
 
-      await expect(scraper.syncAccounts()).resolves.toBeTruthy();
+      await expect(scraper.syncAccounts()).resolves.toBe(true);
 
       expect(supabase.written("PATCH", "twitch_users")[0]).toMatchObject({
         body: { name: "Alice", twitch_login_name: "alice" },

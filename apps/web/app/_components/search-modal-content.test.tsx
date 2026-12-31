@@ -193,7 +193,7 @@ describe(SearchModalContent, () => {
       // oxlint-disable-next-line eslint/no-bitwise -- compareDocumentPosition returns a bit mask
       section.compareDocumentPosition(suggestion) &
         Node.DOCUMENT_POSITION_FOLLOWING
-    ).toBeTruthy();
+    ).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   });
 
   it("should turn the selected talent into a chip and clear the input", async () => {

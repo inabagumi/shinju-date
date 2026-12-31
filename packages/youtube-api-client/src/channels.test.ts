@@ -11,7 +11,7 @@ describe(isFilteredYouTubeChannel, () => {
   } satisfies youtube.Schema$Channel;
 
   it("accepts a channel with an ID, an uploads playlist and a title", () => {
-    expect(isFilteredYouTubeChannel(channel)).toBeTruthy();
+    expect(isFilteredYouTubeChannel(channel)).toBe(true);
   });
 
   it("accepts a channel without a custom URL", () => {
@@ -20,7 +20,7 @@ describe(isFilteredYouTubeChannel, () => {
         ...channel,
         snippet: { title: "Test Channel" },
       })
-    ).toBeTruthy();
+    ).toBe(true);
   });
 
   it("rejects a channel without an ID", () => {
@@ -29,8 +29,8 @@ describe(isFilteredYouTubeChannel, () => {
         contentDetails: channel.contentDetails,
         snippet: channel.snippet,
       })
-    ).toBeFalsy();
-    expect(isFilteredYouTubeChannel({ ...channel, id: null })).toBeFalsy();
+    ).toBe(false);
+    expect(isFilteredYouTubeChannel({ ...channel, id: null })).toBe(false);
   });
 
   it("rejects a channel without an uploads playlist", () => {
@@ -39,19 +39,19 @@ describe(isFilteredYouTubeChannel, () => {
         ...channel,
         contentDetails: { relatedPlaylists: {} },
       })
-    ).toBeFalsy();
+    ).toBe(false);
     expect(
       isFilteredYouTubeChannel({ id: channel.id, snippet: channel.snippet })
-    ).toBeFalsy();
+    ).toBe(false);
   });
 
   it("rejects a channel without a title", () => {
-    expect(isFilteredYouTubeChannel({ ...channel, snippet: {} })).toBeFalsy();
+    expect(isFilteredYouTubeChannel({ ...channel, snippet: {} })).toBe(false);
     expect(
       isFilteredYouTubeChannel({
         contentDetails: channel.contentDetails,
         id: channel.id,
       })
-    ).toBeFalsy();
+    ).toBe(false);
   });
 });

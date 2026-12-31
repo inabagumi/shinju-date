@@ -111,7 +111,7 @@ describe(insertVideo, () => {
     // The function inserts nothing when it fails, so nothing is undone.
     expect(
       supabase.requests.every(({ table }) => table === "rpc/insert_video")
-    ).toBeTruthy();
+    ).toBe(true);
   });
 });
 

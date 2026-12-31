@@ -12,7 +12,7 @@ const at = (time: string) =>
 
 describe(getLiveScheduleStart, () => {
   it("should start 30 minutes before now", () => {
-    expect(getLiveScheduleStart(at("21:00")).equals(at("20:30"))).toBeTruthy();
+    expect(getLiveScheduleStart(at("21:00")).equals(at("20:30"))).toBe(true);
   });
 
   it.each([
@@ -30,7 +30,7 @@ describe(getLiveScheduleStart, () => {
     const start = getLiveScheduleStart(now);
 
     expect(Temporal.ZonedDateTime.compare(start, now)).toBeLessThanOrEqual(0);
-    expect(start.toPlainDate().equals(now.toPlainDate())).toBeTruthy();
+    expect(start.toPlainDate().equals(now.toPlainDate())).toBe(true);
     expect(
       Temporal.ZonedDateTime.compare(
         start.add({ hours: 1 }),
@@ -40,10 +40,10 @@ describe(getLiveScheduleStart, () => {
   });
 
   it("should start at the start of the day right after midnight", () => {
-    expect(getLiveScheduleStart(at("00:06")).equals(at("00:00"))).toBeTruthy();
+    expect(getLiveScheduleStart(at("00:06")).equals(at("00:00"))).toBe(true);
   });
 
   it("should start at 23:00 late at night", () => {
-    expect(getLiveScheduleStart(at("23:52")).equals(at("23:00"))).toBeTruthy();
+    expect(getLiveScheduleStart(at("23:52")).equals(at("23:00"))).toBe(true);
   });
 });

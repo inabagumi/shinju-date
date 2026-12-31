@@ -34,15 +34,15 @@ describe(createRedisDataFactory, () => {
     });
 
     for (const dateKey of ["20260301", "20260228", "20260227"]) {
-      expect(
-        store.has(`${REDIS_KEYS.CLICK_VIDEO_PREFIX}${dateKey}`)
-      ).toBeTruthy();
-      expect(
-        store.has(`${REDIS_KEYS.CLICK_CHANNEL_PREFIX}${dateKey}`)
-      ).toBeTruthy();
+      expect(store.has(`${REDIS_KEYS.CLICK_VIDEO_PREFIX}${dateKey}`)).toBe(
+        true
+      );
+      expect(store.has(`${REDIS_KEYS.CLICK_CHANNEL_PREFIX}${dateKey}`)).toBe(
+        true
+      );
     }
 
-    expect(store.has(`${REDIS_KEYS.CLICK_VIDEO_PREFIX}20260226`)).toBeFalsy();
+    expect(store.has(`${REDIS_KEYS.CLICK_VIDEO_PREFIX}20260226`)).toBe(false);
   });
 
   it("uses the given videos and sums up the clicks of each talent", () => {
@@ -83,8 +83,8 @@ describe(createRedisDataFactory, () => {
       videos: [],
     });
 
-    expect(store.has(`${REDIS_KEYS.CLICK_VIDEO_PREFIX}20260301`)).toBeFalsy();
-    expect(store.has(`${REDIS_KEYS.CLICK_CHANNEL_PREFIX}20260301`)).toBeFalsy();
+    expect(store.has(`${REDIS_KEYS.CLICK_VIDEO_PREFIX}20260301`)).toBe(false);
+    expect(store.has(`${REDIS_KEYS.CLICK_CHANNEL_PREFIX}20260301`)).toBe(false);
   });
 });
 

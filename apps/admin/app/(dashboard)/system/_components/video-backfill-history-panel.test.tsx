@@ -139,19 +139,19 @@ describe("VideoBackfillHistoryPanel", () => {
       screen.getByText(
         "12件追加 · 3ページ · admin@example.comが全タレントのチェックで依頼"
       )
-    ).toBeTruthy();
+    ).toBeInTheDocument();
     expect(
       screen.getByText("0件追加 · 0ページ · 不明なユーザーが個別に依頼")
-    ).toBeTruthy();
+    ).toBeInTheDocument();
   });
 
   it("shows the error of a backfill of a removed account", () => {
     renderHistory();
 
-    expect(screen.getByText("削除されたアカウント")).toBeTruthy();
+    expect(screen.getByText("削除されたアカウント")).toBeInTheDocument();
     expect(
       screen.getByText("Account not found: channel-row-gone")
-    ).toBeTruthy();
+    ).toBeInTheDocument();
   });
 
   it("disables the retry without failures and loads nothing more", () => {
@@ -168,7 +168,7 @@ describe("VideoBackfillHistoryPanel", () => {
 
     expect(
       screen.getByText("終了した過去動画の取り込みはまだありません。")
-    ).toBeTruthy();
+    ).toBeInTheDocument();
   });
 
   it("lists the accounts whose latest backfill failed", () => {
@@ -190,11 +190,11 @@ describe("VideoBackfillHistoryPanel", () => {
 
     expect(
       within(failures).getByText(/最後の取り込みが失敗したアカウント: 2件/u)
-    ).toBeTruthy();
-    expect(within(failures).getByText(/再試行中: 1件/u)).toBeTruthy();
+    ).toBeInTheDocument();
+    expect(within(failures).getByText(/再試行中: 1件/u)).toBeInTheDocument();
     expect(within(failures).getAllByText("quota exceeded")).toHaveLength(2);
     // The account that is retried shows that instead of when it failed.
-    expect(within(failures).getByText("再試行中")).toBeTruthy();
+    expect(within(failures).getByText("再試行中")).toBeInTheDocument();
   });
 
   it("confirms before retrying the failed jobs at once", () => {
@@ -213,13 +213,13 @@ describe("VideoBackfillHistoryPanel", () => {
 
     await expect(
       screen.findByText("失敗した過去動画の取り込みを1件キューに追加しました。")
-    ).resolves.toBeTruthy();
+    ).resolves.toBeInTheDocument();
     expect(mocks.retryFailedVideoBackfillJobsAction).toHaveBeenCalledOnce();
 
     // Every failed account is retried now, so nothing is left to request.
     await expect(
       screen.findByText(/最後の取り込みが失敗したアカウント: 1件/u)
-    ).resolves.toBeTruthy();
+    ).resolves.toBeInTheDocument();
     expect(button).toHaveProperty("disabled", true);
   });
 });

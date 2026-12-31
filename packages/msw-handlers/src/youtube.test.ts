@@ -296,7 +296,7 @@ describe("YouTube Handlers", () => {
 
       expect(response.status).toBe(200);
       expect(response.headers.get("Content-Type")).toBe("image/png");
-      expect(response.headers.get("ETag")).toBeTruthy();
+      expect(response.headers.get("ETag")).toMatch(/.+/su);
       // PNG signature
       expect(body.slice(0, 4)).toStrictEqual(
         new Uint8Array([0x89, 0x50, 0x4e, 0x47])

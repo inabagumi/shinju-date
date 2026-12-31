@@ -134,14 +134,14 @@ describe(isWeekInRange, () => {
   });
 
   it("should accept the weeks from the first to the last", () => {
-    expect(isWeekInRange(date("2026-10-25"), range)).toBeTruthy();
-    expect(isWeekInRange(date("2026-11-08"), range)).toBeTruthy();
-    expect(isWeekInRange(date("2026-12-06"), range)).toBeTruthy();
+    expect(isWeekInRange(date("2026-10-25"), range)).toBe(true);
+    expect(isWeekInRange(date("2026-11-08"), range)).toBe(true);
+    expect(isWeekInRange(date("2026-12-06"), range)).toBe(true);
   });
 
   it("should reject the weeks before the oldest video and after 4 weeks", () => {
-    expect(isWeekInRange(date("2026-10-18"), range)).toBeFalsy();
-    expect(isWeekInRange(date("2026-12-13"), range)).toBeFalsy();
+    expect(isWeekInRange(date("2026-10-18"), range)).toBe(false);
+    expect(isWeekInRange(date("2026-12-13"), range)).toBe(false);
   });
 });
 

@@ -77,10 +77,10 @@ describe("VideoBackfillPanel", () => {
       }),
     ]);
 
-    expect(screen.getByText("12件追加 · 3ページ確認")).toBeTruthy();
-    expect(screen.getByText("完了")).toBeTruthy();
+    expect(screen.getByText("12件追加 · 3ページ確認")).toBeInTheDocument();
+    expect(screen.getByText("完了")).toBeInTheDocument();
     // An account that was never backfilled has no progress to show.
-    expect(screen.getByText("未実行")).toBeTruthy();
+    expect(screen.getByText("未実行")).toBeInTheDocument();
     expect(mocks.getVideoBackfillStatusAction).not.toHaveBeenCalled();
   });
 
@@ -89,7 +89,7 @@ describe("VideoBackfillPanel", () => {
 
     expect(
       screen.getByRole("button", { name: "YouTubeの過去動画を取り込む" })
-    ).toBeTruthy();
+    ).toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: "Twitchの過去動画を取り込む" })
     ).toBeNull();
@@ -116,7 +116,7 @@ describe("VideoBackfillPanel", () => {
       />
     );
 
-    expect(screen.getByText("alice")).toBeTruthy();
+    expect(screen.getByText("alice")).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: "Twitchの過去動画を取り込む" })
     ).toHaveProperty("disabled", false);
@@ -171,8 +171,8 @@ describe("VideoBackfillPanel", () => {
     expect(dialog).toHaveTextContent(
       "処理はバックグラウンドで順番に行われます。"
     );
-    expect(within(dialog).getByText("Main")).toBeTruthy();
-    expect(within(dialog).getByText("Sub")).toBeTruthy();
+    expect(within(dialog).getByText("Main")).toBeInTheDocument();
+    expect(within(dialog).getByText("Sub")).toBeInTheDocument();
     expect(within(dialog).queryByText("alice")).toBeNull();
   });
 
@@ -211,7 +211,7 @@ describe("VideoBackfillPanel", () => {
 
     await expect(
       screen.findByText("キューに追加しました。")
-    ).resolves.toBeTruthy();
+    ).resolves.toBeInTheDocument();
     expect(mocks.requestVideoBackfillAction).toHaveBeenCalledWith(
       "talent-1",
       "youtube"
@@ -220,7 +220,7 @@ describe("VideoBackfillPanel", () => {
     // The job that was just queued shows up without reloading the page.
     await expect(
       screen.findByRole("button", { name: "YouTube: 実行中" })
-    ).resolves.toBeTruthy();
+    ).resolves.toBeInTheDocument();
     expect(mocks.getVideoBackfillStatusAction).toHaveBeenCalledWith("talent-1");
   });
 
@@ -266,7 +266,7 @@ describe("VideoBackfillPanel", () => {
     );
 
     // The server rendered the list of videos together with this progress.
-    expect(screen.getByText(/15件追加/u)).toBeTruthy();
+    expect(screen.getByText(/15件追加/u)).toBeInTheDocument();
     expect(mocks.router.refresh).not.toHaveBeenCalled();
   });
 });

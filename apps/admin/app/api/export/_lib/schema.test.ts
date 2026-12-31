@@ -90,7 +90,7 @@ describe("exportSearchParamsSchema.safeParse", () => {
   });
 
   it("rejects a request without a date", () => {
-    expect(exportSearchParamsSchema.safeParse({}).success).toBeFalsy();
+    expect(exportSearchParamsSchema.safeParse({}).success).toBe(false);
   });
 
   it.each([
@@ -98,7 +98,7 @@ describe("exportSearchParamsSchema.safeParse", () => {
     ["is before the window", "2026-08-16"],
     ["is not YYYY-MM-DD", "20261110"],
   ])("rejects a date that %s", (_, date) => {
-    expect(exportSearchParamsSchema.safeParse({ date }).success).toBeFalsy();
+    expect(exportSearchParamsSchema.safeParse({ date }).success).toBe(false);
   });
 
   it.each([
@@ -109,7 +109,7 @@ describe("exportSearchParamsSchema.safeParse", () => {
   ])("rejects %s outside the window instead of ignoring it", (key, params) => {
     const result = exportSearchParamsSchema.safeParse(params);
 
-    expect(result.success).toBeFalsy();
+    expect(result.success).toBe(false);
     expect(result.error?.issues.map((issue) => issue.path)).toContainEqual([
       key,
     ]);
@@ -121,7 +121,7 @@ describe("exportSearchParamsSchema.safeParse", () => {
       to: "2026-11-03",
     });
 
-    expect(result.success).toBeFalsy();
+    expect(result.success).toBe(false);
     expect(result.error?.issues.map((issue) => issue.message)).toContain(
       "Start date must be before or equal to end date"
     );
@@ -135,7 +135,7 @@ describe("exportSearchParamsSchema.safeParse", () => {
         from: "2026-08-16",
         to: "2026-11-14",
       }).success
-    ).toBeFalsy();
+    ).toBe(false);
   });
 
   describe("compared with the schema of the analytics pages", () => {

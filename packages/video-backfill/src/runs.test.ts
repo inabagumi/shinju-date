@@ -181,7 +181,7 @@ describeOnEachRedis((createClient) => {
         progress?.jobs.every(
           (job) => job.active && job.status === "pending" && job.added === 0
         )
-      ).toBeTruthy();
+      ).toBe(true);
     });
 
     it("tags the jobs with the check", async () => {

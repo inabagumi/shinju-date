@@ -59,10 +59,8 @@ describe("releaseLock", () => {
   it("releases the lock it holds", async () => {
     const value = await acquireLock("videos:check", 130);
 
-    await expect(
-      releaseLock("videos:check", value ?? "")
-    ).resolves.toBeTruthy();
-    expect(redis.values.has("cron:lock:videos:check")).toBeFalsy();
+    await expect(releaseLock("videos:check", value ?? "")).resolves.toBe(true);
+    expect(redis.values.has("cron:lock:videos:check")).toBe(false);
     await expect(acquireLock("videos:check", 130)).resolves.not.toBeNull();
   });
 
@@ -71,7 +69,7 @@ describe("releaseLock", () => {
     redis.delete("cron:lock:videos:check");
     const other = await acquireLock("videos:check", 130);
 
-    await expect(releaseLock("videos:check", value ?? "")).resolves.toBeFalsy();
+    await expect(releaseLock("videos:check", value ?? "")).resolves.toBe(false);
     expect(redis.values.get("cron:lock:videos:check")).toBe(other);
   });
 });

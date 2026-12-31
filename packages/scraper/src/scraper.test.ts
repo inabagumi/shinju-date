@@ -129,7 +129,7 @@ describe(Scraper, () => {
   it("works without a logger", async () => {
     const scraper = new ExampleScraper();
 
-    await expect(scraper.refreshLiveVideos()).resolves.toBeFalsy();
+    await expect(scraper.refreshLiveVideos()).resolves.toBe(false);
   });
 });
 

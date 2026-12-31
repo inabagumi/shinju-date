@@ -143,7 +143,7 @@ describe(saveVideoWithThumbnail, () => {
 
     await expect(
       saveVideoWithThumbnail(context, adapter, createFakeVideo(), account)
-    ).resolves.toBeTruthy();
+    ).resolves.toBe(true);
 
     const [thumbnail] = [...rows.thumbnails.values()];
     const [inserted] = supabase.insertedVideos();
@@ -186,7 +186,7 @@ describe(saveVideoWithThumbnail, () => {
         createFakeVideo({ thumbnailUrl: null }),
         account
       )
-    ).resolves.toBeTruthy();
+    ).resolves.toBe(true);
 
     expect(storage.uploads).toHaveLength(0);
     expect(rows.thumbnails.size).toBe(0);

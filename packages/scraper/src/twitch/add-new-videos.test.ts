@@ -389,9 +389,9 @@ describe(addNewTwitchVideos, () => {
     const added = await addNewTwitchVideos(createContext(fetcher));
 
     expect(added).toBe(0);
-    expect(
-      supabase.requests.every((request) => request.method === "GET")
-    ).toBeTruthy();
+    expect(supabase.requests.every((request) => request.method === "GET")).toBe(
+      true
+    );
   });
 
   it("quietly skips a video another run saved first", async () => {

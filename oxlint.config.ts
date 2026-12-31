@@ -19,17 +19,6 @@ export default defineConfig({
   jsPlugins: ["@shinju-date/oxlint-plugin"],
   overrides: [
     {
-      // Truthy and falsy matchers also check values that are not booleans.
-      files: [
-        "**/*.{test,spec,test-d,spec-d}.{ts,tsx,js,jsx,mts,cts,mjs,cjs}",
-        "**/__tests__/**/*.{ts,tsx,js,jsx,mts,cts,mjs,cjs}",
-      ],
-      plugins: ["vitest"],
-      rules: {
-        "vitest/prefer-strict-boolean-matchers": "off",
-      },
-    },
-    {
       // The Playwright specs, which the Vitest preset also matches by
       // `*.spec.ts`. Playwright runs only `*.spec.ts`, so they keep the name.
       // Naming the plugin lets the override turn the preset's rule off.

@@ -114,7 +114,7 @@ describe(usePolledResource, () => {
 
     await act(() => result.current.reload());
 
-    expect(result.current.data.active).toBeTruthy();
+    expect(result.current.data.active).toBe(true);
 
     await act(() => vi.advanceTimersByTimeAsync(INTERVAL_MS));
 

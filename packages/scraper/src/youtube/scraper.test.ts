@@ -185,7 +185,7 @@ describe(YouTubeScraper, () => {
         videos: { "new-1": {}, "old-1": {} },
       });
 
-      await expect(scraper.addNewVideos(TEST_NOW)).resolves.toBeTruthy();
+      await expect(scraper.addNewVideos(TEST_NOW)).resolves.toBe(true);
 
       expect(videosList).toHaveBeenCalledExactlyOnceWith(
         expect.objectContaining({ id: ["new-1"] })
@@ -223,7 +223,7 @@ describe(YouTubeScraper, () => {
         uploads: { UCaaa: ["old-1"] },
       });
 
-      await expect(scraper.addNewVideos(TEST_NOW)).resolves.toBeFalsy();
+      await expect(scraper.addNewVideos(TEST_NOW)).resolves.toBe(false);
       expect(videosList).not.toHaveBeenCalled();
     });
 
@@ -236,7 +236,7 @@ describe(YouTubeScraper, () => {
         videos: { "b-1": {} },
       });
 
-      await expect(scraper.addNewVideos(TEST_NOW)).resolves.toBeTruthy();
+      await expect(scraper.addNewVideos(TEST_NOW)).resolves.toBe(true);
       expect(onError).toHaveBeenCalledWith(error, {
         youtubeChannelId: "UCaaa",
       });
@@ -253,7 +253,7 @@ describe(YouTubeScraper, () => {
         },
       });
 
-      await expect(scraper.addNewVideos(TEST_NOW)).resolves.toBeFalsy();
+      await expect(scraper.addNewVideos(TEST_NOW)).resolves.toBe(false);
       expect(onError).not.toHaveBeenCalled();
     });
 
@@ -303,7 +303,7 @@ describe(YouTubeScraper, () => {
         },
       });
 
-      await expect(scraper.refreshLiveVideos(TEST_NOW)).resolves.toBeTruthy();
+      await expect(scraper.refreshLiveVideos(TEST_NOW)).resolves.toBe(true);
 
       expect(supabase.requests[0]?.query["status"]).toBe("in.(UPCOMING,LIVE)");
       expect(supabase.written("PATCH", "videos")[0]).toMatchObject({
@@ -325,7 +325,7 @@ describe(YouTubeScraper, () => {
       });
       const { scraper } = createScraper({});
 
-      await expect(scraper.refreshLiveVideos(TEST_NOW)).resolves.toBeTruthy();
+      await expect(scraper.refreshLiveVideos(TEST_NOW)).resolves.toBe(true);
 
       expect(
         supabase.written("POST", "rpc/soft_delete_videos")[0]?.body
@@ -336,7 +336,7 @@ describe(YouTubeScraper, () => {
       supabase.respond(() => []);
       const { scraper, videosList } = createScraper({});
 
-      await expect(scraper.refreshLiveVideos(TEST_NOW)).resolves.toBeFalsy();
+      await expect(scraper.refreshLiveVideos(TEST_NOW)).resolves.toBe(false);
       expect(videosList).not.toHaveBeenCalled();
     });
   });
@@ -346,7 +346,7 @@ describe(YouTubeScraper, () => {
       supabase.respond(() => []);
       const { scraper } = createScraper({});
 
-      await expect(scraper.refreshRecentVideos(TEST_NOW)).resolves.toBeFalsy();
+      await expect(scraper.refreshRecentVideos(TEST_NOW)).resolves.toBe(false);
 
       expect(supabase.requests[0]?.query).toMatchObject({
         limit: "100",
@@ -613,9 +613,9 @@ describe(YouTubeScraper, () => {
       });
       const { scraper, videosList } = createScraper({ videos: { "yt-1": {} } });
 
-      await expect(
-        scraper.removeUnavailableVideos(TEST_NOW)
-      ).resolves.toBeTruthy();
+      await expect(scraper.removeUnavailableVideos(TEST_NOW)).resolves.toBe(
+        true
+      );
 
       expect(videosList).toHaveBeenCalledWith(
         expect.objectContaining({ part: ["id"] })
@@ -647,7 +647,7 @@ describe(YouTubeScraper, () => {
       );
       const { scraper } = createScraper({ channels: { UCaaa: "Alice" } });
 
-      await expect(scraper.syncAccounts()).resolves.toBeTruthy();
+      await expect(scraper.syncAccounts()).resolves.toBe(true);
 
       expect(supabase.written("PATCH", "youtube_channels")[0]).toMatchObject({
         body: { name: "Alice", youtube_handle: "@handle" },
