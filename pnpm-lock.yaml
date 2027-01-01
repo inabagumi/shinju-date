@@ -337,8 +337,8 @@ importers:
         specifier: 'catalog:'
         version: 6.0.3
       ultracite:
-        specifier: 8.4.3
-        version: 8.4.3(oxfmt@0.85.0)(oxlint@1.100.0)(stylelint@18.3.0)
+        specifier: 8.4.4
+        version: 8.4.4(oxfmt@0.85.0)(oxlint@1.100.0)(stylelint@18.3.0)
       vitest:
         specifier: 'catalog:'
         version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.3.0)(msw@3.0.13(@types/node@26.6.12)(typescript@6.0.3)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -6072,8 +6072,8 @@ packages:
   ufo@1.6.4:
     resolution: {integrity: sha512-JFNbkD1Svwe0KvGi8GOeLcP4kAWQ609twvCdcHxq1oSL8svv39ZuSvajcD8B+5D0eL4+s1Is2D/O6KN3qcTeRA==}
 
-  ultracite@8.4.3:
-    resolution: {integrity: sha512-b/J3VlNLB2kGyMjii39vEgc6DwJwHccMwIxGUsaiaofc8a4AUvS+hO5f+LM8kU+Mr9ob8/VbukJrxpSfoTnK/g==}
+  ultracite@8.4.4:
+    resolution: {integrity: sha512-3Yw51Mg+Cw1vbIs6dvx3fzhr+Y7xmq67sZyhZD4wspHSASzGorZT/KzMvKaqTH4az0JnnJ7Ct+e3zsi1gWBQgw==}
     engines: {node: '>=22.18.0'}
     hasBin: true
     peerDependencies:
@@ -10741,7 +10741,7 @@ snapshots:
 
   ufo@1.6.4: {}
 
-  ultracite@8.4.3(oxfmt@0.85.0)(oxlint@1.100.0)(stylelint@18.3.0):
+  ultracite@8.4.4(oxfmt@0.85.0)(oxlint@1.100.0)(stylelint@18.3.0):
     dependencies:
       '@clack/prompts': 1.9.0
       cli-truncate: 6.2.1
